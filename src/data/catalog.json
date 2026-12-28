@@ -1,5 +1,5 @@
 {
- "commandCount": 635,
+ "commandCount": 698,
  "categories": [
   {
    "id": "file-directory-navigation",
@@ -656,6 +656,29 @@
      "desc": "Everything stored about a user"
     }
    ]
+  },
+  {
+   "id": "linux-auditing-incident-response",
+   "title": "Linux Auditing & Incident Response",
+   "count": 63,
+   "samples": [
+    {
+     "cmd": "sudo apt install auditd",
+     "desc": "Install the audit daemon on Debian or Ubuntu"
+    },
+    {
+     "cmd": "sudo systemctl enable --now auditd",
+     "desc": "Start auditing now and at every boot"
+    },
+    {
+     "cmd": "sudo auditctl -s",
+     "desc": "Show audit status"
+    },
+    {
+     "cmd": "sudo auditctl -l",
+     "desc": "List the rules that are loaded"
+    }
+   ]
   }
  ],
  "scenarios": [
@@ -737,6 +760,16 @@
     {
      "title": "CIS Benchmark — SSH Hardening",
      "url": "https://www.cisecurity.org/benchmark/ubuntu_linux"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "OpenCanary - SSH Login Attempt",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/application/opencanary/opencanary_ssh_login_attempt.yml"
+    },
+    {
+     "title": "Suspicious OpenSSH Daemon Error",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/builtin/sshd/lnx_sshd_susp_ssh.yml"
     }
    ],
    "logSources": 0,
@@ -827,6 +860,16 @@
     {
      "title": "PortSwigger SQLi Labs",
      "url": "https://portswigger.net/web-security/sql-injection"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "SQL Injection Strings In URI",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/web/webserver_generic/web_sql_injection_in_access_logs.yml"
+    },
+    {
+     "title": "Suspicious SQL Error Messages",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/application/sql/app_sqlinjection_errors.yml"
     }
    ],
    "logSources": 0,
@@ -923,6 +966,12 @@
      "url": "https://attack.mitre.org/techniques/T1110/002/"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "HackTool - Hashcat Password Cracker Execution",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/process_creation/proc_creation_win_hktl_hashcat.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": false
@@ -1006,6 +1055,16 @@
     {
      "title": "CIS Benchmark — FTP Server Hardening",
      "url": "https://www.cisecurity.org/benchmark/ubuntu_linux"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "OpenCanary - FTP Login Attempt",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/application/opencanary/opencanary_ftp_login_attempt.yml"
+    },
+    {
+     "title": "Suspicious VSFTPD Error Messages",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/builtin/vsftpd/lnx_vsftpd_susp_error_messages.yml"
     }
    ],
    "logSources": 0,
@@ -1094,6 +1153,7 @@
      "url": "https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt"
     }
    ],
+   "sigmaRules": [],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": false
@@ -1181,6 +1241,16 @@
      "url": "https://www.netexec.wiki/"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "Password Spray Activity",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/cloud/azure/identity_protection/azure_identity_protection_password_spray.yml"
+    },
+    {
+     "title": "NTLM Brute Force",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/builtin/ntlm/win_susp_ntlm_brute_force.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": false
@@ -1264,6 +1334,16 @@
     {
      "title": "SecLists — Wordlists Repository",
      "url": "https://github.com/danielmiessler/SecLists"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "Suspicious User-Agents Related To Recon Tools",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/web/webserver_generic/web_susp_useragents.yml"
+    },
+    {
+     "title": "Source Code Enumeration Detection by Keyword",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/web/webserver_generic/web_source_code_enumeration.yml"
     }
    ],
    "logSources": 0,
@@ -1355,6 +1435,7 @@
      "url": "https://github.com/shekyan/slowhttptest"
     }
    ],
+   "sigmaRules": [],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": false
@@ -1453,6 +1534,12 @@
      "url": "https://attack.mitre.org/techniques/T1189/"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "Cross Site Scripting Strings",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/web/webserver_generic/web_xss_in_access_logs.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": true
@@ -1541,6 +1628,12 @@
     {
      "title": "MITRE ATT&CK — Exploit Public-Facing Application",
      "url": "https://attack.mitre.org/techniques/T1190/"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "Potential XXE Exploitation Attempt In JVM Based Application",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/application/jvm/java_xxe_exploitation_attempt.yml"
     }
    ],
    "logSources": 0,
@@ -1638,6 +1731,12 @@
      "url": "https://github.com/lgandx/Responder"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "Potential SMB Relay Attack Tool Execution",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/process_creation/proc_creation_win_hktl_relay_attacks_tools.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": true
@@ -1728,6 +1827,16 @@
     {
      "title": "Microsoft — Group Managed Service Accounts",
      "url": "https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "Kerberoasting Activity - Initial Query",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/builtin/security/win_security_kerberoasting_activity.yml"
+    },
+    {
+     "title": "Suspicious Kerberos RC4 Ticket Encryption",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/builtin/security/win_security_susp_rc4_kerberos.yml"
     }
    ],
    "logSources": 0,
@@ -1835,6 +1944,20 @@
      "url": "https://attack.mitre.org/techniques/T1548/"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "Setuid and Setgid",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/process_creation/proc_creation_lnx_setgid_setuid.yml"
+    },
+    {
+     "title": "Access of Sudoers File Content",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/process_creation/proc_creation_lnx_susp_process_reading_sudoers.yml"
+    },
+    {
+     "title": "Persistence Via Sudoers Files",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/file_event/file_event_lnx_persistence_sudoers_files.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": true
@@ -1930,6 +2053,20 @@
      "url": "https://www.revshells.com/"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "Potential Netcat Reverse Shell Execution",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/process_creation/proc_creation_lnx_netcat_reverse_shell.yml"
+    },
+    {
+     "title": "Python Reverse Shell Execution Via PTY And Socket Modules",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.yml"
+    },
+    {
+     "title": "Suspicious Web Server Child Process - Linux",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": true
@@ -1940,8 +2077,8 @@
    "subtitle": "Building Detection Logic from Attack Telemetry",
    "phase": "Detection",
    "tactic": "Detection",
-   "technique": "N/A",
-   "mitreUrl": "https://attack.mitre.org/tactics/TA0007/",
+   "technique": "T1110",
+   "mitreUrl": "https://attack.mitre.org/techniques/T1110/",
    "impact": {
     "confidentiality": "none",
     "integrity": "none",
@@ -2022,8 +2159,8 @@
    },
    "references": [
     {
-     "title": "MITRE ATT&CK — Detection (tactic overview)",
-     "url": "https://attack.mitre.org/tactics/TA0007/"
+     "title": "MITRE ATT&CK — Brute Force (the behavior detected here)",
+     "url": "https://attack.mitre.org/techniques/T1110/"
     },
     {
      "title": "Sigma — Generic SIEM Detection Rules",
@@ -2038,8 +2175,9 @@
      "url": "https://github.com/elastic/detection-rules"
     }
    ],
+   "sigmaRules": [],
    "logSources": 6,
-   "siemQueries": 5,
+   "siemQueries": 6,
    "purpleNotes": true
   },
   {
@@ -2123,6 +2261,16 @@
     {
      "title": "Microsoft — Kerberos pre-authentication",
      "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    }
+   ],
+   "sigmaRules": [
+    {
+     "title": "Potential AS-REP Roasting via Kerberos TGT Requests",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/builtin/security/win_security_kerberos_asrep_roasting.yml"
+    },
+    {
+     "title": "Get-ADUser Enumeration Using UserAccountControl Flags",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/powershell/powershell_script/posh_ps_as_rep_roasting.yml"
     }
    ],
    "logSources": 0,
@@ -2214,8 +2362,343 @@
      "url": "https://learn.microsoft.com/en-us/windows/win32/ad/directory-replication"
     }
    ],
+   "sigmaRules": [
+    {
+     "title": "Active Directory Replication from Non Machine Account - DcSync Indicator",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml"
+    },
+    {
+     "title": "Powerview Add-DomainObjectAcl DCSync AD Extend Right",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/windows/builtin/security/win_security_account_backdoor_dcsync_rights.yml"
+    },
+    {
+     "title": "Possible DCSync Attack",
+     "url": "https://github.com/SigmaHQ/sigma/blob/7e5653f48a85fd2e12f79f2ead7451776e49dce0/rules/application/rpc_firewall/rpc_firewall_dcsync_attack.yml"
+    }
+   ],
    "logSources": 0,
    "siemQueries": 0,
+   "purpleNotes": true
+  },
+  {
+   "id": "linux-host-triage",
+   "title": "Linux Host Triage",
+   "subtitle": "Deciding Whether a Server Has Been Compromised",
+   "phase": "Detection",
+   "tactic": "Detection and Response",
+   "technique": "N/A",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "30-45 minutes",
+   "overview": [
+    "An alert says a Linux server is behaving oddly. You have a shell on it and need to answer three questions: is something wrong, how far does it go, and what has to be kept before anyone cleans up?",
+    "Objective: collect evidence from the most short-lived to the most permanent, build a short timeline, and decide whether to contain the host.",
+    "Almost every step only reads the system. If the machine really is compromised, its own tools may lie, so confirm findings from outside the host where you can."
+   ],
+   "prerequisites": [
+    "A Linux lab VM with a snapshot, and root access to it",
+    "Separate storage mounted for evidence, such as /mnt/evidence",
+    "Someone who can say what is normal on this server"
+   ],
+   "steps": [
+    {
+     "title": "Record the starting point",
+     "rationale": "Every later finding is judged against the time and state you began with."
+    },
+    {
+     "title": "Capture running processes",
+     "rationale": "Processes disappear on reboot, so collect them first."
+    },
+    {
+     "title": "Capture network connections",
+     "rationale": "Connections tie a process to the outside world."
+    },
+    {
+     "title": "Look closer at anything odd",
+     "rationale": "A process can use any name; /proc shows the program that is really running."
+    },
+    {
+     "title": "Review logins and sudo use",
+     "rationale": "Shows which account was used, and from where."
+    },
+    {
+     "title": "Check what starts by itself",
+     "rationale": "Anything meant to survive a reboot has to be registered somewhere."
+    },
+    {
+     "title": "Check accounts and SSH keys",
+     "rationale": "An extra account or key keeps access open after passwords are reset."
+    },
+    {
+     "title": "Verify system files",
+     "rationale": "Package records reveal system programs that were replaced."
+    },
+    {
+     "title": "Preserve the logs",
+     "rationale": "Logs rotate and can be deleted. Copy them and record a hash."
+    },
+    {
+     "title": "Decide and write it down",
+     "rationale": "Triage ends with a decision, not a list of commands."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Send logs to another machine as they are written, so they can't be erased locally",
+     "Run auditd with rules for accounts, sudo, SSH settings and startup items",
+     "Take an AIDE baseline while the server is known to be clean, and store a copy elsewhere",
+     "Keep a record of the services, ports, accounts and keys each server should have",
+     "Synchronise clocks on every host so timelines line up"
+    ],
+    "detection": [
+     "A web or database service starting a shell",
+     "New or changed files in systemd, cron or authorized_keys outside a change window",
+     "A server that stops sending logs",
+     "Changes to /etc/passwd, /etc/shadow or sudo rules"
+    ],
+    "response": [
+     "Isolate the host at the network and keep it running until memory and evidence are collected",
+     "Reset credentials and keys that were used or stored on the host",
+     "Search other hosts for the same addresses, accounts, files and keys",
+     "Rebuild from a trusted image instead of cleaning in place, after fixing the way in"
+    ]
+   },
+   "references": [
+    {
+     "title": "NIST SP 800-61 — Incident Response Recommendations",
+     "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    },
+    {
+     "title": "RFC 3227 — Evidence Collection and Archiving",
+     "url": "https://www.rfc-editor.org/rfc/rfc3227"
+    },
+    {
+     "title": "auditd rule examples",
+     "url": "https://github.com/linux-audit/audit-userspace/tree/master/rules"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 4,
+   "siemQueries": 3,
+   "purpleNotes": true
+  },
+  {
+   "id": "windows-host-triage",
+   "title": "Windows Compromise Triage",
+   "subtitle": "Investigating a Suspicious Windows Machine",
+   "phase": "Detection",
+   "tactic": "Detection and Response",
+   "technique": "N/A",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "30-45 minutes",
+   "overview": [
+    "A user reports strange behaviour, or an alert names a Windows machine. You have an administrator PowerShell window on it and need to find out what ran, who logged on, and what will start again after a reboot.",
+    "Objective: collect the short-lived evidence first, read the event logs that matter, and decide whether to isolate the machine.",
+    "Avoid signing in with a domain administrator account. If the machine is compromised, those credentials could be exposed."
+   ],
+   "prerequisites": [
+    "A Windows 10, 11 or Server lab VM with a snapshot",
+    "An administrator PowerShell window, using a local account",
+    "A folder on separate storage for evidence"
+   ],
+   "steps": [
+    {
+     "title": "Record the starting point",
+     "rationale": "Times and state make later findings meaningful."
+    },
+    {
+     "title": "Capture running processes",
+     "rationale": "The parent and command line say more than the process name."
+    },
+    {
+     "title": "Capture network connections",
+     "rationale": "Links each connection to the process that owns it."
+    },
+    {
+     "title": "Export the logs before they roll over",
+     "rationale": "A busy Security log can overwrite itself within hours."
+    },
+    {
+     "title": "Review logons",
+     "rationale": "Shows which accounts were used, how, and from where."
+    },
+    {
+     "title": "Check for new services",
+     "rationale": "A service runs with high privileges and starts on its own."
+    },
+    {
+     "title": "Check scheduled tasks and startup items",
+     "rationale": "These run again after a reboot or sign-in."
+    },
+    {
+     "title": "Check local administrators",
+     "rationale": "An extra administrator keeps access open."
+    },
+    {
+     "title": "Check Defender",
+     "rationale": "Earlier detections, or protection that is switched off, are both findings."
+    },
+    {
+     "title": "Decide and write it down",
+     "rationale": "Triage ends with a decision another person can act on."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Forward Security, System, PowerShell and Sysmon logs to a central collector",
+     "Record process creation (4688) with command lines, or install Sysmon",
+     "Raise the Security log size so it holds days, not hours",
+     "Turn on Defender tamper protection",
+     "Use Windows LAPS so each machine has its own local administrator password"
+    ],
+    "detection": [
+     "Office programs starting PowerShell, cmd or a script host",
+     "New services (7045), scheduled tasks (4698) or administrators (4732) outside a change window",
+     "The Security log being cleared (1102)",
+     "Defender turned off (5001) or its settings changed (5007)"
+    ],
+    "response": [
+     "Isolate the machine at the network and collect memory before shutting it down",
+     "Reset the passwords of every account that signed in, from a clean machine",
+     "Search other machines for the same hashes, services, tasks and addresses",
+     "Rebuild from a trusted image, after fixing the way in"
+    ]
+   },
+   "references": [
+    {
+     "title": "NIST SP 800-61 — Incident Response Recommendations",
+     "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    },
+    {
+     "title": "Microsoft — Events to Monitor",
+     "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor"
+    },
+    {
+     "title": "Microsoft — Autoruns",
+     "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 5,
+   "siemQueries": 3,
+   "purpleNotes": true
+  },
+  {
+   "id": "endpoint-logging-setup",
+   "title": "Endpoint Logging with Sysmon and auditd",
+   "subtitle": "Recording the Evidence Before You Need It",
+   "phase": "Detection",
+   "tactic": "Detection and Response",
+   "technique": "N/A",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "beginner",
+   "time": "45-60 minutes",
+   "overview": [
+    "Default logging misses much of what an investigation needs. Windows does not record new processes out of the box, and most Linux systems don't record which programs ran.",
+    "Objective: turn on useful logging on one Windows and one Linux lab machine, then prove that a harmless test action shows up in the logs.",
+    "Steps 1 to 5 are for Windows and steps 6 to 9 are for Linux. You can do either half by itself."
+   ],
+   "prerequisites": [
+    "A Windows lab VM with an administrator PowerShell window",
+    "A Linux lab VM with root access",
+    "Sysmon from Microsoft Sysinternals, copied over if the lab is offline",
+    "A Sysmon configuration file, such as SwiftOnSecurity or sysmon-modular"
+   ],
+   "steps": [
+    {
+     "title": "Windows: record new processes",
+     "rationale": "Event 4688 is the built-in record of what ran."
+    },
+    {
+     "title": "Windows: include command lines",
+     "rationale": "Without this, 4688 shows the program but not what it was told to do."
+    },
+    {
+     "title": "Windows: record PowerShell scripts",
+     "rationale": "Event 4104 stores the script text that PowerShell ran."
+    },
+    {
+     "title": "Windows: install Sysmon",
+     "rationale": "Adds hashes, parent processes, network connections and DNS lookups."
+    },
+    {
+     "title": "Windows: prove it works",
+     "rationale": "Logging that was never tested is an assumption."
+    },
+    {
+     "title": "Linux: install auditd",
+     "rationale": "auditd receives security events straight from the kernel."
+    },
+    {
+     "title": "Linux: write a starter rule set",
+     "rationale": "A few focused rules are easier to work with than recording everything."
+    },
+    {
+     "title": "Linux: load the rules",
+     "rationale": "Rules in rules.d take effect once they are compiled and loaded."
+    },
+    {
+     "title": "Linux: prove it works",
+     "rationale": "Trigger the rule with a harmless change and find it."
+    },
+    {
+     "title": "Send the logs off the machine",
+     "rationale": "Local logs can be erased by whoever controls the machine."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Forward logs as they are written, and limit who can delete them centrally",
+     "Apply the settings through Group Policy or configuration management, so every machine matches",
+     "Raise the Security and Sysmon log sizes so nothing is lost before it is forwarded",
+     "Lock auditd rules with -e 2 as the last rule, once the set is stable"
+    ],
+    "detection": [
+     "Alert when a machine stops sending events",
+     "Alert when the Sysmon service state (event 4) or configuration (event 16) changes",
+     "Alert when auditd stops or its rules change (CONFIG_CHANGE, DAEMON_END)",
+     "Alert when the Windows Security log is cleared (1102)"
+    ],
+    "response": [
+     "Treat logging that stops without a planned change as an incident until it is explained",
+     "Put the logging back, then review other sources for the missing period",
+     "Add a rule or data source for anything an investigation couldn't answer"
+    ]
+   },
+   "references": [
+    {
+     "title": "Microsoft — Sysmon",
+     "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+    },
+    {
+     "title": "SwiftOnSecurity — Sysmon configuration",
+     "url": "https://github.com/SwiftOnSecurity/sysmon-config"
+    },
+    {
+     "title": "sysmon-modular",
+     "url": "https://github.com/olafhartong/sysmon-modular"
+    },
+    {
+     "title": "auditd rule examples",
+     "url": "https://github.com/linux-audit/audit-userspace/tree/master/rules"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 4,
+   "siemQueries": 3,
    "purpleNotes": true
   }
  ]

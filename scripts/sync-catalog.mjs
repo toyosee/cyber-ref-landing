@@ -45,6 +45,7 @@ const scenarios = load('scenarios').map((s) => ({
   steps: s.steps.map(({ title, rationale }) => ({ title, rationale })),
   defense: s.defense,
   references: s.references ?? [],
+  sigmaRules: s.sigma_rules ?? [],
   logSources: s.log_sources?.length ?? 0,
   siemQueries: s.siem_queries?.length ?? 0,
   purpleNotes: Boolean(s.purple_team_notes),

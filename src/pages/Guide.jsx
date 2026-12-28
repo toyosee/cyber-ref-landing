@@ -16,12 +16,13 @@ export function Install() {
     <>
       <h1>Install and run</h1>
       <p>CyberRef is one file. There is no installer, and it doesn’t need an internet connection once you have it.</p>
-      <h2 id="downloads">Download version {release.version}</h2>
-      <table>
-        <thead><tr><th>System</th><th>File</th><th>Size</th></tr></thead>
+      <h2 id="downloads">Download</h2>
+      <p>The newest version is {release.version}, for Windows. The macOS and Linux files are still version {release.otherVersion}, so they don’t have the newest labs and commands yet.</p>
+      <table className="downloads">
+        <thead><tr><th>System</th><th>File</th><th>Version</th><th>Size</th></tr></thead>
         <tbody>
           {release.files.map((f) => (
-            <tr key={f.name}><td>{f.system}</td><td><a href={f.url}>{f.name}</a></td><td>{f.size}</td></tr>
+            <tr key={f.name}><td>{f.system}</td><td><a href={f.url}>{f.name}</a></td><td>{f.version}</td><td>{f.size}</td></tr>
           ))}
         </tbody>
       </table>
@@ -44,7 +45,7 @@ export function Install() {
       </dl>
       <h2>Use it on an offline machine</h2>
       <p>
-        Copy the file to a USB stick and run it from there, or copy it into the VM. It never contacts the internet.
+        Copy the file to a USB stick and run it from there, or copy it into the VM. It never contacts the internet by itself, though a few reference links open websites.
         The optional <Link to="/docs/ask">Ask CyberRef</Link> helper talks only to Ollama, which is on your own computer unless you change that.
       </p>
       <h2>Update or remove it</h2>
@@ -222,7 +223,8 @@ export function Placeholders() {
 
 export function Labs() {
   const withNotes = scenarios.filter((s) => s.purpleNotes).length
-  const siem = scenarios.find((s) => s.siemQueries)
+  const defense = scenarios.filter((s) => s.siemQueries)
+  const withSigma = scenarios.filter((s) => s.sigmaRules.length).length
   return (
     <>
       <h1>Working through a lab</h1>
@@ -235,7 +237,16 @@ export function Labs() {
         <li><strong>Defense.</strong> How to harden, detect and respond.</li>
         <li><strong>Purple team notes</strong>, in {withNotes} of the {scenarios.length} labs. How the attack looks to a defender.</li>
       </ul>
-      {siem && <p><Link to={`/docs/scenarios/${siem.id}`}>{siem.title}</Link> also has log sources and SIEM queries for Splunk, Elastic and Wazuh.</p>}
+      <h2>Defense labs</h2>
+      <p>These {defense.length} labs are about investigating and detecting, not attacking. They also have log sources and SIEM queries for Splunk, Elastic and Wazuh.</p>
+      <ul>{defense.map((s) => <li key={s.id}><Link to={`/docs/scenarios/${s.id}`}>{s.title}</Link></li>)}</ul>
+      <h2 id="sigma">Sigma rules</h2>
+      <p>
+        {withSigma} attack labs link to related detection rules from the public{' '}
+        <a href="https://github.com/SigmaHQ/sigma">Sigma project</a>. Sigma is a common format that converts to Splunk,
+        Elastic and other SIEMs.
+      </p>
+      <p>The links open GitHub, so they need internet. For an offline lab, save the rules you want before you disconnect.</p>
       <h2>A purple team exercise</h2>
       <ol>
         <li>Send your target’s logs to a lab SIEM.</li>
@@ -315,7 +326,7 @@ export function Troubleshooting() {
       <h2>Ask CyberRef can’t reach Ollama</h2>
       <p>See <Link to="/docs/ask">Ask CyberRef</Link>.</p>
       <h2>A slash won’t type, or the impact filter misses labs</h2>
-      <p>Those are bugs in version 0.4.0. <Link to="/docs#downloads">Download version {release.version}</Link>, which fixes both. The version is at the bottom of the app.</p>
+      <p>Those are bugs in version 0.4.0. <Link to="/docs#downloads">Download a newer version</Link>, which fixes both. The version is at the bottom of the app.</p>
       <h2>Something else</h2>
       <p><a href={release.issues}>Open an issue on GitHub</a> with your version and what you saw.</p>
     </>
@@ -326,6 +337,14 @@ export function Releases() {
   return (
     <>
       <h1>Release notes</h1>
+      <h2>0.6.0, 28 December 2026</h2>
+      <ul>
+        <li>Three defense labs: <Link to="/docs/scenarios/linux-host-triage">Linux Host Triage</Link>, <Link to="/docs/scenarios/windows-host-triage">Windows Compromise Triage</Link>, and <Link to="/docs/scenarios/endpoint-logging-setup">Endpoint Logging with Sysmon and auditd</Link>.</li>
+        <li>63 Linux auditing and incident response commands in a new category.</li>
+        <li>Links to public Sigma detection rules on 14 attack labs. These need internet.</li>
+        <li>Fixed: the Elastic and Wazuh queries, the Splunk log source step and the MITRE link in the log analysis lab, and lab commands that span several lines.</li>
+        <li>Windows only so far. macOS and Linux stay on 0.5.0.</li>
+      </ul>
       <h2>0.5.0, 28 December 2026</h2>
       <ul>
         <li>120 Windows and Active Directory commands in five new categories: administration, networking and firewall, event logs and auditing, hardening and Defender, and Active Directory.</li>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, ShieldAlert, ShieldCheck, Radar } from 'lucide-react'
+import { ArrowLeft, FileSearch, ShieldAlert, ShieldCheck, Radar } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { CategoryIcon } from '../icons.jsx'
@@ -133,6 +133,13 @@ export function Scenario({ scenario: s }) {
       <List items={s.defense.detection} />
       <h2><ShieldAlert className="icon" />Respond</h2>
       <List items={s.defense.response} />
+      {s.sigmaRules.length > 0 && (
+        <>
+          <h2><FileSearch className="icon" />Sigma detection rules</h2>
+          <p>Related public rules from the Sigma project. <Link to="/docs/labs#sigma">How to use them</Link></p>
+          <ul>{s.sigmaRules.map((r) => <li key={r.url}><a href={r.url}>{r.title}</a></li>)}</ul>
+        </>
+      )}
       <h2>References</h2>
       <ul>{s.references.map((r) => <li key={r.url}><a href={r.url}>{r.title}</a></li>)}</ul>
     </>

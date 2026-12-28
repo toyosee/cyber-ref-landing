@@ -1,7 +1,7 @@
 import {
   Activity, Archive, BookOpen, Box, Braces, BrickWall, Building2, Cable, Cpu, EthernetPort, FilePen, Files, FlaskConical, FolderTree,
   HardDrive, History, Info, Keyboard, Library, LifeBuoy, ListFilter, Lock, Network, Package, Repeat, Search,
-  MessageCircle, MonitorCog, ScrollText, Settings, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, SquareTerminal, Star, Target, Terminal, TriangleAlert, Users, Waypoints,
+  MessageCircle, MonitorCog, ScrollText, Settings, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, Siren, SquareTerminal, Star, Target, Terminal, TriangleAlert, Users, Waypoints,
   Workflow,
 } from 'lucide-react'
 
@@ -36,6 +36,7 @@ const categoryIcons = {
   'windows-event-logs': ScrollText,
   'windows-hardening-defender': ShieldCheck,
   'active-directory-administration': Building2,
+  'linux-auditing-incident-response': Siren,
 }
 
 const docIcons = {

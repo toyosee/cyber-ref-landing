@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Crosshair, Download, FlaskConical, Globe, MessageCircle, MonitorCog, MousePointerClick, Search, ShieldCheck, WifiOff } from 'lucide-react'
+import { ArrowRight, BookOpen, Crosshair, Download, Globe, MessageCircle, MousePointerClick, Radar, Search, ShieldCheck, Siren, Terminal, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { Copy } from '../Copy.jsx'
@@ -92,6 +92,8 @@ function LabPreview() {
   )
 }
 
+const defense = scenarios.filter((s) => s.siemQueries)
+const withSigma = scenarios.filter((s) => s.sigmaRules.length).length
 const largest = Math.max(...categories.map((c) => c.count))
 
 export default function Landing() {
@@ -110,7 +112,7 @@ export default function Landing() {
             <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
             <Link className="button ghost" to="/docs"><BookOpen className="icon" />Read the docs</Link>
           </div>
-          <p className="fine">{release.windows.size}, nothing to install. Also for <Link to="/docs#downloads">macOS and Linux</Link>.</p>
+          <p className="fine">{release.windows.size}, nothing to install. <Link to="/docs#downloads">macOS and Linux</Link> have version {release.otherVersion}.</p>
         </div>
         <div className="hero-demo">
           <p>Try it: change the target and watch every command follow.</p>
@@ -122,28 +124,26 @@ export default function Landing() {
         <h2>New in version {release.version}</h2>
         <ul className="news">
           <li>
-            <MonitorCog className="icon big" />
-            <h3>Windows and Active Directory</h3>
-            <p>120 new commands in five categories: administration, networking and firewall, event logs, hardening, and Active Directory.</p>
-            <Link to="/docs/library#windows-administration">See the categories</Link>
+            <Siren className="icon big" />
+            <h3>Three defense labs</h3>
+            <p>
+              Triage a <Link to="/docs/scenarios/linux-host-triage">Linux</Link> or{' '}
+              <Link to="/docs/scenarios/windows-host-triage">Windows</Link> machine you suspect is compromised, and set
+              up <Link to="/docs/scenarios/endpoint-logging-setup">Sysmon and auditd logging</Link>. Each has
+              log sources, SIEM queries and purple team notes.
+            </p>
           </li>
           <li>
-            <FlaskConical className="icon big" />
-            <h3>Two Active Directory labs</h3>
-            <p>AS-REP Roasting and DCSync, each with how to harden against it, detect it and respond.</p>
-            <Link to="/docs/scenarios">Browse the labs</Link>
+            <Terminal className="icon big" />
+            <h3>Linux incident response</h3>
+            <p>63 new commands for audit rules, login records, live triage, file integrity, preserving evidence and containment.</p>
+            <Link to="/docs/library#linux-auditing-incident-response">See the category</Link>
           </li>
           <li>
-            <MessageCircle className="icon big" />
-            <h3>Ask CyberRef</h3>
-            <p>An optional AI helper that answers from CyberRef’s own entries. It runs on your computer with Ollama, and is off until you turn it on.</p>
-            <Link to="/docs/ask">Set it up</Link>
-          </li>
-          <li>
-            <Search className="icon big" />
-            <h3>Better search</h3>
-            <p>Type words in any order, small typos included. Search now works from every screen.</p>
-            <Link to="/docs/search">How search works</Link>
+            <Radar className="icon big" />
+            <h3>Sigma detection rules</h3>
+            <p>{withSigma} attack labs now link to public rules you can convert for Splunk, Elastic and other SIEMs. The links need internet.</p>
+            <Link to="/docs/labs#sigma">How to use them</Link>
           </li>
         </ul>
       </section>
@@ -174,6 +174,19 @@ export default function Landing() {
 
       <section className="band split">
         <div>
+          <ShieldCheck className="icon big" />
+          <h2>Practice the defender’s side</h2>
+          <p>
+            In {defense.length} of the labs you only defend: triage a suspect machine, set up logging and build detections.
+            They come with log sources to check and queries for Splunk, Elastic and Wazuh.
+          </p>
+          <p><Link to="/docs/labs">Working through a lab<ArrowRight className="icon after" /></Link></p>
+        </div>
+        <img src="/shots/siem.webp" width="1600" height="626" loading="lazy" alt="SIEM queries for Splunk, Elastic and Wazuh in the Linux Host Triage lab" />
+      </section>
+
+      <section className="band split flip">
+        <div>
           <Search className="icon big" />
           <h2>Find it without leaving the keyboard</h2>
           <p>
@@ -182,7 +195,20 @@ export default function Landing() {
           </p>
           <p><Link to="/docs/search">Search and shortcuts<ArrowRight className="icon after" /></Link></p>
         </div>
-        <img src="/shots/palette.webp" width="1440" height="900" loading="lazy" alt="The CyberRef command palette showing results for “kerb”" />
+        <img src="/shots/palette.webp" width="1440" height="900" loading="lazy" alt="The CyberRef command palette showing results for “triage”" />
+      </section>
+
+      <section className="band split">
+        <div>
+          <MessageCircle className="icon big" />
+          <h2>Ask in plain language</h2>
+          <p>
+            Ask CyberRef is an optional AI helper that answers from the app’s own commands and labs, and links to the ones
+            it used. It runs on your computer with Ollama, and is off until you turn it on.
+          </p>
+          <p><Link to="/docs/ask">Set up Ask CyberRef<ArrowRight className="icon after" /></Link></p>
+        </div>
+        <img src="/shots/ask.webp" width="1600" height="398" loading="lazy" alt="The Ask CyberRef screen before it is turned on" />
       </section>
 
       <section className="band split flip">
