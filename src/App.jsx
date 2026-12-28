@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Download } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Download, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { docs, pageFor } from './pages.jsx'
 import { DocIcon } from './icons.jsx'
@@ -20,18 +20,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="top">
-        <Link className="brand" to="/">
-          <img src="/logo.png" alt="" width="36" height="36" />
-          <span>CyberRef</span>
-        </Link>
-        <nav aria-label="Main">
-          <NavLink to="/docs/scenarios">Labs</NavLink>
-          <NavLink to="/docs" end>Docs</NavLink>
-          <NavLink to="/about">About</NavLink>
-          <a className="button small" href={release.windows.url}><Download className="icon" />Download</a>
-        </nav>
-      </header>
+      <Header key={pathname + hash} />
       {inDocs ? <Docs key={pathname} pathname={pathname}><Page /></Docs> : <main id="main"><Page /></main>}
       <footer>
         <p>
@@ -48,6 +37,52 @@ export default function App() {
         </p>
       </footer>
     </>
+  )
+}
+
+// Keyed by address in App, so following a link closes the open menu.
+function Header() {
+  const [open, setOpen] = useState(false)
+  const toggle = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current.focus()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const Icon = open ? X : Menu
+  // Also covers links to the page you are already on.
+  const closeOnLink = (e) => e.target.closest('a') && setOpen(false)
+  return (
+    <header className="top">
+      <Link className="brand" to="/">
+        <img src="/logo.png" alt="" width="36" height="36" />
+        <span>CyberRef</span>
+      </Link>
+      <button
+        ref={toggle}
+        type="button"
+        className="menu-toggle"
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open}
+        aria-controls="main-menu"
+        onClick={() => setOpen(!open)}
+      >
+        <Icon />
+      </button>
+      <nav id="main-menu" aria-label="Main" className={open ? 'open' : undefined} onClick={closeOnLink}>
+        <NavLink to="/docs/scenarios">Labs</NavLink>
+        <NavLink to="/docs" end>Docs</NavLink>
+        <NavLink to="/about">About</NavLink>
+        <a className="button small" href={release.windows.url}><Download className="icon" />Download</a>
+      </nav>
+    </header>
   )
 }
 
