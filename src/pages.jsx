@@ -7,11 +7,13 @@ import * as guide from './pages/Guide.jsx'
 
 // The order here is the order of the documentation sidebar.
 export const docs = [
-  { path: '/docs', label: 'Install and run', title: 'Install and run', description: 'Download CyberRef, get past the Windows warning, and open it in your browser.', Page: guide.Install },
+  { path: '/docs', label: 'Install and run', title: 'Install and run', description: 'Download CyberRef, start it on Windows, macOS or Linux, and open it in your browser.', Page: guide.Install },
+  { path: '/docs/unsigned', label: '“App not signed” warnings', title: '“App not signed” warnings', description: 'Why Windows and macOS warn about CyberRef, how to check your copy, and how to run it.', Page: guide.Unsigned },
   { path: '/docs/search', label: 'Search and shortcuts', title: 'Search and shortcuts', description: 'Find commands and labs with search, the command palette and the keyboard.', Page: guide.Search },
   { path: '/docs/placeholders', label: 'Placeholders', title: 'Placeholders', description: 'Type a target address once and have every command use it.', Page: guide.Placeholders },
   { path: '/docs/labs', label: 'Working through a lab', title: 'Working through a lab', description: 'What a scenario contains, how to filter the list, and how to export one.', Page: guide.Labs },
   { path: '/docs/favorites', label: 'Favorites and recents', title: 'Favorites and recents', description: 'Star what you use often, and know where CyberRef keeps it.', Page: guide.Favorites },
+  { path: '/docs/ask', label: 'Ask CyberRef (AI)', title: 'Ask CyberRef', description: 'Set up the optional AI helper that answers questions from CyberRef’s own entries.', Page: guide.Ask },
   { path: '/docs/options', label: 'Command-line options', title: 'Command-line options', description: 'Change the port, or run CyberRef without opening a browser.', Page: guide.Options },
   { path: '/docs/library', label: 'Command library', title: 'Command library', description: `All ${catalog.categories.length} command categories in CyberRef, with samples from each.`, Page: Library },
   { path: '/docs/scenarios', label: 'Scenario catalogue', title: 'Scenario catalogue', description: `The ${catalog.scenarios.length} guided labs in CyberRef, filtered by phase, impact and difficulty.`, Page: Scenarios },
@@ -29,7 +31,7 @@ const scenarioPages = catalog.scenarios.map((scenario) => ({
 const landing = {
   path: '/',
   title: 'CyberRef: offline command reference and security labs',
-  description: `A ${catalog.commandCount}-command Linux and Kali reference with ${catalog.scenarios.length} guided security labs, in one Windows file that works offline.`,
+  description: `A ${catalog.commandCount}-command Linux, Windows and Active Directory reference with ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
   Page: Landing,
 }
 

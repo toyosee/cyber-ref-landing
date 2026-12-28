@@ -5,35 +5,48 @@ import { release } from '../release.js'
 
 const { scenarios } = catalog
 
+const checksumCommands = [
+  ['Windows (PowerShell)', `Get-FileHash .\\${release.windows.name} -Algorithm SHA256`],
+  ['macOS', 'shasum -a 256 cyberref_darwin_arm64'],
+  ['Linux', 'sha256sum cyberref_linux_amd64'],
+]
+
 export function Install() {
   return (
     <>
       <h1>Install and run</h1>
       <p>CyberRef is one file. There is no installer, and it doesn’t need an internet connection once you have it.</p>
-      <h2>Requirements</h2>
-      <ul>
-        <li>64-bit Windows. There are no macOS or Linux downloads yet.</li>
-        <li>A current web browser.</li>
-      </ul>
-      <h2>Start it</h2>
+      <h2 id="downloads">Download version {release.version}</h2>
+      <table>
+        <thead><tr><th>System</th><th>File</th><th>Size</th></tr></thead>
+        <tbody>
+          {release.files.map((f) => (
+            <tr key={f.name}><td>{f.system}</td><td><a href={f.url}>{f.name}</a></td><td>{f.size}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>Start it on Windows</h2>
       <ol>
-        <li><a href={release.download}>Download cyberref.exe</a> (version {release.version}, {release.size}).</li>
-        <li>Double-click the file. A console window opens, and then your browser at <code>http://localhost:8787</code>.</li>
+        <li>Double-click <code>cyberref.exe</code>. If Windows warns you that the app isn’t recognized or signed, see <Link to="/docs/unsigned">“App not signed” warnings</Link>.</li>
+        <li>A console window opens, and then your browser at <code>http://localhost:8787</code>.</li>
         <li>Keep the console window open while you work. To stop, press <kbd>Ctrl</kbd> <kbd>C</kbd> in it.</li>
       </ol>
-      <h2 id="smartscreen">If Windows shows a warning</h2>
-      <p>
-        “Windows protected your PC” appears because the file isn’t code-signed yet. Choose <strong>More info</strong>, then{' '}
-        <strong>Run anyway</strong>. Only do this for a file you downloaded from the{' '}
-        <a href={release.all}>official releases page</a>. You can check it first.
-      </p>
+      <h2>Start it on macOS or Linux</h2>
+      <p>In a terminal, in the folder with the file, allow it to run and start it. Use the name of the file you downloaded:</p>
+      <Code>{'chmod +x cyberref_linux_amd64\n./cyberref_linux_amd64'}</Code>
+      <p>macOS blocks it the first time. See <Link to="/docs/unsigned#macos">the steps for macOS</Link>.</p>
       <h2 id="checksum">Check the download</h2>
-      <p>In PowerShell, in the folder with the file, run:</p>
-      <Code>Get-FileHash .\cyberref.exe -Algorithm SHA256</Code>
-      <p>For version {release.version} the result should be the value below. Upper and lower case don’t matter.</p>
-      <Code>{release.sha256}</Code>
+      <p>A checksum shows that your file is the one that was published. Run the command for your system in the folder with the file:</p>
+      {checksumCommands.map(([system, command]) => <div key={system}><p>{system}</p><Code>{command}</Code></div>)}
+      <p>Compare the result with the value for your file. Upper and lower case don’t matter. If it differs, delete the file and download it again.</p>
+      <dl className="sums">
+        {release.files.map((f) => <div key={f.name}><dt>{f.name}</dt><dd><code>{f.sha256}</code></dd></div>)}
+      </dl>
       <h2>Use it on an offline machine</h2>
-      <p>Copy <code>cyberref.exe</code> to a USB stick and run it from there, or copy it into the VM. It makes no network requests of its own.</p>
+      <p>
+        Copy the file to a USB stick and run it from there, or copy it into the VM. It never contacts the internet.
+        The optional <Link to="/docs/ask">Ask CyberRef</Link> helper talks only to Ollama, which is on your own computer unless you change that.
+      </p>
       <h2>Update or remove it</h2>
       <p>
         To update, replace the file with the newer one. Your favorites and saved values are kept by your browser, so they stay.
@@ -48,6 +61,100 @@ export function Install() {
   )
 }
 
+export function Unsigned() {
+  return (
+    <>
+      <h1>“App not signed” warnings</h1>
+      <p>
+        You may see a warning that CyberRef is unrecognized, not signed or from an unknown publisher. That is expected.
+        On Windows, choose <strong>More info</strong>, then <strong>Run anyway</strong>.
+      </p>
+      <h2>What the warning means</h2>
+      <p>
+        Developers can buy a certificate that proves who published an app. CyberRef doesn’t have one yet, so your
+        computer can’t confirm who made it. The warning doesn’t mean that a virus was found.
+      </p>
+      <h2>Check your copy first</h2>
+      <p>
+        Because the publisher can’t be confirmed, make sure you have the real file. Download it only from this site or the{' '}
+        <a href={release.all}>official releases page</a>, and <Link to="/docs#checksum">compare its checksum</Link>.
+        If your antivirus names a specific threat, don’t run the file. <a href={release.issues}>Report it</a> instead.
+      </p>
+      <h2>Your browser won’t keep the download</h2>
+      <p>Microsoft Edge may say that the file “isn’t commonly downloaded”:</p>
+      <ol>
+        <li>Press <kbd>Ctrl</kbd> <kbd>J</kbd> to open your downloads.</li>
+        <li>Open the three-dot menu beside <code>cyberref.exe</code> and choose <strong>Keep</strong>.</li>
+        <li>Choose <strong>Show more</strong>, then <strong>Keep anyway</strong>.</li>
+      </ol>
+      <p>In other browsers, open the download list and look for a similar option to keep the file.</p>
+      <h2 id="smartscreen">“Windows protected your PC”</h2>
+      <ol>
+        <li>Choose <strong>More info</strong>. The button to continue is hidden until you do.</li>
+        <li>Check that the app name is <code>cyberref.exe</code>. The publisher shows as unknown.</li>
+        <li>Choose <strong>Run anyway</strong>.</li>
+      </ol>
+      <h2>There is no “Run anyway” button</h2>
+      <p>Two things can cause this:</p>
+      <ul>
+        <li>
+          <strong>Smart App Control is on.</strong> This Windows 11 feature blocks unsigned apps, and{' '}
+          <a href="https://support.microsoft.com/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003">Microsoft offers no way to allow a single app</a>.
+          We don’t recommend turning it off just for CyberRef. Run CyberRef in a virtual machine or on another computer instead.
+        </li>
+        <li><strong>Your computer is managed</strong> by a school or employer. Ask your IT team, or use your own lab machine.</li>
+      </ul>
+      <h2 id="macos">macOS says it can’t check the app</h2>
+      <ol>
+        <li>Try to start CyberRef once, then close the message without moving the file to the trash.</li>
+        <li>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>, and scroll down.</li>
+        <li>Choose <strong>Open Anyway</strong>, then confirm.</li>
+        <li>Start CyberRef again.</li>
+      </ol>
+      <p>These are <a href="https://support.apple.com/en-au/102445">Apple’s steps for apps from outside the App Store</a>. You only need them once for each version.</p>
+    </>
+  )
+}
+
+export function Ask() {
+  return (
+    <>
+      <h1>Ask CyberRef</h1>
+      <p>
+        Ask CyberRef answers questions in plain language, using CyberRef’s own commands and labs. It is optional and off
+        by default. Everything else works without it.
+      </p>
+      <h2>Set it up</h2>
+      <p>The AI model runs in Ollama, a free program you install separately. CyberRef doesn’t include or download a model.</p>
+      <ol>
+        <li>Install Ollama from <a href="https://ollama.com">ollama.com</a>.</li>
+        <li>Download a model in a terminal. This small one is about 520 MB:</li>
+      </ol>
+      <Code>ollama pull qwen3:0.6b</Code>
+      <ol start="3">
+        <li>In CyberRef, open <strong>Ask CyberRef</strong> in the sidebar and choose <strong>Turn on Ask CyberRef</strong>.</li>
+      </ol>
+      <p>
+        Larger models give better answers but need more memory. If you have several, pick one under the question box.
+        For an offline machine, install Ollama and the model before you disconnect it.
+      </p>
+      <h2>Ask a question</h2>
+      <p>
+        Once it’s on, a chat button on the right opens it from any screen. Name a tool or a technique for the best results.
+        Under each answer are the CyberRef entries it was based on. Select one to open it.
+      </p>
+      <p className="note">AI answers can be wrong. Check the linked entries before you run a command.</p>
+      <h2>Privacy</h2>
+      <p>Your questions go only to Ollama on your own computer, unless you point CyberRef at another address. Nothing contacts Ollama until you turn the helper on.</p>
+      <h2>If it can’t reach Ollama</h2>
+      <p>Make sure Ollama is running, then choose <strong>Check again</strong>. If Ollama uses a different address, start CyberRef with it:</p>
+      <Code>.\cyberref.exe --ollama http://127.0.0.1:11434</Code>
+      <h2>Turn it off</h2>
+      <p>Choose <strong>Turn off Ask CyberRef</strong> at the bottom of its page.</p>
+    </>
+  )
+}
+
 export function Search() {
   return (
     <>
@@ -55,20 +162,20 @@ export function Search() {
       <h2>Search box</h2>
       <p>
         Results update as you type and come in two groups: labs, then commands. Command search covers the command,
-        its description, its notes and its tags. Exact matches come first, followed by looser ones that contain your
-        letters in order.
+        its description, its notes and its tags. Words can be in any order, so “port scan nmap” finds the nmap commands. Exact matches come
+        first, and small typos in longer words are forgiven.
       </p>
       <h2>Command palette</h2>
       <p>
         Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere (<kbd>Cmd</kbd> <kbd>K</kbd> on a Mac keyboard). Type to find a command or
-        lab, move with the arrow keys and press <kbd>Enter</kbd>. It can also switch views, clear your saved placeholder
+        lab, move with the arrow keys and press <kbd>Enter</kbd>. It can also switch views, open Ask CyberRef, clear your saved placeholder
         values and clear your favorites.
       </p>
       <h2>Keyboard shortcuts</h2>
       <table>
         <thead><tr><th>Key</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><kbd>/</kbd></td><td>Go to the search box</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Go to the search box, unless you are typing in a field</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Open or close the command palette</td></tr>
           <tr><td><kbd>Esc</kbd></td><td>Clear the search, or close the palette</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>C</kbd> in the console</td><td>Stop CyberRef</td></tr>
@@ -175,9 +282,11 @@ export function Options() {
         <tbody>
           <tr><td><code>--port 9000</code></td><td>Start at port 9000 instead of 8787</td></tr>
           <tr><td><code>--no-open</code></td><td>Don’t open a browser</td></tr>
+          <tr><td><code>--ollama http://127.0.0.1:11434</code></td><td>Where to find Ollama, for <Link to="/docs/ask">Ask CyberRef</Link></td></tr>
         </tbody>
       </table>
       <Code>.\cyberref.exe --port 9000 --no-open</Code>
+      <p>On macOS and Linux, use the name of your file, for example <code>./cyberref_linux_amd64</code>.</p>
       <h2>If the port is taken</h2>
       <p>CyberRef tries the next port, up to 49 above the one you asked for. The console window prints the address it settled on.</p>
       <h2>Reaching it from another computer</h2>
@@ -190,22 +299,23 @@ export function Troubleshooting() {
   return (
     <>
       <h1>Troubleshooting</h1>
-      <h2>Windows blocks the file</h2>
-      <p>See <Link to="/docs#smartscreen">If Windows shows a warning</Link>.</p>
+      <h2>It says the app is not signed or not recognized</h2>
+      <p>On Windows, choose <strong>More info</strong>, then <strong>Run anyway</strong>. For every other case, including macOS and a missing button, see <Link to="/docs/unsigned">“App not signed” warnings</Link>.</p>
+      <h2>“Permission denied” on macOS or Linux</h2>
+      <p>The file isn’t allowed to run yet. Use <code>chmod +x</code> on it, as shown in <Link to="/docs">Install and run</Link>.</p>
       <h2>The browser didn’t open</h2>
       <p>Open the address printed in the console window yourself. It is normally <code>http://localhost:8787</code>.</p>
       <h2>The page stopped responding</h2>
-      <p>The console window was probably closed. Start <code>cyberref.exe</code> again and reload the page.</p>
+      <p>The console window was probably closed. Start CyberRef again and reload the page.</p>
       <h2 id="missing">Favorites or saved values are missing</h2>
       <p>
         Check the port in the address bar. A second copy of CyberRef runs on a different port, with its own favorites. Close
         both copies and start one. Private windows and other browsers also keep their own.
       </p>
-      <h2>Known issues in version 0.4.0</h2>
-      <ul>
-        <li><strong>You can’t type a slash.</strong> The <kbd>/</kbd> key always jumps to the search box, even while you are typing in a field. Paste values that contain one, such as a file path.</li>
-        <li><strong>The impact filter misses labs.</strong> Confidentiality, Integrity and Availability show few or no results in the app. Use the filters in the <Link to="/docs/scenarios">catalogue here</Link> instead.</li>
-      </ul>
+      <h2>Ask CyberRef can’t reach Ollama</h2>
+      <p>See <Link to="/docs/ask">Ask CyberRef</Link>.</p>
+      <h2>A slash won’t type, or the impact filter misses labs</h2>
+      <p>Those are bugs in version 0.4.0. <Link to="/docs#downloads">Download version {release.version}</Link>, which fixes both. The version is at the bottom of the app.</p>
       <h2>Something else</h2>
       <p><a href={release.issues}>Open an issue on GitHub</a> with your version and what you saw.</p>
     </>
@@ -216,6 +326,17 @@ export function Releases() {
   return (
     <>
       <h1>Release notes</h1>
+      <h2>0.5.0, 28 December 2026</h2>
+      <ul>
+        <li>120 Windows and Active Directory commands in five new categories: administration, networking and firewall, event logs and auditing, hardening and Defender, and Active Directory.</li>
+        <li>Two new Active Directory labs: <Link to="/docs/scenarios/asrep-roasting">AS-REP Roasting</Link> and <Link to="/docs/scenarios/dcsync">DCSync</Link>.</li>
+        <li><Link to="/docs/ask">Ask CyberRef</Link>, an optional AI helper that runs on your computer with Ollama.</li>
+        <li>Search takes words in any order, allows small typos and works from every screen.</li>
+        <li>29 more commands use placeholders.</li>
+        <li>Downloads for macOS and Linux.</li>
+        <li>Line icons in place of emojis, and the ToyotechICT logo as the browser icon.</li>
+        <li>Fixed: typing a slash in search and in fields, the impact filter, misplaced subheadings, and exported scripts.</li>
+      </ul>
       <h2>0.4.0, 4 October 2026</h2>
       <ul>
         <li>Seven new labs: XSS session hijacking, XXE injection, SMB relay, Kerberoasting, Linux privilege escalation, reverse shells, and log analysis and detection.</li>

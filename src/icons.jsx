@@ -1,7 +1,7 @@
 import {
-  Activity, Archive, BookOpen, Box, Braces, BrickWall, Cable, Cpu, FilePen, Files, FlaskConical, FolderTree,
+  Activity, Archive, BookOpen, Box, Braces, BrickWall, Building2, Cable, Cpu, EthernetPort, FilePen, Files, FlaskConical, FolderTree,
   HardDrive, History, Info, Keyboard, Library, LifeBuoy, ListFilter, Lock, Network, Package, Repeat, Search,
-  Settings, Shield, SlidersHorizontal, SquareTerminal, Star, Target, Terminal, TriangleAlert, Users, Waypoints,
+  MessageCircle, MonitorCog, ScrollText, Settings, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, SquareTerminal, Star, Target, Terminal, TriangleAlert, Users, Waypoints,
   Workflow,
 } from 'lucide-react'
 
@@ -31,14 +31,21 @@ const categoryIcons = {
   'netcat-shells': Cable,
   'reverse-shells': SquareTerminal,
   'tunneling-pivoting': Waypoints,
+  'windows-administration': MonitorCog,
+  'windows-networking-firewall': EthernetPort,
+  'windows-event-logs': ScrollText,
+  'windows-hardening-defender': ShieldCheck,
+  'active-directory-administration': Building2,
 }
 
 const docIcons = {
   '/docs': BookOpen,
+  '/docs/unsigned': ShieldAlert,
   '/docs/search': Search,
   '/docs/placeholders': Braces,
   '/docs/labs': FlaskConical,
   '/docs/favorites': Star,
+  '/docs/ask': MessageCircle,
   '/docs/options': Terminal,
   '/docs/library': Library,
   '/docs/scenarios': Target,

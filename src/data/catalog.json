@@ -1,5 +1,5 @@
 {
- "commandCount": 515,
+ "commandCount": 635,
  "categories": [
   {
    "id": "file-directory-navigation",
@@ -375,19 +375,19 @@
    "count": 15,
    "samples": [
     {
-     "cmd": "nmap target",
+     "cmd": "nmap {TARGET}",
      "desc": "Port scan"
     },
     {
-     "cmd": "nmap -A -p- target",
+     "cmd": "nmap -A -p- {TARGET}",
      "desc": "Aggressive full scan"
     },
     {
-     "cmd": "sqlmap -u \"url?id=1\" --dbs",
+     "cmd": "sqlmap -u \"{URL}?id=1\" --dbs",
      "desc": "SQL injection"
     },
     {
-     "cmd": "hydra -L users -P pass ssh://target",
+     "cmd": "hydra -L users -P pass ssh://{TARGET}",
      "desc": "SSH brute force"
     }
    ]
@@ -539,6 +539,121 @@
     {
      "cmd": "ssh -D 1080 -N -f user@pivot",
      "desc": "Background SOCKS proxy without a shell"
+    }
+   ]
+  },
+  {
+   "id": "windows-administration",
+   "title": "Windows Administration",
+   "count": 30,
+   "samples": [
+    {
+     "cmd": "systeminfo",
+     "desc": "OS version, uptime, domain and installed updates"
+    },
+    {
+     "cmd": "Get-ComputerInfo",
+     "desc": "Detailed system information (PowerShell)"
+    },
+    {
+     "cmd": "hostname",
+     "desc": "Computer name"
+    },
+    {
+     "cmd": "whoami /all",
+     "desc": "Your account, groups and privileges"
+    }
+   ]
+  },
+  {
+   "id": "windows-networking-firewall",
+   "title": "Windows Networking & Firewall",
+   "count": 22,
+   "samples": [
+    {
+     "cmd": "ipconfig /all",
+     "desc": "Full IP configuration"
+    },
+    {
+     "cmd": "Get-NetIPConfiguration",
+     "desc": "IP address, gateway and DNS per adapter"
+    },
+    {
+     "cmd": "Get-NetAdapter",
+     "desc": "Adapters, link state and speed"
+    },
+    {
+     "cmd": "ipconfig /flushdns",
+     "desc": "Clear the DNS cache"
+    }
+   ]
+  },
+  {
+   "id": "windows-event-logs",
+   "title": "Windows Event Logs & Auditing",
+   "count": 19,
+   "samples": [
+    {
+     "cmd": "Get-WinEvent -ListLog * | Where-Object RecordCount -gt 0",
+     "desc": "Logs that contain events"
+    },
+    {
+     "cmd": "Get-WinEvent -LogName System -MaxEvents 20",
+     "desc": "Latest 20 system events"
+    },
+    {
+     "cmd": "wevtutil epl Security {FOLDER}\\security.evtx",
+     "desc": "Export the Security log to a file"
+    },
+    {
+     "cmd": "Get-WinEvent -Path {FOLDER}\\security.evtx -MaxEvents 50",
+     "desc": "Read an exported log file"
+    }
+   ]
+  },
+  {
+   "id": "windows-hardening-defender",
+   "title": "Windows Hardening & Defender",
+   "count": 21,
+   "samples": [
+    {
+     "cmd": "Get-MpComputerStatus",
+     "desc": "Protection state and definition dates"
+    },
+    {
+     "cmd": "Update-MpSignature",
+     "desc": "Update malware definitions"
+    },
+    {
+     "cmd": "Start-MpScan -ScanType QuickScan",
+     "desc": "Run a quick scan"
+    },
+    {
+     "cmd": "Start-MpScan -ScanType FullScan",
+     "desc": "Run a full scan"
+    }
+   ]
+  },
+  {
+   "id": "active-directory-administration",
+   "title": "Active Directory Administration",
+   "count": 28,
+   "samples": [
+    {
+     "cmd": "Import-Module ActiveDirectory",
+     "desc": "Load the AD commands"
+    },
+    {
+     "cmd": "Get-ADDomain",
+     "desc": "Domain details and operations masters"
+    },
+    {
+     "cmd": "Get-ADDomainController -Filter *",
+     "desc": "List domain controllers"
+    },
+    {
+     "cmd": "Get-ADUser {USER} -Properties *",
+     "desc": "Everything stored about a user"
     }
    ]
   }
@@ -1925,6 +2040,182 @@
    ],
    "logSources": 6,
    "siemQueries": 5,
+   "purpleNotes": true
+  },
+  {
+   "id": "asrep-roasting",
+   "title": "AS-REP Roasting",
+   "subtitle": "Offline Cracking of Accounts Without Kerberos Pre-Authentication",
+   "phase": "Credential Access",
+   "tactic": "Credential Access",
+   "technique": "T1558.004",
+   "mitreUrl": "https://attack.mitre.org/techniques/T1558/004/",
+   "impact": {
+    "confidentiality": "critical",
+    "integrity": "high",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "15-40 minutes",
+   "overview": [
+    "Kerberos normally requires pre-authentication: before the KDC issues an AS-REP, the client must prove it knows the password by encrypting a timestamp. When an account has pre-authentication disabled, the KDC will return an AS-REP to anyone who asks. Part of that reply is encrypted with the account's password hash, so it can be cracked offline — no valid credentials needed to request it.",
+    "Objective: find accounts that do not require pre-authentication, request their AS-REP, and crack the recovered hashes offline.",
+    "Use only in an isolated lab you are authorised to test."
+   ],
+   "prerequisites": [
+    "Network access to a Domain Controller",
+    "A list of usernames, or domain credentials to enumerate them",
+    "Impacket's GetNPUsers.py (or Rubeus on Windows)",
+    "hashcat or john for offline cracking",
+    "AD lab environment"
+   ],
+   "steps": [
+    {
+     "title": "Find accounts without pre-authentication",
+     "rationale": "Only accounts with pre-auth disabled are roastable."
+    },
+    {
+     "title": "Enumerate from the directory with credentials",
+     "rationale": "A low-privileged account can list every vulnerable user at once."
+    },
+    {
+     "title": "Review the extracted hashes",
+     "rationale": "Confirm the format and count the targets."
+    },
+    {
+     "title": "Crack the hashes offline",
+     "rationale": "Accounts with pre-auth disabled are often old and weakly protected."
+    },
+    {
+     "title": "Verify the recovered credentials",
+     "rationale": "Confirm the password still grants access."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Remove 'Do not require Kerberos preauthentication' from every account that has it unless an application truly needs it",
+     "Audit for the DONT_REQ_PREAUTH flag regularly (the detection query below)",
+     "Give any account that must keep pre-auth disabled a long random password, or make it a gMSA",
+     "Disable RC4 for Kerberos and enforce AES to slow offline cracking"
+    ],
+    "detection": [
+     "Monitor for 4768 (AS-REQ) events where pre-authentication type is 0 and encryption type is 0x17 (RC4)",
+     "A burst of AS-REQ events for many accounts from one source is a roasting sweep",
+     "LDAP searches filtering on userAccountControl bit 0x400000 (DONT_REQ_PREAUTH) can indicate enumeration",
+     "Honeypot account with pre-auth disabled and a strong password — any request for it is suspicious"
+    ],
+    "response": [
+     "Re-enable pre-authentication on the affected accounts",
+     "Reset the passwords of any account whose AS-REP was requested",
+     "Enforce AES-only encryption on the KDC",
+     "Review logs for earlier AS-REQ patterns matching this activity"
+    ]
+   },
+   "references": [
+    {
+     "title": "MITRE ATT&CK — AS-REP Roasting",
+     "url": "https://attack.mitre.org/techniques/T1558/004/"
+    },
+    {
+     "title": "Impacket — GetNPUsers.py",
+     "url": "https://github.com/fortra/impacket"
+    },
+    {
+     "title": "Microsoft — Kerberos pre-authentication",
+     "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview"
+    }
+   ],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": true
+  },
+  {
+   "id": "dcsync",
+   "title": "DCSync",
+   "subtitle": "Replicating Directory Secrets to Extract Password Hashes",
+   "phase": "Credential Access",
+   "tactic": "Credential Access",
+   "technique": "T1003.006",
+   "mitreUrl": "https://attack.mitre.org/techniques/T1003/006/",
+   "impact": {
+    "confidentiality": "critical",
+    "integrity": "critical",
+    "availability": "none"
+   },
+   "difficulty": "advanced",
+   "time": "15-30 minutes",
+   "overview": [
+    "Domain controllers replicate directory data, including password hashes, using the Directory Replication Service (DRS) protocol. Any principal granted the replication rights (Replicating Directory Changes and Replicating Directory Changes All) can ask a DC to replicate secrets to it — without logging on to the DC or running code on it. This is DCSync.",
+    "It is a post-compromise technique: the attacker already holds an account with replication rights, usually after escalating to Domain Admin or finding an over-privileged account. Extracting the krbtgt hash this way is what enables a Golden Ticket.",
+    "Objective: confirm which principals hold replication rights, then replicate the hashes of a target account (and krbtgt) in a lab.",
+    "Use only in an isolated lab you are authorised to test. DCSync against production is a serious compromise of the whole domain."
+   ],
+   "prerequisites": [
+    "An account with Replicating Directory Changes (All) rights — e.g. Domain Admin in the lab",
+    "Network access to a Domain Controller",
+    "Impacket's secretsdump.py (or Mimikatz on Windows)",
+    "BloodHound (optional) to map who already has the rights",
+    "AD lab environment"
+   ],
+   "steps": [
+    {
+     "title": "Find who holds replication rights",
+     "rationale": "These principals can perform DCSync; the list should be short."
+    },
+    {
+     "title": "Replicate one account's secrets",
+     "rationale": "Confirm the rights work against a single target before the whole domain."
+    },
+    {
+     "title": "Replicate the krbtgt account",
+     "rationale": "The krbtgt hash signs all Kerberos tickets; it is the key lab objective."
+    },
+    {
+     "title": "Replicate all domain hashes (lab only)",
+     "rationale": "Shows the full blast radius of the rights."
+    },
+    {
+     "title": "Confirm a recovered hash with pass-the-hash",
+     "rationale": "Verify the extracted material grants access."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Audit who holds Replicating Directory Changes and Replicating Directory Changes All — only DCs and a minimal set of admins should",
+     "Remove replication rights from any user or service account that does not need them",
+     "Keep Domain Admin and equivalent membership as small as possible; DCSync follows from that access",
+     "Rotate the krbtgt password twice (with time between) if a Golden Ticket is suspected",
+     "Use tiered administration so DA-equivalent credentials are not exposed on workstations"
+    ],
+    "detection": [
+     "Monitor 4662 events for the replication GUIDs 1131f6aa-/1131f6ad-9c07-11d1-f79f-00c04fc2dcd2 where the account is not a domain controller",
+     "Watch for DRSUAPI DsGetNCChanges replication requests from a source that is not a known DC (network or DC monitoring)",
+     "Alert on any new ACE granting the replication rights on the domain object",
+     "BloodHound review: flag non-DC principals with the DCSync edge"
+    ],
+    "response": [
+     "Remove the unexpected replication rights immediately",
+     "Rotate krbtgt twice and reset passwords for any accounts whose hashes were pulled",
+     "Treat a full -just-dc dump as a whole-domain credential compromise and plan a domain-wide reset",
+     "Investigate how the principal obtained the rights and close that path"
+    ]
+   },
+   "references": [
+    {
+     "title": "MITRE ATT&CK — DCSync",
+     "url": "https://attack.mitre.org/techniques/T1003/006/"
+    },
+    {
+     "title": "Impacket — secretsdump.py",
+     "url": "https://github.com/fortra/impacket"
+    },
+    {
+     "title": "Microsoft — AD DS replication rights",
+     "url": "https://learn.microsoft.com/en-us/windows/win32/ad/directory-replication"
+    }
+   ],
+   "logSources": 0,
+   "siemQueries": 0,
    "purpleNotes": true
   }
  ]

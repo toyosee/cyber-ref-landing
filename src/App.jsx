@@ -29,7 +29,7 @@ export default function App() {
           <NavLink to="/docs/scenarios">Labs</NavLink>
           <NavLink to="/docs" end>Docs</NavLink>
           <NavLink to="/about">About</NavLink>
-          <a className="button small" href={release.download}><Download className="icon" />Download</a>
+          <a className="button small" href={release.windows.url}><Download className="icon" />Download</a>
         </nav>
       </header>
       {inDocs ? <Docs key={pathname} pathname={pathname}><Page /></Docs> : <main id="main"><Page /></main>}

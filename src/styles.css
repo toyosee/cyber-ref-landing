@@ -92,6 +92,16 @@ button { cursor: pointer; }
 .copy { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 104px; padding: 0 12px; border: 1px solid var(--control); border-radius: 7px; background: transparent; color: inherit; font-size: 14px; }
 .copy:hover { border-color: var(--cyan); color: var(--cyan); }
 
+.hero .new { font-family: var(--display); font-weight: 600; font-size: 17px; margin: 0 0 14px; }
+.hero .new a { color: var(--cyan); }
+.news { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px clamp(24px, 3vw, 44px); }
+.news h3 { font-size: 21px; margin: 0 0 8px; }
+.news p { margin: 0 0 10px; color: var(--soft); }
+.sums { margin: 0; }
+.sums div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sums dt { font-family: var(--mono); font-size: 15px; }
+.sums dd { margin: 0; color: var(--soft); font-size: 15px; }
+
 .band { padding: clamp(44px, 6vw, 88px) var(--gutter); }
 .tint { background: var(--surface); border-block: 1px solid var(--line); }
 .picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }

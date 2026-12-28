@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Crosshair, Download, Globe, MousePointerClick, Search, ShieldCheck, WifiOff } from 'lucide-react'
+import { ArrowRight, BookOpen, Crosshair, Download, FlaskConical, Globe, MessageCircle, MonitorCog, MousePointerClick, Search, ShieldCheck, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { Copy } from '../Copy.jsx'
@@ -64,7 +64,7 @@ function Demo() {
   )
 }
 
-const featured = ['kerberoasting', 'brute-force-ssh', 'sql-injection-dump', 'linux-privilege-escalation'].map(
+const featured = ['kerberoasting', 'dcsync', 'sql-injection-dump', 'linux-privilege-escalation'].map(
   (id) => scenarios.find((s) => s.id === id),
 )
 
@@ -100,16 +100,17 @@ export default function Landing() {
       <section className="hero">
         <Rings />
         <div className="hero-text">
+          <p className="new"><Link to="/docs/releases">Version {release.version} is out<ArrowRight className="icon after" /></Link></p>
           <h1>Your lab commands, ready to paste, with no internet</h1>
           <p>
-            CyberRef is a single Windows file with {commandCount} Linux and Kali commands
+            CyberRef is a single file with {commandCount} Linux, Windows and Active Directory commands
             and {scenarios.length} guided security labs. Run it and it opens in your browser.
           </p>
           <div className="actions">
-            <a className="button" href={release.download}><Download className="icon" />Download for Windows</a>
+            <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
             <Link className="button ghost" to="/docs"><BookOpen className="icon" />Read the docs</Link>
           </div>
-          <p className="fine">Version {release.version}, {release.size}, 64-bit. Nothing to install.</p>
+          <p className="fine">{release.windows.size}, nothing to install. Also for <Link to="/docs#downloads">macOS and Linux</Link>.</p>
         </div>
         <div className="hero-demo">
           <p>Try it: change the target and watch every command follow.</p>
@@ -118,6 +119,36 @@ export default function Landing() {
       </section>
 
       <section className="band">
+        <h2>New in version {release.version}</h2>
+        <ul className="news">
+          <li>
+            <MonitorCog className="icon big" />
+            <h3>Windows and Active Directory</h3>
+            <p>120 new commands in five categories: administration, networking and firewall, event logs, hardening, and Active Directory.</p>
+            <Link to="/docs/library#windows-administration">See the categories</Link>
+          </li>
+          <li>
+            <FlaskConical className="icon big" />
+            <h3>Two Active Directory labs</h3>
+            <p>AS-REP Roasting and DCSync, each with how to harden against it, detect it and respond.</p>
+            <Link to="/docs/scenarios">Browse the labs</Link>
+          </li>
+          <li>
+            <MessageCircle className="icon big" />
+            <h3>Ask CyberRef</h3>
+            <p>An optional AI helper that answers from CyberRef’s own entries. It runs on your computer with Ollama, and is off until you turn it on.</p>
+            <Link to="/docs/ask">Set it up</Link>
+          </li>
+          <li>
+            <Search className="icon big" />
+            <h3>Better search</h3>
+            <p>Type words in any order, small typos included. Search now works from every screen.</p>
+            <Link to="/docs/search">How search works</Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="band tint">
         <h2>Every attack lab ends with the defense</h2>
         <p className="lead">
           Each lab explains the technique, walks through it in order, and finishes with how to harden
@@ -127,9 +158,9 @@ export default function Landing() {
         <LabPreview />
       </section>
 
-      <section className="band tint">
+      <section className="band">
         <h2>{commandCount} commands in {categories.length} categories</h2>
-        <p className="lead">From everyday file work to tunneling through a pivot host. Bars show how many commands each category holds.</p>
+        <p className="lead">From everyday file work to Windows event logs and tunneling through a pivot host. Bars show how many commands each category holds.</p>
         <ul className="bars">
           {categories.map((c) => (
             <li key={c.id}>
@@ -170,12 +201,12 @@ export default function Landing() {
       <section className="band get">
         <h2>Running in three steps</h2>
         <ol>
-          <li><Download className="icon big" /><strong>Download</strong> cyberref.exe ({release.size}).</li>
-          <li><MousePointerClick className="icon big" /><strong>Double-click it.</strong> If Windows warns you, choose More info, then Run anyway. The file isn’t code-signed yet.</li>
+          <li><Download className="icon big" /><strong>Download</strong> cyberref.exe ({release.windows.size}).</li>
+          <li><MousePointerClick className="icon big" /><strong>Double-click it.</strong> If Windows says the app isn’t recognized, choose More info, then Run anyway. <Link to="/docs/unsigned">Why this happens</Link></li>
           <li><Globe className="icon big" /><strong>Your browser opens</strong> at localhost:8787. Press Ctrl+C in the console window to stop.</li>
         </ol>
         <div className="actions">
-          <a className="button" href={release.download}><Download className="icon" />Download CyberRef {release.version}</a>
+          <a className="button" href={release.windows.url}><Download className="icon" />Download CyberRef {release.version}</a>
           <Link className="button ghost" to="/docs#checksum"><ShieldCheck className="icon" />Check the download</Link>
         </div>
       </section>
