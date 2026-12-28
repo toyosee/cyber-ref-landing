@@ -20,7 +20,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header key={pathname + hash} />
+      <Header />
       {inDocs ? <Docs key={pathname} pathname={pathname}><Page /></Docs> : <main id="main"><Page /></main>}
       <footer>
         <p>
@@ -40,10 +40,13 @@ export default function App() {
   )
 }
 
-// Keyed by address in App, so following a link closes the open menu.
 function Header() {
+  const { key } = useLocation()
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
+
+  // Every navigation closes the menu, including the browser's back button.
+  useEffect(() => setOpen(false), [key])
 
   useEffect(() => {
     if (!open) return
@@ -57,8 +60,6 @@ function Header() {
   }, [open])
 
   const Icon = open ? X : Menu
-  // Also covers links to the page you are already on.
-  const closeOnLink = (e) => e.target.closest('a') && setOpen(false)
   return (
     <header className="top">
       <Link className="brand" to="/">
@@ -76,7 +77,7 @@ function Header() {
       >
         <Icon />
       </button>
-      <nav id="main-menu" aria-label="Main" className={open ? 'open' : undefined} onClick={closeOnLink}>
+      <nav id="main-menu" aria-label="Main" className={open ? 'open' : undefined}>
         <NavLink to="/docs/scenarios">Labs</NavLink>
         <NavLink to="/docs" end>Docs</NavLink>
         <NavLink to="/about">About</NavLink>
