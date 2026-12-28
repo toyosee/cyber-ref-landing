@@ -1,6 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, Download } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { docs, pageFor } from './pages.jsx'
+import { DocIcon } from './icons.jsx'
 import { release } from './release.js'
 
 export default function App() {
@@ -27,13 +29,15 @@ export default function App() {
           <NavLink to="/docs/scenarios">Labs</NavLink>
           <NavLink to="/docs" end>Docs</NavLink>
           <NavLink to="/about">About</NavLink>
-          <a className="button small" href={release.download}>Download</a>
+          <a className="button small" href={release.download}><Download className="icon" />Download</a>
         </nav>
       </header>
       {inDocs ? <Docs key={pathname} pathname={pathname}><Page /></Docs> : <main id="main"><Page /></main>}
       <footer>
         <p>
-          Built by <a href="https://toyotechict.com.ng">ToyotechICT Solutions</a>. Use CyberRef only on
+          <Copyright /> <a href="https://toyotechict.com.ng">ToyotechICT Solutions</a>. All rights reserved.
+          <br />
+          Use CyberRef only on
           systems you own or have written permission to test.
         </p>
         <p className="links">
@@ -47,12 +51,19 @@ export default function App() {
   )
 }
 
+// Built pages carry the year of the build; the browser then shows the current one.
+function Copyright() {
+  const [year, setYear] = useState(__BUILD_YEAR__)
+  useEffect(() => setYear(new Date().getFullYear()), [])
+  return <>© {year}</>
+}
+
 function Docs({ pathname, children }) {
   const path = pathname.replace(/\/+$/, '')
   const index = docs.findIndex((d) => d.path === path)
   const next = index >= 0 ? docs[index + 1] : undefined
   const links = docs.map((d) => (
-    <NavLink key={d.path} to={d.path} end={d.path !== '/docs/scenarios'}>{d.label}</NavLink>
+    <NavLink key={d.path} to={d.path} end={d.path !== '/docs/scenarios'}><DocIcon path={d.path} />{d.label}</NavLink>
   ))
   return (
     <div className="docs">
@@ -63,7 +74,7 @@ function Docs({ pathname, children }) {
       </details>
       <main id="main" className="prose">
         {children}
-        {next && <Link className="next" to={next.path}>Next: {next.label}</Link>}
+        {next && <Link className="next" to={next.path}>Next: {next.label}<ArrowRight className="icon after" /></Link>}
       </main>
     </div>
   )

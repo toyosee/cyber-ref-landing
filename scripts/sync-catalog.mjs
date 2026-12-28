@@ -51,5 +51,7 @@ const scenarios = load('scenarios').map((s) => ({
 }))
 
 const commandCount = categories.reduce((sum, c) => sum + c.count, 0)
-writeFileSync('src/data/catalog.json', JSON.stringify({ commandCount, categories, scenarios }, null, 1) + '\n')
+const json = JSON.stringify({ commandCount, categories, scenarios }, null, 1)
+// The site uses icons, never emoji.
+writeFileSync('src/data/catalog.json', json.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '') + '\n')
 console.log(`${commandCount} commands, ${categories.length} categories, ${scenarios.length} scenarios`)

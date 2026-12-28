@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { ArrowLeft, ShieldAlert, ShieldCheck, Radar } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
+import { CategoryIcon } from '../icons.jsx'
 
 const { categories, scenarios, commandCount } = catalog
 
@@ -14,7 +16,7 @@ export function Library() {
       </p>
       {categories.map((c) => (
         <section key={c.id} id={c.id} className="category">
-          <h2>{c.title} <small>{c.count} commands</small></h2>
+          <h2><CategoryIcon id={c.id} />{c.title} <small>{c.count} commands</small></h2>
           {c.samples.length > 0 && (
             <dl>
               {c.samples.map((s) => (
@@ -98,7 +100,7 @@ export function Scenario({ scenario: s }) {
   ].filter(Boolean)
   return (
     <>
-      <p><Link to="/docs/scenarios">All scenarios</Link></p>
+      <p><Link to="/docs/scenarios"><ArrowLeft className="icon" />All scenarios</Link></p>
       <h1>{s.title}</h1>
       <p className="lead">{s.subtitle}</p>
       <dl className="meta">
@@ -125,11 +127,11 @@ export function Scenario({ scenario: s }) {
         The app has the exact command and expected output for every step
         {extras.length > 0 && `, plus ${new Intl.ListFormat('en').format(extras)}`}.
       </p>
-      <h2>Harden</h2>
+      <h2><ShieldCheck className="icon" />Harden</h2>
       <List items={s.defense.hardening} />
-      <h2>Detect</h2>
+      <h2><Radar className="icon" />Detect</h2>
       <List items={s.defense.detection} />
-      <h2>Respond</h2>
+      <h2><ShieldAlert className="icon" />Respond</h2>
       <List items={s.defense.response} />
       <h2>References</h2>
       <ul>{s.references.map((r) => <li key={r.url}><a href={r.url}>{r.title}</a></li>)}</ul>

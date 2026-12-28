@@ -1,3 +1,4 @@
+import { Bug, CodeXml, Globe } from 'lucide-react'
 import { Link } from 'react-router'
 import { release } from '../release.js'
 
@@ -18,10 +19,10 @@ export default function About() {
           what has changed since.
         </p>
         <h2>Get in touch</h2>
-        <ul>
-          <li>Website: <a href="https://toyotechict.com.ng">toyotechict.com.ng</a></li>
-          <li>GitHub: <a href="https://github.com/toyosee">github.com/toyosee</a></li>
-          <li>Problems and ideas for CyberRef: <a href={release.issues}>open an issue</a></li>
+        <ul className="contacts">
+          <li><Globe className="icon" />Website: <a href="https://toyotechict.com.ng">toyotechict.com.ng</a></li>
+          <li><CodeXml className="icon" />GitHub: <a href="https://github.com/toyosee">github.com/toyosee</a></li>
+          <li><Bug className="icon" />Problems and ideas for CyberRef: <a href={release.issues}>open an issue</a></li>
         </ul>
       </div>
     </div>

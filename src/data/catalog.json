@@ -914,7 +914,7 @@
    "time": "10-15 minutes (with lab VM)",
    "overview": [
     "A SYN flood exhausts the target's TCP connection table by sending SYN packets without completing the handshake. Legitimate clients can no longer connect. This scenario teaches the mechanism, the tooling, and — critically — the defensive measures.",
-    "⚠️  ETHICAL WARNING: Only run against a VM you own on an isolated lab network. Running this against any production or third-party system is illegal in most jurisdictions and constitutes a criminal act."
+    "ETHICAL WARNING: Only run against a VM you own on an isolated lab network. Running this against any production or third-party system is illegal in most jurisdictions and constitutes a criminal act."
    ],
    "prerequisites": [
     "Isolated lab network (host-only or internal-only adapter)",
@@ -1173,7 +1173,7 @@
    "overview": [
     "Slowloris is an application-layer DoS that opens many connections to a web server and keeps them open by sending incomplete HTTP requests. The server waits for the rest, holding the connection slot. With enough half-open connections, legitimate clients can no longer be served.",
     "Unlike a SYN flood, Slowloris only needs a handful of connections to exhaust a small server — and it uses legitimate-looking HTTP traffic that's harder to detect.",
-    "⚠️  ETHICAL WARNING: Lab VMs only. Running this against production infrastructure is illegal."
+    "ETHICAL WARNING: Lab VMs only. Running this against production infrastructure is illegal."
    ],
    "prerequisites": [
     "Isolated lab network",
@@ -1451,7 +1451,7 @@
     "SMB Relay exploits NTLM's design: when a victim authenticates to your listening host, you forward (relay) that authentication to a different target where the same credentials work. Unlike cracking, no password recovery is needed — you get authenticated access in real time.",
     "Key precondition: SMB signing must be disabled or not required on the target. This is common in legacy environments and some workstations.",
     "Objective: intercept NTLM authentication, relay it to a target, and execute commands or dump hashes.",
-    "⚠️ Requires an isolated lab with an AD environment. SMB relay against production is a serious incident and highly illegal without authorization."
+    "Requires an isolated lab with an AD environment. SMB relay against production is a serious incident and highly illegal without authorization."
    ],
    "prerequisites": [
     "AD lab (GOAD, DetectionLab, or manual Windows Server + clients)",

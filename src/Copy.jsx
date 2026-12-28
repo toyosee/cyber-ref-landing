@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Check, Copy as CopyIcon } from 'lucide-react'
 
 export function Copy({ text }) {
   const [label, setLabel] = useState('Copy')
@@ -12,7 +13,13 @@ export function Copy({ text }) {
   const copy = () =>
     navigator.clipboard.writeText(text).then(() => setLabel('Copied'), () => setLabel('Copy failed'))
 
-  return <button type="button" className="copy" onClick={copy} aria-live="polite">{label}</button>
+  const Icon = label === 'Copied' ? Check : CopyIcon
+  return (
+    <button type="button" className="copy" onClick={copy}>
+      <Icon className="icon" />
+      <span aria-live="polite">{label}</span>
+    </button>
+  )
 }
 
 export const Code = ({ children }) => (

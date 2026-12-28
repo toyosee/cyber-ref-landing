@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { ArrowRight, BookOpen, Crosshair, Download, Globe, MousePointerClick, Search, ShieldCheck, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { Copy } from '../Copy.jsx'
+import { CategoryIcon } from '../icons.jsx'
 import { release } from '../release.js'
 
 const { categories, scenarios, commandCount } = catalog
@@ -13,6 +15,19 @@ const demoCommands = [
   ['proxychains nmap -sT -Pn {TARGET}', 'Scan it through a SOCKS proxy'],
 ]
 const demoValues = { TARGET: '10.10.10.5', PORT: '80', USER: 'student', PIVOT: '10.10.10.1' }
+
+// A targeting display built from the two arcs of the ToyotechICT mark.
+const Rings = () => (
+  <svg className="rings" viewBox="-300 -300 600 600" aria-hidden="true">
+    <circle className="ticks" r="286" />
+    <circle className="line" r="262" />
+    <path className="arc-blue" d="M-199 -115A230 230 0 0 1 199 -115" />
+    <path className="arc-orange" d="M-199 115A230 230 0 0 0 199 115" />
+    <circle className="dash" r="190" />
+    <circle className="line" r="140" />
+    <path className="line" d="M-300 0H-240M240 0H300M0 -300V-240M0 240V300" />
+  </svg>
+)
 
 function Demo() {
   const [values, setValues] = useState(demoValues)
@@ -64,15 +79,15 @@ function LabPreview() {
       </div>
       <div className="sides">
         <div className="attack">
-          <h3>Run the attack</h3>
+          <h3><Crosshair className="icon" />Run the attack</h3>
           <ol>{lab.steps.slice(0, 6).map((step) => <li key={step.title}>{step.title}</li>)}</ol>
         </div>
         <div className="defend">
-          <h3>Then catch it</h3>
+          <h3><ShieldCheck className="icon" />Then catch it</h3>
           <ul>{lab.defense.detection.slice(0, 5).map((d) => <li key={d}>{d}</li>)}</ul>
         </div>
       </div>
-      <p><Link to={`/docs/scenarios/${lab.id}`}>Read the full outline of this lab</Link></p>
+      <p><Link to={`/docs/scenarios/${lab.id}`}>Read the full outline of this lab<ArrowRight className="icon after" /></Link></p>
     </>
   )
 }
@@ -83,6 +98,7 @@ export default function Landing() {
   return (
     <>
       <section className="hero">
+        <Rings />
         <div className="hero-text">
           <h1>Your lab commands, ready to paste, with no internet</h1>
           <p>
@@ -90,8 +106,8 @@ export default function Landing() {
             and {scenarios.length} guided security labs. Run it and it opens in your browser.
           </p>
           <div className="actions">
-            <a className="button" href={release.download}>Download for Windows</a>
-            <Link to="/docs">Read the docs</Link>
+            <a className="button" href={release.download}><Download className="icon" />Download for Windows</a>
+            <Link className="button ghost" to="/docs"><BookOpen className="icon" />Read the docs</Link>
           </div>
           <p className="fine">Version {release.version}, {release.size}, 64-bit. Nothing to install.</p>
         </div>
@@ -117,7 +133,7 @@ export default function Landing() {
         <ul className="bars">
           {categories.map((c) => (
             <li key={c.id}>
-              <Link to={`/docs/library#${c.id}`}>{c.title}</Link>
+              <Link to={`/docs/library#${c.id}`}><CategoryIcon id={c.id} />{c.title}</Link>
               <span className="count">{c.count}</span>
               <span className="bar" style={{ width: `${(c.count / largest) * 100}%` }} />
             </li>
@@ -127,24 +143,26 @@ export default function Landing() {
 
       <section className="band split">
         <div>
+          <Search className="icon big" />
           <h2>Find it without leaving the keyboard</h2>
           <p>
             Press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump to any command or lab. Star the ones you use most, and
             come back to your last 20 from the sidebar.
           </p>
-          <p><Link to="/docs/search">Search and shortcuts</Link></p>
+          <p><Link to="/docs/search">Search and shortcuts<ArrowRight className="icon after" /></Link></p>
         </div>
         <img src="/shots/palette.webp" width="1440" height="900" loading="lazy" alt="The CyberRef command palette showing results for “kerb”" />
       </section>
 
       <section className="band split flip">
         <div>
+          <WifiOff className="icon big" />
           <h2>Made for machines that are cut off</h2>
           <p>
             Isolated VMs, air-gapped labs and USB sticks all work. The interface and all of the content are
             inside the file, there is no account or tracking, and it only listens on your own computer.
           </p>
-          <p><Link to="/docs/options">Options for lab machines</Link></p>
+          <p><Link to="/docs/options">Options for lab machines<ArrowRight className="icon after" /></Link></p>
         </div>
         <img src="/shots/scenarios.webp" width="1600" height="1000" loading="lazy" alt="The CyberRef list of labs, with filters for kill chain phase, impact and difficulty" />
       </section>
@@ -152,13 +170,13 @@ export default function Landing() {
       <section className="band get">
         <h2>Running in three steps</h2>
         <ol>
-          <li><strong>Download</strong> cyberref.exe ({release.size}).</li>
-          <li><strong>Double-click it.</strong> If Windows warns you, choose More info, then Run anyway. The file isn’t code-signed yet.</li>
-          <li><strong>Your browser opens</strong> at localhost:8787. Press Ctrl+C in the console window to stop.</li>
+          <li><Download className="icon big" /><strong>Download</strong> cyberref.exe ({release.size}).</li>
+          <li><MousePointerClick className="icon big" /><strong>Double-click it.</strong> If Windows warns you, choose More info, then Run anyway. The file isn’t code-signed yet.</li>
+          <li><Globe className="icon big" /><strong>Your browser opens</strong> at localhost:8787. Press Ctrl+C in the console window to stop.</li>
         </ol>
         <div className="actions">
-          <a className="button" href={release.download}>Download CyberRef {release.version}</a>
-          <Link to="/docs#checksum">Check the download</Link>
+          <a className="button" href={release.download}><Download className="icon" />Download CyberRef {release.version}</a>
+          <Link className="button ghost" to="/docs#checksum"><ShieldCheck className="icon" />Check the download</Link>
         </div>
       </section>
     </>
