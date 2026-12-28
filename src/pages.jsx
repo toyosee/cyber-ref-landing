@@ -1,4 +1,5 @@
 import catalog from './data/catalog.json'
+import About from './pages/About.jsx'
 import Landing from './pages/Landing.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { Library, Scenario, Scenarios } from './pages/Catalog.jsx'
@@ -32,9 +33,16 @@ const landing = {
   Page: Landing,
 }
 
+const about = {
+  path: '/about',
+  title: 'About the developer',
+  description: 'Who makes CyberRef, and how to get in touch.',
+  Page: About,
+}
+
 const notFound = { title: 'Page not found', description: 'This page does not exist.', Page: NotFound }
 
-export const pages = [landing, ...docs, ...scenarioPages]
+export const pages = [landing, about, ...docs, ...scenarioPages]
 
 export function pageFor(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'

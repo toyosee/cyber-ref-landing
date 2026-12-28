@@ -1,0 +1,29 @@
+import { Link } from 'react-router'
+import { release } from '../release.js'
+
+export default function About() {
+  return (
+    <div className="band about">
+      <img className="logo" src="/logo.png" alt="ToyotechICT Solutions logo" width="400" height="400" />
+      <div>
+        <h1>About the developer</h1>
+        <p className="lead">CyberRef is designed and built by Elijah Abolaji of ToyotechICT Solutions.</p>
+        <p>
+          It is an educational project for people learning and working in security: students, penetration testers,
+          defenders and Linux administrators. It puts commands and guided labs in one file that works
+          without an internet connection, and teaches the defense along with each attack.
+        </p>
+        <p>
+          The first public version came out in September 2026. See the <Link to="/docs/releases">release notes</Link> for
+          what has changed since.
+        </p>
+        <h2>Get in touch</h2>
+        <ul>
+          <li>Website: <a href="https://toyotechict.com.ng">toyotechict.com.ng</a></li>
+          <li>GitHub: <a href="https://github.com/toyosee">github.com/toyosee</a></li>
+          <li>Problems and ideas for CyberRef: <a href={release.issues}>open an issue</a></li>
+        </ul>
+      </div>
+    </div>
+  )
+}

@@ -21,11 +21,12 @@ export default function App() {
       <header className="top">
         <Link className="brand" to="/">
           <img src="/logo.png" alt="" width="36" height="36" />
-          CyberRef
+          <span>CyberRef</span>
         </Link>
         <nav aria-label="Main">
           <NavLink to="/docs/scenarios">Labs</NavLink>
           <NavLink to="/docs" end>Docs</NavLink>
+          <NavLink to="/about">About</NavLink>
           <a className="button small" href={release.download}>Download</a>
         </nav>
       </header>
@@ -38,6 +39,7 @@ export default function App() {
         <p className="links">
           <Link to="/docs">Docs</Link>
           <Link to="/docs/releases">Release notes</Link>
+          <Link to="/about">About the developer</Link>
           <a href={release.issues}>Report a problem</a>
         </p>
       </footer>

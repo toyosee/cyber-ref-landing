@@ -157,7 +157,7 @@ export default function Landing() {
           <li><strong>Your browser opens</strong> at localhost:8787. Press Ctrl+C in the console window to stop.</li>
         </ol>
         <div className="actions">
-          <a className="button dark" href={release.download}>Download CyberRef {release.version}</a>
+          <a className="button" href={release.download}>Download CyberRef {release.version}</a>
           <Link to="/docs#checksum">Check the download</Link>
         </div>
       </section>
