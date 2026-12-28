@@ -5,7 +5,7 @@ import { release } from '../release.js'
 export default function About() {
   return (
     <div className="band about">
-      <img className="logo" src="/logo.png" alt="ToyotechICT Solutions logo" width="400" height="400" />
+      <img className="logo" src="/elijahPhoto.jpg" alt="Elijah Abolaji Oluwatoyosi" width="400" height="400" />
       <div>
         <h1>About the developer</h1>
         <p className="lead">CyberRef is designed and built by Elijah Abolaji of ToyotechICT Solutions.</p>
