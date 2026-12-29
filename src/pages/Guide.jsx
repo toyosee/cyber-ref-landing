@@ -17,7 +17,10 @@ export function Install() {
       <h1>Install and run</h1>
       <p>CyberRef is one file. There is no installer, and it doesn’t need an internet connection once you have it.</p>
       <h2 id="downloads">Download</h2>
-      <p>The newest version is {release.version}, for Windows. The macOS and Linux files are still version {release.otherVersion}, so they don’t have the newest labs and commands yet.</p>
+      <p>
+        The newest version is {release.version}.
+        {release.otherVersion !== release.version && ` The macOS and Linux files are still version ${release.otherVersion}, so they don’t have the newest features yet.`}
+      </p>
       <table className="downloads">
         <thead><tr><th>System</th><th>File</th><th>Version</th><th>Size</th></tr></thead>
         <tbody>
@@ -32,7 +35,7 @@ export function Install() {
         <li>A console window opens, and then your browser at <code>http://localhost:8787</code>.</li>
         <li>Keep the console window open while you work. To stop, press <kbd>Ctrl</kbd> <kbd>C</kbd> in it.</li>
       </ol>
-      <h2>Start it on macOS or Linux</h2>
+      <h2 id="unix">Start it on macOS or Linux</h2>
       <p>In a terminal, in the folder with the file, allow it to run and start it. Use the name of the file you downloaded:</p>
       <Code>{'chmod +x cyberref_linux_amd64\n./cyberref_linux_amd64'}</Code>
       <p>macOS blocks it the first time. See <Link to="/docs/unsigned#macos">the steps for macOS</Link>.</p>
@@ -499,7 +502,7 @@ export function Releases() {
         <li>Explanations go through a command part by part, without repeating themselves.</li>
         <li>Models such as <code>qwen3:4b</code> answer instead of writing out their reasoning.</li>
         <li>Exactly the right command is accepted without asking the model.</li>
-        <li>Windows only so far. macOS and Linux stay on 0.5.0.</li>
+        <li>For Windows, macOS and Linux. The macOS and Linux files also bring everything since 0.5.0.</li>
       </ul>
       <h2>0.7.0, 29 December 2026</h2>
       <ul>

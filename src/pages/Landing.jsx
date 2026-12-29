@@ -98,6 +98,13 @@ const cloudCount = categories
   .reduce((sum, c) => sum + c.count, 0)
 const largest = Math.max(...categories.map((c) => c.count))
 
+const OtherDownloads = () => (
+  <p className="fine others">
+    <span>Also for{release.otherVersion !== release.version && ` (version ${release.otherVersion})`}:</span>
+    {release.files.slice(1).map((f) => <a key={f.name} href={f.url}>{f.system}</a>)}
+  </p>
+)
+
 export default function Landing() {
   return (
     <>
@@ -114,7 +121,8 @@ export default function Landing() {
             <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
             <Link className="button ghost" to="/docs"><BookOpen className="icon" />Read the docs</Link>
           </div>
-          <p className="fine">{release.windows.size}, nothing to install. <Link to="/docs#downloads">macOS and Linux</Link> have version {release.otherVersion}.</p>
+          <p className="fine">{release.windows.size}, nothing to install.</p>
+          <OtherDownloads />
         </div>
         <div className="hero-demo">
           <p>Try it: change the target and watch every command follow.</p>
@@ -276,14 +284,15 @@ export default function Landing() {
       <section className="band get">
         <h2>Running in three steps</h2>
         <ol>
-          <li><Download className="icon big" /><strong>Download</strong> cyberref.exe ({release.windows.size}).</li>
-          <li><MousePointerClick className="icon big" /><strong>Double-click it.</strong> If Windows says the app isn’t recognized, choose More info, then Run anyway. <Link to="/docs/unsigned">Why this happens</Link></li>
+          <li><Download className="icon big" /><strong>Download</strong> the file for your system. On Windows it is cyberref.exe ({release.windows.size}).</li>
+          <li><MousePointerClick className="icon big" /><strong>Double-click it.</strong> On macOS and Linux, <Link to="/docs#unix">start it from a terminal</Link>. If Windows says the app isn’t recognized, choose More info, then Run anyway. <Link to="/docs/unsigned">Why this happens</Link></li>
           <li><Globe className="icon big" /><strong>Your browser opens</strong> at localhost:8787. Press Ctrl+C in the console window to stop.</li>
         </ol>
         <div className="actions">
           <a className="button" href={release.windows.url}><Download className="icon" />Download CyberRef {release.version}</a>
           <Link className="button ghost" to="/docs#checksum"><ShieldCheck className="icon" />Check the download</Link>
         </div>
+        <OtherDownloads />
       </section>
     </>
   )
