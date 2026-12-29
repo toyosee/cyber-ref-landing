@@ -128,7 +128,7 @@ export function Ask() {
       <h2>Set it up</h2>
       <p>The AI model runs in Ollama, a free program you install separately. CyberRef doesn’t include or download a model.</p>
       <ol>
-        <li>Install Ollama from <a href="https://ollama.com">ollama.com</a>.</li>
+        <li>Install Ollama from <a href="https://ollama.com" target='_blank'>ollama.com</a>.</li>
         <li>Download a model in a terminal. This small one is about 520 MB:</li>
       </ol>
       <Code>ollama pull qwen3:0.6b</Code>
