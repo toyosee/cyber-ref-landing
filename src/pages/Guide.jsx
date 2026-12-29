@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Out } from '../Out.jsx'
 import catalog from '../data/catalog.json'
 import { Code } from '../Copy.jsx'
 import { release } from '../release.js'
@@ -214,8 +215,8 @@ export function Unsigned() {
       <h2>Check your copy first</h2>
       <p>
         Because the publisher can’t be confirmed, make sure you have the real file. Download it only from this site or the{' '}
-        <a href={release.all}>official releases page</a>, and <Link to="/docs#checksum">compare its checksum</Link>.
-        If your antivirus names a specific threat, don’t run the file. <a href={release.issues}>Report it</a> instead.
+        <Out href={release.all}>official releases page</Out>, and <Link to="/docs#checksum">compare its checksum</Link>.
+        If your antivirus names a specific threat, don’t run the file. <Out href={release.issues}>Report it</Out> instead.
       </p>
       <h2>Your browser won’t keep the download</h2>
       <p>Microsoft Edge may say that the file “isn’t commonly downloaded”:</p>
@@ -236,7 +237,7 @@ export function Unsigned() {
       <ul>
         <li>
           <strong>Smart App Control is on.</strong> This Windows 11 feature blocks unsigned apps, and{' '}
-          <a href="https://support.microsoft.com/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003">Microsoft offers no way to allow a single app</a>.
+          <Out href="https://support.microsoft.com/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003">Microsoft offers no way to allow a single app</Out>.
           We don’t recommend turning it off just for CyberRef. Run CyberRef in a virtual machine or on another computer instead.
         </li>
         <li><strong>Your computer is managed</strong> by a school or employer. Ask your IT team, or use your own lab machine.</li>
@@ -248,7 +249,7 @@ export function Unsigned() {
         <li>Choose <strong>Open Anyway</strong>, then confirm.</li>
         <li>Start CyberRef again.</li>
       </ol>
-      <p>These are <a href="https://support.apple.com/en-au/102445">Apple’s steps for apps from outside the App Store</a>. You only need them once for each version.</p>
+      <p>These are <Out href="https://support.apple.com/en-au/102445">Apple’s steps for apps from outside the App Store</Out>. You only need them once for each version.</p>
     </>
   )
 }
@@ -264,7 +265,7 @@ export function Ask() {
       <h2>Set it up</h2>
       <p>The AI model runs in Ollama, a free program you install separately. CyberRef doesn’t include or download a model.</p>
       <ol>
-        <li>Install Ollama from <a href="https://ollama.com" target='_blank'>ollama.com</a>.</li>
+        <li>Install Ollama from <Out href="https://ollama.com">ollama.com</Out>.</li>
         <li>Download a model in a terminal. This one is 2.5 GB, and gave the best results of those we tried:</li>
       </ol>
       <Code>ollama pull qwen3:4b</Code>
@@ -393,7 +394,7 @@ export function Labs() {
       <h2 id="sigma">Sigma rules</h2>
       <p>
         {withSigma} attack labs link to related detection rules from the public{' '}
-        <a href="https://github.com/SigmaHQ/sigma">Sigma project</a>. Sigma is a common format that converts to Splunk,
+        <Out href="https://github.com/SigmaHQ/sigma">Sigma project</Out>. Sigma is a common format that converts to Splunk,
         Elastic and other SIEMs.
       </p>
       <p>The links open GitHub, so they need internet. For an offline lab, save the rules you want before you disconnect.</p>
@@ -486,7 +487,7 @@ export function Troubleshooting() {
       <h2>A slash won’t type, or the impact filter misses labs</h2>
       <p>Those are bugs in version 0.4.0. <Link to="/docs#downloads">Download a newer version</Link>, which fixes both. The version is at the bottom of the app.</p>
       <h2>Something else</h2>
-      <p><a href={release.issues}>Open an issue on GitHub</a> with your version and what you saw.</p>
+      <p><Out href={release.issues}>Open an issue on GitHub</Out> with your version and what you saw.</p>
     </>
   )
 }
@@ -551,7 +552,7 @@ export function Releases() {
       <ul>
         <li>First public release: 22 command categories, search, and placeholders that remember your values.</li>
       </ul>
-      <p><a href={release.all}>All downloads on GitHub</a></p>
+      <p><Out href={release.all}>All downloads on GitHub</Out></p>
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Bug, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router'
+import { Out } from '../Out.jsx'
 import { whatsappLink } from '../contact.js'
 import { Copy } from '../Copy.jsx'
 import { release } from '../release.js'
@@ -53,8 +54,8 @@ export default function Feedback() {
         phone number. A GitHub issue is public and shows your username.
       </p>
       <div className="actions">
-        <a className="button" href={whatsappLink(message)} target="_blank" rel="noopener" onClick={needAnswer}><MessageCircle className="icon" />Send on WhatsApp</a>
-        <a className="button ghost" href={issue} target="_blank" rel="noopener" onClick={needAnswer}><Bug className="icon" />Open a GitHub issue</a>
+        <Out className="button" href={whatsappLink(message)} onClick={needAnswer}><MessageCircle className="icon" />Send on WhatsApp</Out>
+        <Out className="button ghost" href={issue} onClick={needAnswer}><Bug className="icon" />Open a GitHub issue</Out>
         {!empty && <Copy text={message} />}
       </div>
       <p role="status">{warned && empty && 'Answer at least one question first.'}</p>

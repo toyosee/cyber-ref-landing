@@ -1,16 +1,17 @@
 import { Link } from 'react-router'
+import { Out } from '../Out.jsx'
 import { whatsapp } from '../contact.js'
 import { release } from '../release.js'
 
 const updated = '29 December 2026'
 
-const Contact = () => <a href={whatsapp} target="_blank" rel="noopener">message the developer on WhatsApp</a>
+const Contact = () => <Out href={whatsapp}>message the developer on WhatsApp</Out>
 
 const faq = [
   ['Is CyberRef free?', <p>Yes. It is free to download and use, with no account, trial or paid version. It is provided under the MIT License.</p>],
   ['Why does Windows or macOS say the app is not signed?', <p>The developer hasn’t bought a signing certificate, so your computer can’t confirm who published the file. It doesn’t mean a virus was found. See <Link to="/docs/unsigned">how to check your copy and run it</Link>.</p>],
-  ['Is it safe to run?', <p>CyberRef shows commands but never runs them for you, and it only listens on your own computer. Download it from this site or the <a href={release.all}>official releases page</a>, and <Link to="/docs#checksum">compare the checksum</Link>. Read each command before you run it, because some of them change or delete things.</p>],
-  ['My antivirus flags it. What should I do?', <p>The app contains the text of attack commands, which a scanner may react to. If it names a specific threat, don’t run the file. Check that the checksum matches, then <a href={release.issues}>report it</a>.</p>],
+  ['Is it safe to run?', <p>CyberRef shows commands but never runs them for you, and it only listens on your own computer. Download it from this site or the <Out href={release.all}>official releases page</Out>, and <Link to="/docs#checksum">compare the checksum</Link>. Read each command before you run it, because some of them change or delete things.</p>],
+  ['My antivirus flags it. What should I do?', <p>The app contains the text of attack commands, which a scanner may react to. If it names a specific threat, don’t run the file. Check that the checksum matches, then <Out href={release.issues}>report it</Out>.</p>],
   ['Is it legal to use?', <p>CyberRef is for education and authorized testing. Attacking a system without permission is a crime in most countries. Use the labs only on systems you own or have written permission to test. The <Link to="/terms">terms of service</Link> say more.</p>],
   ['Does it work without internet?', <p>Yes. The interface and all of the content are inside the file. Reference links need internet, and so do the labs that review AWS and Entra ID accounts.</p>],
   ['Do I need the AI?', <p>No. <Link to="/docs/ask">Ask CyberRef</Link> is optional and off by default. It uses a model that you install separately and that runs on your own computer.</p>],
@@ -52,17 +53,17 @@ export function Privacy() {
       <p>
         Netlify hosts the site. Like most web hosts, it processes technical details of each visit, such as your IP address,
         your browser and the page you asked for, to deliver the site and keep it secure. See{' '}
-        <a href="https://www.netlify.com/privacy/">Netlify’s privacy statement</a>.
+        <Out href="https://www.netlify.com/privacy/">Netlify’s privacy statement</Out>.
       </p>
       <h2>Downloads</h2>
       <p>
         Downloads come from GitHub, which receives the same kind of details when you download a file.
-        See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.
+        See <Out href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</Out>.
       </p>
       <h2>Feedback and messages</h2>
       <p>What you type on the <Link to="/feedback">feedback page</Link> stays in your browser until you choose how to send it.</p>
       <ul>
-        <li><strong>WhatsApp.</strong> We receive your message, your phone number and your WhatsApp profile. WhatsApp handles the message under its <a href="https://www.whatsapp.com/legal/privacy-policy">own privacy policy</a>.</li>
+        <li><strong>WhatsApp.</strong> We receive your message, your phone number and your WhatsApp profile. WhatsApp handles the message under its <Out href="https://www.whatsapp.com/legal/privacy-policy">own privacy policy</Out>.</li>
         <li><strong>GitHub issues.</strong> Your issue and username are public.</li>
       </ul>
       <p>
@@ -118,7 +119,7 @@ export function Terms() {
       </p>
       <h2>License</h2>
       <p>
-        The app is provided under the <a href="https://opensource.org/license/mit">MIT License</a>, copyright ToyotechICT Solutions. If these terms conflict with that
+        The app is provided under the <Out href="https://opensource.org/license/mit">MIT License</Out>, copyright ToyotechICT Solutions. If these terms conflict with that
         license about copying, changing or sharing the app, the license applies. Product names such as Windows, Splunk and MITRE ATT&amp;CK belong to their owners, who
         don’t endorse CyberRef.
       </p>

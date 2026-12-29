@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp, MessageCircle } from 'lucide-react'
+import { Out } from './Out.jsx'
 import { whatsapp } from './contact.js'
 
 // The buttons that stay in the bottom corners of every page.
@@ -23,10 +24,10 @@ export function Floating() {
       <button type="button" className={scrolled ? 'float to-top shown' : 'float to-top'} aria-label="Scroll to top" title="Scroll to top" onClick={toTop}>
         <ArrowUp />
       </button>
-      <a className="float chat" href={whatsapp} target="_blank" rel="noopener" aria-label="Chat with the developer on WhatsApp" title="Chat on WhatsApp">
+      <Out className="float chat" href={whatsapp} aria-label="Chat with the developer on WhatsApp" title="Chat on WhatsApp">
         <MessageCircle />
         <span>Chat</span>
-      </a>
+      </Out>
     </>
   )
 }

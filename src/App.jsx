@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Download, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router'
+import { Out } from './Out.jsx'
 import { docs, pageFor } from './pages.jsx'
 import { Floating } from './Floating.jsx'
 import { DocIcon } from './icons.jsx'
@@ -25,7 +26,7 @@ export default function App() {
       {inDocs ? <Docs key={pathname} pathname={pathname}><Page /></Docs> : <main id="main"><Page /></main>}
       <footer>
         <p>
-          <Copyright /> <a href="https://toyotechict.com.ng">ToyotechICT Solutions</a>. All rights reserved.
+          <Copyright /> <Out href="https://toyotechict.com.ng">ToyotechICT Solutions</Out>. All rights reserved.
           <br />
           Use CyberRef only on
           systems you own or have written permission to test.
@@ -36,7 +37,7 @@ export default function App() {
           <Link to="/about">About the developer</Link>
           <Link to="/faq">FAQ</Link>
           <Link to="/feedback">Give feedback</Link>
-          <a href={release.issues}>Report a problem</a>
+          <Out href={release.issues}>Report a problem</Out>
           <Link to="/privacy">Privacy policy</Link>
           <Link to="/terms">Terms of service</Link>
         </p>
