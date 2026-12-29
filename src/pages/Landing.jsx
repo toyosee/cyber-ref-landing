@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Crosshair, Download, Globe, MessageCircle, MousePointerClick, Radar, Search, ShieldCheck, Siren, Terminal, WifiOff } from 'lucide-react'
+import { ArrowRight, Atom, BookOpen, Bot, Boxes, CloudCog, Crosshair, Download, Globe, GraduationCap, MessageCircle, MousePointerClick, NotebookPen, Search, ShieldCheck, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { Copy } from '../Copy.jsx'
 import { CategoryIcon } from '../icons.jsx'
 import { release } from '../release.js'
 
-const { categories, scenarios, commandCount } = catalog
+const { categories, scenarios, commandCount, quizTopics } = catalog
 
 // Three commands from the app's library that share placeholders.
 const demoCommands = [
@@ -92,8 +92,10 @@ function LabPreview() {
   )
 }
 
-const defense = scenarios.filter((s) => s.siemQueries)
-const withSigma = scenarios.filter((s) => s.sigmaRules.length).length
+const defense = scenarios.filter((s) => s.defensive)
+const cloudCount = categories
+  .filter((c) => ['aws-security', 'azure-entra-security', 'api-keys-service-accounts'].includes(c.id))
+  .reduce((sum, c) => sum + c.count, 0)
 const largest = Math.max(...categories.map((c) => c.count))
 
 export default function Landing() {
@@ -105,8 +107,8 @@ export default function Landing() {
           <p className="new"><Link to="/docs/releases">Version {release.version} is out<ArrowRight className="icon after" /></Link></p>
           <h1>Your lab commands, ready to paste, with no internet</h1>
           <p>
-            CyberRef is a single file with {commandCount} Linux, Windows and Active Directory commands
-            and {scenarios.length} guided security labs. Run it and it opens in your browser.
+            CyberRef is a single file with {commandCount} Linux, Windows, cloud and security commands,{' '}
+            {scenarios.length} guided labs, quizzes and a case notebook. Run it and it opens in your browser.
           </p>
           <div className="actions">
             <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
@@ -124,26 +126,46 @@ export default function Landing() {
         <h2>New in version {release.version}</h2>
         <ul className="news">
           <li>
-            <Siren className="icon big" />
-            <h3>Three defense labs</h3>
+            <Bot className="icon big" />
+            <h3>AI security</h3>
             <p>
-              Triage a <Link to="/docs/scenarios/linux-host-triage">Linux</Link> or{' '}
-              <Link to="/docs/scenarios/windows-host-triage">Windows</Link> machine you suspect is compromised, and set
-              up <Link to="/docs/scenarios/endpoint-logging-setup">Sysmon and auditd logging</Link>. Each has
-              log sources, SIEM queries and purple team notes.
+              Guides to the OWASP Top 10 for LLM Applications 2026 and to AI agents, and a lab where you
+              see <Link to="/docs/scenarios/prompt-injection-defence">prompt injection</Link> fool an assistant, then make that harmless.
+            </p>
+            <Link to="/docs/guides">See the guides</Link>
+          </li>
+          <li>
+            <GraduationCap className="icon big" />
+            <h3>Study mode</h3>
+            <p>Tick off lab steps, review flashcards that come back just before you forget them, and take quizzes.</p>
+            <Link to="/docs/study">How to study</Link>
+          </li>
+          <li>
+            <NotebookPen className="icon big" />
+            <h3>Case notebook</h3>
+            <p>Record what you did and when during a lab or an incident, then export it as a report.</p>
+            <Link to="/docs/notebook">Keep a case</Link>
+          </li>
+          <li>
+            <CloudCog className="icon big" />
+            <h3>Cloud and identity</h3>
+            <p>
+              {cloudCount} commands for AWS, Azure, Entra ID, API keys and service accounts, with labs to
+              review <Link to="/docs/scenarios/aws-identity-review">AWS</Link> and{' '}
+              <Link to="/docs/scenarios/entra-app-review">Entra ID</Link>. Those labs need internet.
             </p>
           </li>
           <li>
-            <Terminal className="icon big" />
-            <h3>Linux incident response</h3>
-            <p>63 new commands for audit rules, login records, live triage, file integrity, preserving evidence and containment.</p>
-            <Link to="/docs/library#linux-auditing-incident-response">See the category</Link>
+            <Atom className="icon big" />
+            <h3>Post-quantum readiness</h3>
+            <p>A guide with NIST’s dates, and a lab to find where you use cryptography that has to change.</p>
+            <Link to="/docs/scenarios/post-quantum-crypto-inventory">See the lab</Link>
           </li>
           <li>
-            <Radar className="icon big" />
-            <h3>Sigma detection rules</h3>
-            <p>{withSigma} attack labs now link to public rules you can convert for Splunk, Elastic and other SIEMs. The links need internet.</p>
-            <Link to="/docs/labs#sigma">How to use them</Link>
+            <Boxes className="icon big" />
+            <h3>Content packs</h3>
+            <p>Add commands, labs or your own SIEM queries from one signed file, without waiting for a new version.</p>
+            <Link to="/docs/packs">Use or make a pack</Link>
           </li>
         </ul>
       </section>
@@ -160,7 +182,7 @@ export default function Landing() {
 
       <section className="band">
         <h2>{commandCount} commands in {categories.length} categories</h2>
-        <p className="lead">From everyday file work to Windows event logs and tunneling through a pivot host. Bars show how many commands each category holds.</p>
+        <p className="lead">From everyday file work to Windows event logs, cloud accounts and AI security. Bars show how many commands each category holds.</p>
         <ul className="bars">
           {categories.map((c) => (
             <li key={c.id}>
@@ -177,8 +199,8 @@ export default function Landing() {
           <ShieldCheck className="icon big" />
           <h2>Practice the defender’s side</h2>
           <p>
-            In {defense.length} of the labs you only defend: triage a suspect machine, set up logging and build detections.
-            They come with log sources to check and queries for Splunk, Elastic and Wazuh.
+            In {defense.length} of the labs you only defend: triage a suspect machine, set up logging, build detections, review a
+            cloud account or protect an AI assistant. Most come with queries for your SIEM.
           </p>
           <p><Link to="/docs/labs">Working through a lab<ArrowRight className="icon after" /></Link></p>
         </div>
@@ -195,7 +217,33 @@ export default function Landing() {
           </p>
           <p><Link to="/docs/search">Search and shortcuts<ArrowRight className="icon after" /></Link></p>
         </div>
-        <img src="/shots/palette.webp" width="1440" height="900" loading="lazy" alt="The CyberRef command palette showing results for “triage”" />
+        <img src="/shots/palette.webp" width="1600" height="1000" loading="lazy" alt="The CyberRef command palette showing labs, a guide and commands for “identity”" />
+      </section>
+
+      <section className="band split">
+        <div>
+          <GraduationCap className="icon big" />
+          <h2>Learn it, then keep it</h2>
+          <p>
+            Study mode shows which labs you have finished, brings back the commands you are about to forget, and quizzes
+            you on {quizTopics.length} security topics and the command categories.
+          </p>
+          <p><Link to="/docs/study">Study mode<ArrowRight className="icon after" /></Link></p>
+        </div>
+        <img src="/shots/study.webp" width="1600" height="1000" loading="lazy" alt="The Study page with flashcards to review, labs in progress and a list of quizzes" />
+      </section>
+
+      <section className="band split flip">
+        <div>
+          <NotebookPen className="icon big" />
+          <h2>Write the report as you work</h2>
+          <p>
+            Open a case and CyberRef records the time of every note, piece of evidence and decision. Add commands with one
+            press. Passwords, tokens and hashes from the command fields are left out.
+          </p>
+          <p><Link to="/docs/notebook">Case notebook<ArrowRight className="icon after" /></Link></p>
+        </div>
+        <img src="/shots/notebook.webp" width="1600" height="1000" loading="lazy" alt="A case in the notebook with a decision and a piece of evidence, each with its time" />
       </section>
 
       <section className="band split">
@@ -204,7 +252,7 @@ export default function Landing() {
           <h2>Ask in plain language</h2>
           <p>
             Ask CyberRef is an optional AI helper that answers from the app’s own commands and labs, and links to the ones
-            it used. It runs on your computer with Ollama, and is off until you turn it on.
+            it used. It can also explain a command and quiz you. It runs on your computer with Ollama, and is off until you turn it on.
           </p>
           <p><Link to="/docs/ask">Set up Ask CyberRef<ArrowRight className="icon after" /></Link></p>
         </div>

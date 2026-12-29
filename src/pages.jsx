@@ -12,9 +12,13 @@ export const docs = [
   { path: '/docs/search', label: 'Search and shortcuts', title: 'Search and shortcuts', description: 'Find commands and labs with search, the command palette and the keyboard.', Page: guide.Search },
   { path: '/docs/placeholders', label: 'Placeholders', title: 'Placeholders', description: 'Type a target address once and have every command use it.', Page: guide.Placeholders },
   { path: '/docs/labs', label: 'Working through a lab', title: 'Working through a lab', description: 'What a scenario contains, how to filter the list, and how to export one.', Page: guide.Labs },
+  { path: '/docs/guides', label: 'Guides', title: 'Guides', description: 'Checklists for AI security, AI agents, machine identities and post-quantum readiness.', Page: guide.Guides },
+  { path: '/docs/study', label: 'Study mode', title: 'Study mode', description: 'Track your labs, review flashcards and take quizzes made from CyberRef’s entries.', Page: guide.Study },
+  { path: '/docs/notebook', label: 'Case notebook', title: 'Case notebook', description: 'Record notes and commands with their time, then export a report.', Page: guide.Notebook },
   { path: '/docs/favorites', label: 'Favorites and recents', title: 'Favorites and recents', description: 'Star what you use often, and know where CyberRef keeps it.', Page: guide.Favorites },
-  { path: '/docs/ask', label: 'Ask CyberRef (AI)', title: 'Ask CyberRef', description: 'Set up the optional AI helper that answers questions from CyberRef’s own entries.', Page: guide.Ask },
-  { path: '/docs/options', label: 'Command-line options', title: 'Command-line options', description: 'Change the port, or run CyberRef without opening a browser.', Page: guide.Options },
+  { path: '/docs/ask', label: 'Ask CyberRef (AI)', title: 'Ask CyberRef', description: 'Set up the optional AI helper that answers questions, explains commands and quizzes you.', Page: guide.Ask },
+  { path: '/docs/packs', label: 'Content packs', title: 'Content packs', description: 'Add commands, labs, guides, quizzes and detections from one signed file, or make your own.', Page: guide.Packs },
+  { path: '/docs/options', label: 'Command-line options', title: 'Command-line options', description: 'Change the port, start without a browser, and choose where content packs are kept.', Page: guide.Options },
   { path: '/docs/library', label: 'Command library', title: 'Command library', description: `All ${catalog.categories.length} command categories in CyberRef, with samples from each.`, Page: Library },
   { path: '/docs/scenarios', label: 'Scenario catalogue', title: 'Scenario catalogue', description: `The ${catalog.scenarios.length} guided labs in CyberRef, filtered by phase, impact and difficulty.`, Page: Scenarios },
   { path: '/docs/troubleshooting', label: 'Troubleshooting', title: 'Troubleshooting', description: 'Fixes for common problems, and the known issues in the current version.', Page: guide.Troubleshooting },
@@ -31,7 +35,7 @@ const scenarioPages = catalog.scenarios.map((scenario) => ({
 const landing = {
   path: '/',
   title: 'CyberRef: offline command reference and security labs',
-  description: `A ${catalog.commandCount}-command Linux, Windows and Active Directory reference with ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
+  description: `A ${catalog.commandCount}-command Linux, Windows, cloud and security reference with ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
   Page: Landing,
 }
 

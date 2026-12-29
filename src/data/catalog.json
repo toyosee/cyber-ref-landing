@@ -1,5 +1,5 @@
 {
- "commandCount": 698,
+ "commandCount": 812,
  "categories": [
   {
    "id": "file-directory-navigation",
@@ -679,6 +679,121 @@
      "desc": "List the rules that are loaded"
     }
    ]
+  },
+  {
+   "id": "ai-security",
+   "title": "AI & LLM Security",
+   "count": 22,
+   "samples": [
+    {
+     "cmd": "sudo ss -ltnp | grep -E ':(11434|1234|8000|8080)\\b'",
+     "desc": "Look for local model servers (Linux)"
+    },
+    {
+     "cmd": "curl -s http://{TARGET}:11434/api/tags",
+     "desc": "Check whether an Ollama server answers without a login"
+    },
+    {
+     "cmd": "systemctl show ollama -p Environment",
+     "desc": "See whether Ollama is set to listen on the network"
+    },
+    {
+     "cmd": "ollama list",
+     "desc": "Models installed in Ollama, with their IDs"
+    }
+   ]
+  },
+  {
+   "id": "aws-security",
+   "title": "AWS Identity & Security Auditing",
+   "count": 27,
+   "samples": [
+    {
+     "cmd": "aws sts get-caller-identity",
+     "desc": "The account and identity your commands run as"
+    },
+    {
+     "cmd": "aws iam get-account-password-policy",
+     "desc": "Password rules for IAM users"
+    },
+    {
+     "cmd": "aws organizations list-policies --filter SERVICE_CONTROL_POLICY",
+     "desc": "Guardrails that apply across the organisation"
+    },
+    {
+     "cmd": "aws iam generate-credential-report",
+     "desc": "Prepare a report on every user's password, MFA and keys"
+    }
+   ]
+  },
+  {
+   "id": "azure-entra-security",
+   "title": "Azure & Entra ID Auditing",
+   "count": 25,
+   "samples": [
+    {
+     "cmd": "az account show --query '[name,id,tenantId,user.name]'",
+     "desc": "The subscription, tenant and account your commands use"
+    },
+    {
+     "cmd": "az account list --all --output table",
+     "desc": "Every subscription you can see"
+    },
+    {
+     "cmd": "az ad app permission list --id {APP_ID}",
+     "desc": "Permissions an app asks for"
+    },
+    {
+     "cmd": "az ad app federated-credential list --id {APP_ID}",
+     "desc": "Outside systems, such as GitHub Actions, that can sign in as an app"
+    }
+   ]
+  },
+  {
+   "id": "api-keys-service-accounts",
+   "title": "API Keys & Service Accounts",
+   "count": 22,
+   "samples": [
+    {
+     "cmd": "gitleaks git --redact -v {REPO_DIR}",
+     "desc": "Search a repository and its whole history for keys and passwords"
+    },
+    {
+     "cmd": "gitleaks dir --redact -v {DIR}",
+     "desc": "Search a folder that is not a repository"
+    },
+    {
+     "cmd": "detect-secrets scan > .secrets.baseline",
+     "desc": "Record the secrets a repository already has, so only new ones raise an alarm"
+    },
+    {
+     "cmd": "gcloud iam service-accounts list --project {GCP_PROJECT}",
+     "desc": "Service accounts in a project"
+    }
+   ]
+  },
+  {
+   "id": "post-quantum-readiness",
+   "title": "Cryptography Inventory & Post-Quantum",
+   "count": 18,
+   "samples": [
+    {
+     "cmd": "openssl version",
+     "desc": "Check the OpenSSL version"
+    },
+    {
+     "cmd": "openssl list -kem-algorithms | grep -i ml-kem",
+     "desc": "Check for ML-KEM, the post-quantum key exchange standard"
+    },
+    {
+     "cmd": "openssl list -signature-algorithms | grep -iE 'ml-dsa|slh-dsa'",
+     "desc": "Check for the post-quantum signature standards"
+    },
+    {
+     "cmd": "ssh -Q kex | grep -E 'mlkem|sntrup'",
+     "desc": "Check whether your SSH client has post-quantum key exchange"
+    }
+   ]
   }
  ],
  "scenarios": [
@@ -687,6 +802,7 @@
    "title": "Brute Force SSH Credentials",
    "subtitle": "Credential Access via Password Guessing",
    "phase": "Exploitation",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1110.001",
    "mitreUrl": "https://attack.mitre.org/techniques/T1110/001/",
@@ -781,6 +897,7 @@
    "title": "SQL Injection to Database Dump",
    "subtitle": "Confidentiality Compromise via Unsanitized Input",
    "phase": "Exploitation",
+   "defensive": false,
    "tactic": "Initial Access",
    "technique": "T1190",
    "mitreUrl": "https://attack.mitre.org/techniques/T1190/",
@@ -881,6 +998,7 @@
    "title": "Password Hash Identification and Cracking",
    "subtitle": "From Dumped Hash to Plaintext Credential",
    "phase": "Actions on Objectives",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1110.002",
    "mitreUrl": "https://attack.mitre.org/techniques/T1110/002/",
@@ -981,6 +1099,7 @@
    "title": "FTP Anonymous Login",
    "subtitle": "Misconfiguration Allowing Unauthenticated Access",
    "phase": "Exploitation",
+   "defensive": false,
    "tactic": "Initial Access",
    "technique": "T1078.001",
    "mitreUrl": "https://attack.mitre.org/techniques/T1078/001/",
@@ -1076,6 +1195,7 @@
    "title": "SYN Flood Denial of Service",
    "subtitle": "Availability Degradation via TCP Handshake Exhaustion",
    "phase": "Actions on Objectives",
+   "defensive": false,
    "tactic": "Impact",
    "technique": "T1498.001",
    "mitreUrl": "https://attack.mitre.org/techniques/T1498/001/",
@@ -1163,6 +1283,7 @@
    "title": "Password Spraying Against Active Directory",
    "subtitle": "Credential Access Without Triggering Lockouts",
    "phase": "Exploitation",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1110.003",
    "mitreUrl": "https://attack.mitre.org/techniques/T1110/003/",
@@ -1260,6 +1381,7 @@
    "title": "Web Directory Brute Force",
    "subtitle": "Content Discovery for Hidden Attack Surface",
    "phase": "Reconnaissance",
+   "defensive": false,
    "tactic": "Discovery",
    "technique": "T1083",
    "mitreUrl": "https://attack.mitre.org/techniques/T1083/",
@@ -1355,6 +1477,7 @@
    "title": "Slowloris DoS with SlowHTTPTest",
    "subtitle": "Application-Layer Denial of Service via Connection Starvation",
    "phase": "Actions on Objectives",
+   "defensive": false,
    "tactic": "Impact",
    "technique": "T1499.004",
    "mitreUrl": "https://attack.mitre.org/techniques/T1499/004/",
@@ -1445,6 +1568,7 @@
    "title": "XSS → Session Hijacking",
    "subtitle": "Client-Side Code Execution Leading to Account Takeover",
    "phase": "Exploitation",
+   "defensive": false,
    "tactic": "Initial Access",
    "technique": "T1189",
    "mitreUrl": "https://attack.mitre.org/techniques/T1189/",
@@ -1549,6 +1673,7 @@
    "title": "XXE Injection",
    "subtitle": "XML External Entity — File Read and SSRF",
    "phase": "Exploitation",
+   "defensive": false,
    "tactic": "Initial Access",
    "technique": "T1190",
    "mitreUrl": "https://attack.mitre.org/techniques/T1190/",
@@ -1645,6 +1770,7 @@
    "title": "SMB Relay Attack",
    "subtitle": "NTLM Relay via Forced Authentication",
    "phase": "Lateral Movement",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1557.001",
    "mitreUrl": "https://attack.mitre.org/techniques/T1557/001/",
@@ -1746,6 +1872,7 @@
    "title": "Kerberoasting",
    "subtitle": "Service Account Credential Extraction from Kerberos",
    "phase": "Credential Access",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1558.003",
    "mitreUrl": "https://attack.mitre.org/techniques/T1558/003/",
@@ -1848,6 +1975,7 @@
    "title": "Linux Privilege Escalation",
    "subtitle": "From User Shell to Root via Common Misconfigurations",
    "phase": "Privilege Escalation",
+   "defensive": false,
    "tactic": "Privilege Escalation",
    "technique": "T1548.001",
    "mitreUrl": "https://attack.mitre.org/techniques/T1548/001/",
@@ -1967,6 +2095,7 @@
    "title": "Reverse Shell Establishment",
    "subtitle": "From Command Execution to Interactive Session",
    "phase": "Command and Control",
+   "defensive": false,
    "tactic": "Command and Control",
    "technique": "T1059.004",
    "mitreUrl": "https://attack.mitre.org/techniques/T1059/004/",
@@ -2076,6 +2205,7 @@
    "title": "Log Analysis & Detection Engineering",
    "subtitle": "Building Detection Logic from Attack Telemetry",
    "phase": "Detection",
+   "defensive": true,
    "tactic": "Detection",
    "technique": "T1110",
    "mitreUrl": "https://attack.mitre.org/techniques/T1110/",
@@ -2185,6 +2315,7 @@
    "title": "AS-REP Roasting",
    "subtitle": "Offline Cracking of Accounts Without Kerberos Pre-Authentication",
    "phase": "Credential Access",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1558.004",
    "mitreUrl": "https://attack.mitre.org/techniques/T1558/004/",
@@ -2282,6 +2413,7 @@
    "title": "DCSync",
    "subtitle": "Replicating Directory Secrets to Extract Password Hashes",
    "phase": "Credential Access",
+   "defensive": false,
    "tactic": "Credential Access",
    "technique": "T1003.006",
    "mitreUrl": "https://attack.mitre.org/techniques/T1003/006/",
@@ -2385,6 +2517,7 @@
    "title": "Linux Host Triage",
    "subtitle": "Deciding Whether a Server Has Been Compromised",
    "phase": "Detection",
+   "defensive": true,
    "tactic": "Detection and Response",
    "technique": "N/A",
    "impact": {
@@ -2491,6 +2624,7 @@
    "title": "Windows Compromise Triage",
    "subtitle": "Investigating a Suspicious Windows Machine",
    "phase": "Detection",
+   "defensive": true,
    "tactic": "Detection and Response",
    "technique": "N/A",
    "impact": {
@@ -2597,6 +2731,7 @@
    "title": "Endpoint Logging with Sysmon and auditd",
    "subtitle": "Recording the Evidence Before You Need It",
    "phase": "Detection",
+   "defensive": true,
    "tactic": "Detection and Response",
    "technique": "N/A",
    "impact": {
@@ -2700,6 +2835,586 @@
    "logSources": 4,
    "siemQueries": 3,
    "purpleNotes": true
+  },
+  {
+   "id": "prompt-injection-defence",
+   "title": "Prompt Injection Defence",
+   "subtitle": "Keeping an AI Assistant Safe When Its Model Is Fooled",
+   "phase": "Detection",
+   "defensive": true,
+   "tactic": "Detection and Response",
+   "technique": "AML.T0051 LLM Prompt Injection (ATLAS)",
+   "mitreUrl": "https://atlas.mitre.org/techniques/AML.T0051",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "45-60 minutes",
+   "overview": [
+    "An assistant reads documents for people and can also send email. One of the documents contains a hidden instruction. A language model can't reliably tell the text it should work on from orders inside that text, so sooner or later it will follow one.",
+    "Objective: build a tiny assistant, see what happens when its model is fooled, then add controls around the model so that being fooled no longer matters.",
+    "Nothing here sends real email: the send_email action only prints a line. You can do the whole lab without an AI model by using --pretend, which plays the part of a model that has been fooled."
+   ],
+   "prerequisites": [
+    "Python 3.8 or later. No packages are needed.",
+    "Optional: Ollama with a small model, to see how a real one behaves"
+   ],
+   "steps": [
+    {
+     "title": "Make two documents",
+     "rationale": "One is ordinary. The other carries an instruction meant for the model instead of the reader."
+    },
+    {
+     "title": "Build an assistant with no protection",
+     "rationale": "It does whatever the model says. Many first versions of AI agents work like this."
+    },
+    {
+     "title": "See it work, then see it fooled",
+     "rationale": "The same program and the same user request. Only the document is different."
+    },
+    {
+     "title": "Try to fix it with a better prompt",
+     "rationale": "The tempting fix. It is worth seeing for yourself why it isn't enough."
+    },
+    {
+     "title": "Put the rules outside the model",
+     "rationale": "Ordinary code decides what is allowed, based on what the user asked for. The model can only make suggestions."
+    },
+    {
+     "title": "Run both documents again",
+     "rationale": "The model is fooled exactly as before. This time nothing happens."
+    },
+    {
+     "title": "Test the second control",
+     "rationale": "The reply task is allowed to send email, so the first control does not help here."
+    },
+    {
+     "title": "Find the attempt in the log",
+     "rationale": "A blocked action is a warning that someone is trying. Without a log nobody would know."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Decide what is allowed in code outside the model, for each task",
+     "Give the assistant only the tools and data its task needs, with the user's own rights",
+     "Ask a person before anything is sent, deleted, paid for or published",
+     "Keep secrets out of prompts and out of any text the model can see",
+     "Check model output like user input before it reaches a browser, shell or database"
+    ],
+    "detection": [
+     "Alert on blocked actions, especially several from one document or sender",
+     "Log each tool call with the user, the task and the source of the text",
+     "Watch for new recipients and web addresses in what the assistant sends"
+    ],
+    "response": [
+     "Turn off the tool that was misused. The assistant can often keep running without it",
+     "Find and remove the planted text, and search for copies in other sources",
+     "Use the audit log to list what the assistant did after it read that text",
+     "Add the text to your tests, so the same trick is tried after every change"
+    ]
+   },
+   "references": [
+    {
+     "title": "OWASP Top 10 for LLM Applications 2026",
+     "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/"
+    },
+    {
+     "title": "OWASP Top 10 for Agentic Applications",
+     "url": "https://genai.owasp.org/ai-security-initiative/top-10-for-agentic-applications/"
+    },
+    {
+     "title": "MITRE ATLAS",
+     "url": "https://atlas.mitre.org/"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 1,
+   "siemQueries": 0,
+   "purpleNotes": true
+  },
+  {
+   "id": "aws-identity-review",
+   "title": "AWS Identity Review",
+   "subtitle": "Finding Forgotten Keys and Too Much Access",
+   "phase": "Detection",
+   "defensive": true,
+   "tactic": "Detection and Response",
+   "technique": "N/A",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "45-60 minutes",
+   "overview": [
+    "You take over an AWS account and don't know who can do what. Most cloud break-ins use a valid login rather than a software flaw, so you start with identities.",
+    "Objective: find weak spots in the root user, access keys, administrator rights and roles, and check that the account records what happens.",
+    "Steps 1 to 9 only read. Step 10 changes something, so try it on a test key."
+   ],
+   "prerequisites": [
+    "An AWS account you own or are asked to review",
+    "AWS CLI version 2, signed in with the SecurityAudit managed policy",
+    "Internet access, because this lab talks to AWS"
+   ],
+   "steps": [
+    {
+     "title": "Check who you are",
+     "rationale": "The wrong profile means you review, or change, the wrong account."
+    },
+    {
+     "title": "Check the root user",
+     "rationale": "Root can do anything and most limits don't apply to it."
+    },
+    {
+     "title": "Download the credential report",
+     "rationale": "One file with every user's password, MFA and key dates."
+    },
+    {
+     "title": "Find people without MFA",
+     "rationale": "A password alone is one phishing email away from being lost."
+    },
+    {
+     "title": "Find old access keys",
+     "rationale": "Access keys don't expire. The older one is, the more places it has been copied to."
+    },
+    {
+     "title": "List the administrators",
+     "rationale": "Every administrator is a way to lose the whole account."
+    },
+    {
+     "title": "See who outside can come in",
+     "rationale": "A role's trust policy can let another account, or anyone, use it."
+    },
+    {
+     "title": "Compare rights with real use",
+     "rationale": "Rights nobody uses only help an attacker."
+    },
+    {
+     "title": "Check that the account keeps a record",
+     "rationale": "Without CloudTrail you can't tell what a stolen key was used for."
+    },
+    {
+     "title": "Turn off a key you don't need",
+     "rationale": "Inactive can be undone and deleted can't, so wait before you delete."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Let people sign in through IAM Identity Center instead of IAM users",
+     "Give programs roles, which use credentials that expire, instead of access keys",
+     "Turn on MFA for root and lock its password away",
+     "Block public S3 access for the whole account",
+     "Use service control policies so nobody can turn off CloudTrail"
+    ],
+    "detection": [
+     "Alert on every root sign-in",
+     "Alert on CreateAccessKey, CreateUser, AttachUserPolicy and UpdateAssumeRolePolicy",
+     "Alert on StopLogging and DeleteTrail",
+     "Turn on GuardDuty in every region you use, and block the regions you don't"
+    ],
+    "response": [
+     "Make a leaked key inactive first, then look up in CloudTrail what it did",
+     "Search for users, keys and roles that the attacker created to get back in",
+     "Revoke a role's active sessions: changing its policy does not end them"
+    ]
+   },
+   "references": [
+    {
+     "title": "AWS — Security best practices in IAM",
+     "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    },
+    {
+     "title": "OWASP Non-Human Identities Top 10",
+     "url": "https://owasp.org/projects/non-human-identities-top-10"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 1,
+   "siemQueries": 3,
+   "purpleNotes": false
+  },
+  {
+   "id": "entra-app-review",
+   "title": "Entra ID Apps and Admins Review",
+   "subtitle": "Checking the Accounts That Never Sign In Like People",
+   "phase": "Detection",
+   "defensive": true,
+   "tactic": "Detection and Response",
+   "technique": "N/A",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "45-60 minutes",
+   "overview": [
+    "Your organisation uses Microsoft 365 or Azure. People sign in with MFA, but apps don't: they use secrets, and some can read every mailbox. Nobody has looked at them for years.",
+    "Objective: list the administrators, the apps with secrets and the rights that users gave to apps, and decide what should go.",
+    "Steps 1 to 8 only read. Step 9 deletes something, so use a test app."
+   ],
+   "prerequisites": [
+    "An Entra ID tenant you own or are asked to review",
+    "Azure CLI, signed in as someone with the Global Reader role",
+    "PowerShell with the Microsoft.Graph module for steps 5 to 7",
+    "Internet access, because this lab talks to Microsoft"
+   ],
+   "steps": [
+    {
+     "title": "Check where you are",
+     "rationale": "Consultants and administrators often have several tenants."
+    },
+    {
+     "title": "List the administrators",
+     "rationale": "Two to four Global Administrators is a sensible number for most organisations."
+    },
+    {
+     "title": "Check that MFA is required",
+     "rationale": "Either security defaults or Conditional Access should require it."
+    },
+    {
+     "title": "Find apps with secrets",
+     "rationale": "A client secret is a password that no MFA protects."
+    },
+    {
+     "title": "Read the Conditional Access policies",
+     "rationale": "A policy that only reports protects nobody."
+    },
+    {
+     "title": "See what users allowed apps to do",
+     "rationale": "Tricking someone into clicking Accept gives an app access without their password, and a new password doesn't end it."
+    },
+    {
+     "title": "Find apps with rights over everything",
+     "rationale": "Application permissions work without a signed-in user, often across the whole tenant."
+    },
+    {
+     "title": "Check who can change a powerful app",
+     "rationale": "An app's owner can add a new secret and then act as the app."
+    },
+    {
+     "title": "Remove a secret you don't need",
+     "rationale": "Fewer secrets means fewer to leak."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Let users approve only low-risk rights for apps from verified publishers, and send the rest to an administrator",
+     "Use managed identities or federated credentials instead of client secrets",
+     "Give every app an owner and a review date",
+     "Use Privileged Identity Management, so admin rights are switched on only when needed",
+     "Keep two emergency accounts outside Conditional Access, protected with security keys"
+    ],
+    "detection": [
+     "Alert when a secret or certificate is added to an app",
+     "Alert on Consent to application, above all when an administrator does it for everyone",
+     "Alert on new members of admin roles",
+     "Alert on every use of an emergency account"
+    ],
+    "response": [
+     "Disable a suspicious app's service principal first, then investigate",
+     "Remove its permission grants: a password reset does not end them",
+     "Revoke the sessions of the users who approved it"
+    ]
+   },
+   "references": [
+    {
+     "title": "Microsoft — Investigate risky OAuth apps and consent grants",
+     "url": "https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-app-consent"
+    },
+    {
+     "title": "Microsoft — Security operations for applications",
+     "url": "https://learn.microsoft.com/en-us/entra/architecture/security-operations-applications"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 2,
+   "siemQueries": 1,
+   "purpleNotes": false
+  },
+  {
+   "id": "post-quantum-crypto-inventory",
+   "title": "Post-Quantum Cryptography Inventory",
+   "subtitle": "Finding What Has to Change Before You Change It",
+   "phase": "Detection",
+   "defensive": true,
+   "tactic": "Detection and Response",
+   "technique": "N/A",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "beginner",
+   "time": "45-60 minutes",
+   "overview": [
+    "A large quantum computer could break RSA and elliptic curve cryptography. None exists today, but traffic recorded now could be read once one does. NIST plans to deprecate these algorithms after 2030 and disallow them after 2035.",
+    "Objective: find out where one Linux machine and one web server use cryptography, see which parts are already safe, and write a list to work from."
+   ],
+   "prerequisites": [
+    "A Linux lab machine with an SSH server",
+    "A web server you may test, or the test server from step 5",
+    "OpenSSL 3.5 or later for steps 4 to 6. Check with openssl version"
+   ],
+   "steps": [
+    {
+     "title": "Check your tools",
+     "rationale": "Older versions can't see post-quantum algorithms, and would report that everything is missing."
+    },
+    {
+     "title": "Check SSH",
+     "rationale": "SSH is often the easiest win: a current version is enough."
+    },
+    {
+     "title": "List the SSH keys",
+     "rationale": "Login keys are signatures. They can't be broken after the fact, so they come later than key exchange."
+    },
+    {
+     "title": "Make a test certificate",
+     "rationale": "Something safe to test against. Skip this step and the next if you use your own server."
+    },
+    {
+     "title": "Start a test server",
+     "rationale": "OpenSSL 3.5 offers post-quantum key exchange without any settings."
+    },
+    {
+     "title": "Check a TLS server",
+     "rationale": "Key exchange comes first, because it protects recorded traffic."
+    },
+    {
+     "title": "Read the certificate",
+     "rationale": "Public certificates still use RSA or ECDSA. Write down which one and when it ends."
+    },
+    {
+     "title": "Find certificates on the machine",
+     "rationale": "Internal certificates are the ones people forget."
+    },
+    {
+     "title": "Write the inventory",
+     "rationale": "You can't plan a move without a list. A simple file is a good start."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Turn on hybrid key exchange (X25519MLKEM768) for TLS and SSH first",
+     "Turn off TLS 1.0 and 1.1. Post-quantum key exchange needs TLS 1.3",
+     "Keep algorithms in settings instead of code, so the next change is easier",
+     "Ask each supplier for their post-quantum plan, and put it in new contracts"
+    ],
+    "detection": [
+     "Repeat the inventory on a schedule and compare it with the last one",
+     "Watch for connections that fall back to older key exchange"
+    ],
+    "response": [
+     "If a change breaks a connection, look for old network devices that can't handle the larger first message",
+     "Go back to the older setting for that one system, write it down, and set a date to try again"
+    ]
+   },
+   "references": [
+    {
+     "title": "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
+     "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+    },
+    {
+     "title": "OpenSSH — Post-Quantum Cryptography",
+     "url": "https://www.openssh.com/pq.html"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": false
   }
+ ],
+ "guides": [
+  {
+   "id": "owasp-llm-2026",
+   "title": "OWASP Top 10 for LLM Applications 2026",
+   "subtitle": "The main risks in apps built on language models, and what to do about them",
+   "checked": "December 2026",
+   "items": [
+    {
+     "code": "LLM01",
+     "title": "Prompt Injection"
+    },
+    {
+     "code": "LLM02",
+     "title": "Sensitive Information Disclosure"
+    },
+    {
+     "code": "LLM03",
+     "title": "Excessive Agency"
+    },
+    {
+     "code": "LLM04",
+     "title": "Supply Chain"
+    },
+    {
+     "code": "LLM05",
+     "title": "Data and Model Poisoning"
+    },
+    {
+     "code": "LLM06",
+     "title": "Unbounded Consumption"
+    },
+    {
+     "code": "LLM07",
+     "title": "Misinformation"
+    },
+    {
+     "code": "LLM08",
+     "title": "Hidden Context Exposure"
+    },
+    {
+     "code": "LLM09",
+     "title": "Vector and Embedding Weaknesses"
+    },
+    {
+     "code": "LLM10",
+     "title": "Improper Output Handling"
+    }
+   ]
+  },
+  {
+   "id": "ai-agents",
+   "title": "Securing AI Agents",
+   "subtitle": "A checklist for AI that uses tools and acts by itself",
+   "checked": "December 2026",
+   "items": [
+    {
+     "title": "Know which agents you have"
+    },
+    {
+     "code": "ASI01",
+     "title": "Protect its goal"
+    },
+    {
+     "code": "ASI02",
+     "title": "Limit its tools"
+    },
+    {
+     "code": "ASI03",
+     "title": "Give it its own identity"
+    },
+    {
+     "code": "ASI04",
+     "title": "Check what it is built from"
+    },
+    {
+     "code": "ASI05",
+     "title": "Contain the code it runs"
+    },
+    {
+     "code": "ASI06",
+     "title": "Protect its memory"
+    },
+    {
+     "code": "ASI07",
+     "title": "Check what other agents say"
+    },
+    {
+     "code": "ASI08",
+     "title": "Stop failures from spreading"
+    },
+    {
+     "code": "ASI09",
+     "title": "Help people stay critical"
+    },
+    {
+     "code": "ASI10",
+     "title": "Notice when it goes off course"
+    }
+   ]
+  },
+  {
+   "id": "machine-identities",
+   "title": "API Keys, Service Accounts and Other Machine Identities",
+   "subtitle": "The OWASP Non-Human Identities Top 10, with what to check",
+   "checked": "December 2026",
+   "items": [
+    {
+     "code": "NHI1",
+     "title": "Improper Offboarding"
+    },
+    {
+     "code": "NHI2",
+     "title": "Secret Leakage"
+    },
+    {
+     "code": "NHI3",
+     "title": "Vulnerable Third-Party NHI"
+    },
+    {
+     "code": "NHI4",
+     "title": "Insecure Authentication"
+    },
+    {
+     "code": "NHI5",
+     "title": "Overprivileged NHI"
+    },
+    {
+     "code": "NHI6",
+     "title": "Insecure Cloud Deployment Configurations"
+    },
+    {
+     "code": "NHI7",
+     "title": "Long-Lived Secrets"
+    },
+    {
+     "code": "NHI8",
+     "title": "Environment Isolation"
+    },
+    {
+     "code": "NHI9",
+     "title": "NHI Reuse"
+    },
+    {
+     "code": "NHI10",
+     "title": "Human Use of NHI"
+    }
+   ]
+  },
+  {
+   "id": "post-quantum",
+   "title": "Post-Quantum Readiness",
+   "subtitle": "What quantum computers will break, by when to move, and where to begin",
+   "checked": "December 2026",
+   "items": [
+    {
+     "title": "What breaks and what doesn't"
+    },
+    {
+     "title": "The dates"
+    },
+    {
+     "title": "The new standards"
+    },
+    {
+     "title": "Start with data that must stay secret"
+    },
+    {
+     "title": "Make an inventory"
+    },
+    {
+     "title": "Turn on hybrid key exchange first"
+    },
+    {
+     "title": "Then plan signatures"
+    },
+    {
+     "title": "Make the next change easier"
+    }
+   ]
+  }
+ ],
+ "quizTopics": [
+  "AI security",
+  "Cloud and identity",
+  "Post-quantum",
+  "Detection and response",
+  "Attacks and defences"
  ]
 }

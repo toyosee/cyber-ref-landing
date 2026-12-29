@@ -95,7 +95,8 @@ button { cursor: pointer; }
 
 .hero .new { font-family: var(--display); font-weight: 600; font-size: 17px; margin: 0 0 14px; }
 .hero .new a { color: var(--cyan); }
-.news { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px clamp(24px, 3vw, 44px); }
+.shot { display: block; width: 100%; height: auto; margin: 20px 0 28px; --cut: 16px; clip-path: var(--chamfer); }
+.news { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px clamp(24px, 3vw, 44px); }
 .news h3 { font-size: 21px; margin: 0 0 8px; }
 .news p { margin: 0 0 10px; color: var(--soft); }
 .sums { margin: 0; }

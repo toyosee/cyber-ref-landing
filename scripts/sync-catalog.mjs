@@ -1,6 +1,6 @@
 // Refreshes src/data/catalog.json from a local checkout of the CyberRef app.
 //   npm run sync -- ../cyberref
-// Only what the site shows is copied. Scenario commands stay in the app.
+// Only what the site shows is copied. Scenario commands and guide text stay in the app.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parse } from 'yaml'
@@ -34,6 +34,7 @@ const scenarios = load('scenarios').map((s) => ({
   title: s.title,
   subtitle: s.subtitle,
   phase: s.kill_chain_phase,
+  defensive: s.kill_chain_phase === 'Detection',
   tactic: s.mitre_tactic,
   technique: s.mitre_technique,
   mitreUrl: s.mitre_url,
@@ -51,8 +52,19 @@ const scenarios = load('scenarios').map((s) => ({
   purpleNotes: Boolean(s.purple_team_notes),
 }))
 
+const guides = load('guides').map((g) => ({
+  id: g.id,
+  title: g.title,
+  subtitle: g.subtitle,
+  checked: g.checked,
+  items: g.items.map(({ code, title }) => ({ code, title })),
+}))
+
+const questions = load('quiz').flat()
+const quizTopics = [...new Set(questions.map((q) => q.topic))]
+
 const commandCount = categories.reduce((sum, c) => sum + c.count, 0)
-const json = JSON.stringify({ commandCount, categories, scenarios }, null, 1)
+const json = JSON.stringify({ commandCount, categories, scenarios, guides, quizTopics }, null, 1)
 // The site uses icons, never emoji.
 writeFileSync('src/data/catalog.json', json.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '') + '\n')
-console.log(`${commandCount} commands, ${categories.length} categories, ${scenarios.length} scenarios`)
+console.log(`${commandCount} commands, ${categories.length} categories, ${scenarios.length} scenarios, ${guides.length} guides, ${questions.length} quiz questions`)

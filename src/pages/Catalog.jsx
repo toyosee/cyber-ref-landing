@@ -90,12 +90,14 @@ export function Scenarios() {
   )
 }
 
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
+
 const List = ({ items }) => <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
 
 export function Scenario({ scenario: s }) {
   const extras = [
-    s.logSources && `${s.logSources} log sources`,
-    s.siemQueries && `${s.siemQueries} SIEM queries`,
+    s.logSources && plural(s.logSources, 'log source', 'log sources'),
+    s.siemQueries && plural(s.siemQueries, 'SIEM query', 'SIEM queries'),
     s.purpleNotes && 'purple team notes',
   ].filter(Boolean)
   return (
@@ -106,8 +108,8 @@ export function Scenario({ scenario: s }) {
       <dl className="meta">
         <div><dt>Phase</dt><dd>{s.phase}</dd></div>
         <div>
-          <dt>MITRE ATT&amp;CK</dt>
-          <dd>{s.technique === 'N/A' ? 'Not mapped to a technique' : <a href={s.mitreUrl}>{s.technique}, {s.tactic}</a>}</dd>
+          <dt>{s.mitreUrl?.includes('atlas.mitre.org') ? 'MITRE ATLAS' : 'MITRE ATT&CK'}</dt>
+          <dd>{s.technique === 'N/A' ? 'Not mapped to a technique' : <a href={s.mitreUrl}>{s.technique.replace(' (ATLAS)', '')}, {s.tactic}</a>}</dd>
         </div>
         <div><dt>Difficulty</dt><dd>{capital(s.difficulty)}</dd></div>
         <div><dt>Time</dt><dd>{s.time}</dd></div>

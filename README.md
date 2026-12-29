@@ -20,7 +20,7 @@ Choose **Add new project**, import this repository, and deploy. `netlify.toml` a
 ## When a new version of CyberRef ships
 
 1. Edit `src/release.js`: version, file sizes and checksums. If only some systems got new files, set `otherVersion` for the rest. Every download link uses it.
-2. Run `npm run sync -- ../cyberref` with the app's source beside this folder. It refreshes `src/data/catalog.json`, which holds the command counts, samples and lab outlines.
+2. Run `npm run sync -- ../cyberref` with the app's source beside this folder. It refreshes `src/data/catalog.json`, which holds the command counts, samples lab outlines, guide titles and quiz topics.
 3. Add the changes to `Releases`, and update `Troubleshooting` if bugs were fixed or found, both in `src/pages/Guide.jsx`.
 4. If the app looks different, replace the screenshots in `public/shots/`.
 

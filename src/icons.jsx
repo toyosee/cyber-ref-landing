@@ -1,6 +1,6 @@
 import {
-  Activity, Archive, BookOpen, Box, Braces, BrickWall, Building2, Cable, Cpu, EthernetPort, FilePen, Files, FlaskConical, FolderTree,
-  HardDrive, History, Info, Keyboard, Library, LifeBuoy, ListFilter, Lock, Network, Package, Repeat, Search,
+  Activity, Archive, Atom, BookOpen, Bot, Box, Boxes, Braces, BrickWall, Building2, Cable, CloudCog, Cpu, EthernetPort, FilePen, Files, FlaskConical, FolderTree,
+  GraduationCap, HardDrive, History, IdCard, Info, Keyboard, KeyRound, Library, LifeBuoy, ListChecks, ListFilter, Lock, Network, NotebookPen, Package, Repeat, Search,
   MessageCircle, MonitorCog, ScrollText, Settings, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, Siren, SquareTerminal, Star, Target, Terminal, TriangleAlert, Users, Waypoints,
   Workflow,
 } from 'lucide-react'
@@ -37,6 +37,11 @@ const categoryIcons = {
   'windows-hardening-defender': ShieldCheck,
   'active-directory-administration': Building2,
   'linux-auditing-incident-response': Siren,
+  'ai-security': Bot,
+  'aws-security': CloudCog,
+  'azure-entra-security': IdCard,
+  'api-keys-service-accounts': KeyRound,
+  'post-quantum-readiness': Atom,
 }
 
 const docIcons = {
@@ -45,6 +50,10 @@ const docIcons = {
   '/docs/search': Search,
   '/docs/placeholders': Braces,
   '/docs/labs': FlaskConical,
+  '/docs/guides': ListChecks,
+  '/docs/study': GraduationCap,
+  '/docs/notebook': NotebookPen,
+  '/docs/packs': Boxes,
   '/docs/favorites': Star,
   '/docs/ask': MessageCircle,
   '/docs/options': Terminal,

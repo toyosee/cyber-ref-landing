@@ -3,7 +3,7 @@ import catalog from '../data/catalog.json'
 import { Code } from '../Copy.jsx'
 import { release } from '../release.js'
 
-const { scenarios } = catalog
+const { scenarios, guides, quizTopics } = catalog
 
 const checksumCommands = [
   ['Windows (PowerShell)', `Get-FileHash .\\${release.windows.name} -Algorithm SHA256`],
@@ -45,12 +45,12 @@ export function Install() {
       </dl>
       <h2>Use it on an offline machine</h2>
       <p>
-        Copy the file to a USB stick and run it from there, or copy it into the VM. It never contacts the internet by itself, though a few reference links open websites.
+        Copy the file to a USB stick and run it from there, or copy it into the VM. It never contacts the internet by itself, though reference links open websites, and the commands in the cloud labs need to reach AWS or Microsoft.
         The optional <Link to="/docs/ask">Ask CyberRef</Link> helper talks only to Ollama, which is on your own computer unless you change that.
       </p>
       <h2>Update or remove it</h2>
       <p>
-        To update, replace the file with the newer one. Your favorites and saved values are kept by your browser, so they stay.
+        To update, replace the file with the newer one. Your favorites, study progress, cases and saved values are kept by your browser, so they stay.
         To remove CyberRef, delete the file.
       </p>
       <h2>Use it responsibly</h2>
@@ -58,6 +58,139 @@ export function Install() {
         CyberRef is for education and authorized testing. Run its labs only against systems you own or have
         written permission to test, on a network you have isolated for the purpose.
       </p>
+    </>
+  )
+}
+
+export function Guides() {
+  return (
+    <>
+      <h1>Guides</h1>
+      <p>
+        Guides are checklists for topics that are more about what to check than about commands. Open <strong>Guides</strong> in
+        the sidebar. Each item has a short explanation, and most have questions to ask about your own system and what to do
+        about them. Some link to a lab or to commands.
+      </p>
+      <img className="shot" src="/shots/guide.webp" width="1600" height="1000" loading="lazy" alt="The first item of the OWASP LLM guide, with questions to ask and what to do" />
+      {guides.map((g) => (
+        <section key={g.id} id={g.id}>
+          <h2>{g.title}</h2>
+          <p>{g.subtitle}.{g.checked && ` Facts last checked in ${g.checked}.`}</p>
+          <ul>{g.items.map((item) => <li key={item.title}>{item.code && <code>{item.code}</code>} {item.title}</li>)}</ul>
+        </section>
+      ))}
+      <p className="note">The names in the OWASP lists come from OWASP. The explanations are CyberRef’s own summaries, so read the originals for the full detail.</p>
+    </>
+  )
+}
+
+export function Study() {
+  return (
+    <>
+      <h1>Study mode</h1>
+      <p>Open <strong>Study</strong> in the sidebar to see your progress, flashcards and quizzes. It works offline and needs no account.</p>
+      <img className="shot" src="/shots/study.webp" width="1600" height="1000" loading="lazy" alt="The Study page with flashcards to review, labs in progress and a list of quizzes" />
+      <h2>Track your labs</h2>
+      <p>Tick <strong>Done</strong> on each step of a lab. The list of labs and the Study page show how far you are, so you can continue later.</p>
+      <h2>Flashcards</h2>
+      <ol>
+        <li>Pick a command category, or your favorite commands.</li>
+        <li>Read the description and try to remember the command.</li>
+        <li>Choose <strong>Show the command</strong>, then <strong>I knew it</strong> or <strong>Not yet</strong>.</li>
+      </ol>
+      <p>
+        Commands you know come back after 1, 3, 7, 16 and then 35 days. The ones you miss come back in the same round.
+        A round has up to 10 new commands and up to 20 cards in total.
+      </p>
+      <h2>Quizzes</h2>
+      <p>A round has up to 10 questions, and CyberRef keeps your best score. There are quizzes on {quizTopics.length} topics:</p>
+      <ul>{quizTopics.map((t) => <li key={t}>{t}</li>)}</ul>
+      <p>
+        There are also quizzes made from the command categories. To answer in your own words instead,
+        use <Link to="/docs/ask#tutor">Ask CyberRef as a tutor</Link>.
+      </p>
+      <h2 id="backup">Back up or move your progress</h2>
+      <p>Your progress is kept only in your browser. Clearing the browser’s data deletes it.</p>
+      <ol>
+        <li>At the bottom of the Study page, choose <strong>Save a backup</strong>. The file holds your progress, favorites and case notes.</li>
+        <li>On the other computer, choose <strong>Add from a backup</strong>. What is already there is kept.</li>
+      </ol>
+      <p className="note">The backup is not encrypted. Keep it somewhere safe if your case notes are sensitive.</p>
+    </>
+  )
+}
+
+export function Notebook() {
+  return (
+    <>
+      <h1>Case notebook</h1>
+      <p>The notebook records what you did, saw and decided, with the time of each entry. Use it for a lab or a real incident.</p>
+      <img className="shot" src="/shots/notebook.webp" width="1600" height="1000" loading="lazy" alt="A case in the notebook with a decision and a piece of evidence, each with its time" />
+      <h2>Keep a case</h2>
+      <ol>
+        <li>Open <strong>Case notebook</strong> in the sidebar, type a name and choose <strong>Start a case</strong>.</li>
+        <li>Write an entry, choose whether it is a note, a command, evidence or a decision, and press <strong>Add</strong>.</li>
+        <li>On any command or lab step, press <strong>Add to case</strong> to record it with your values filled in.</li>
+      </ol>
+      <p>
+        To record without thinking about it, tick <strong>Also add every command I copy</strong>. The open case is always shown
+        at the top of the sidebar. You can edit an entry or add a comment to it later.
+      </p>
+      <h2>What is left out</h2>
+      <p>
+        Passwords, secrets, tokens, hashes and API keys that you typed into command fields are not recorded. The command shows
+        the name of the field instead, such as <code>{'{PASSWORD}'}</code>. CyberRef can’t recognize a secret that you type into
+        a note yourself, so check your report before you share it.
+      </p>
+      <h2>Export a report</h2>
+      <ul>
+        <li><strong>Report to print</strong> downloads a web page that you can print or save as a PDF.</li>
+        <li><strong>Report as Markdown</strong> downloads a text file for a wiki or a ticket.</li>
+      </ul>
+      <p>Reports use UTC, so the times match most server logs. The app shows your local time.</p>
+      <h2>Where cases are kept</h2>
+      <p>
+        Cases stay in your browser, on this computer. Clearing the browser’s data deletes them, so export a report
+        or <Link to="/docs/study#backup">save a backup</Link>. Anyone who uses the same browser can read them.
+      </p>
+    </>
+  )
+}
+
+export function Packs() {
+  return (
+    <>
+      <h1>Content packs</h1>
+      <p>
+        A content pack is one signed file that adds commands, labs, guides, quizzes, or log sources and SIEM queries for labs
+        you already have. CyberRef never downloads packs by itself and never runs what is in them, so they suit offline machines.
+      </p>
+      <h2>Add a pack</h2>
+      <ol>
+        <li>Open <strong>Content packs</strong> in the sidebar and choose the <code>.crpack</code> file.</li>
+        <li>Read what it contains and who published it.</li>
+        <li>For a new publisher, compare the fingerprint with one you got from them directly, then tick the box to trust them.</li>
+        <li>Choose <strong>Install</strong>.</li>
+      </ol>
+      <p className="note">
+        The signature shows that a pack hasn’t changed since it was signed. It doesn’t prove who the publisher is, because anyone can type any
+        name. That is why you compare the fingerprint. There is no official CyberRef signing key at the moment.
+      </p>
+      <p>To remove a pack, choose <strong>Remove</strong> on the same page.</p>
+      <h2 id="make">Make your own</h2>
+      <p>You need only CyberRef and a text editor. First write a small example pack to a file:</p>
+      <Code>{'.\\cyberref.exe pack example > my-pack.yaml'}</Code>
+      <p>Edit <code>my-pack.yaml</code>. Its comments explain each part. Then make a signing key. You do this once:</p>
+      <Code>.\cyberref.exe pack keygen my.key</Code>
+      <p>Keep <code>my.key</code> private and back it up, because updates to a pack must be signed with the same key. Check and sign the pack:</p>
+      <Code>.\cyberref.exe pack build -key my.key my-pack.yaml</Code>
+      <p>This writes <code>my-pack.crpack</code> and prints your fingerprint. Send people the fingerprint some other way than with the pack.</p>
+      <p>For an update, raise the <code>version</code> number in the file and build it again.</p>
+      <h2>Check who signed a pack</h2>
+      <Code>.\cyberref.exe pack verify my-pack.crpack</Code>
+      <h2>Where packs are kept</h2>
+      <p>Installed packs are in your user profile, in a folder named <code>CyberRef</code>. To keep them on a USB stick instead, start CyberRef with a folder of your own:</p>
+      <Code>.\cyberref.exe --packs .\packs</Code>
     </>
   )
 }
@@ -145,8 +278,13 @@ export function Ask() {
         Under each answer are the CyberRef entries it was based on. Select one to open it.
       </p>
       <p className="note">AI answers can be wrong. Check the linked entries before you run a command.</p>
+      <h2 id="tutor">Use it as a tutor</h2>
+      <ul>
+        <li><strong>Explain a command.</strong> Press <strong>Explain</strong> on any command, or paste one, to see what each part does.</li>
+        <li><strong>Quiz me.</strong> Answer a question in your own words and get feedback. The question and the correct answer come from CyberRef, not from the model.</li>
+      </ul>
       <h2>Privacy</h2>
-      <p>Your questions go only to Ollama on your own computer, unless you point CyberRef at another address. Nothing contacts Ollama until you turn the helper on.</p>
+      <p>Your questions and quiz answers go only to Ollama on your own computer, unless you point CyberRef at another address. Nothing contacts Ollama until you turn the helper on.</p>
       <h2>If it can’t reach Ollama</h2>
       <p>Make sure Ollama is running, then choose <strong>Check again</strong>. If Ollama uses a different address, start CyberRef with it:</p>
       <Code>.\cyberref.exe --ollama http://127.0.0.1:11434</Code>
@@ -162,14 +300,14 @@ export function Search() {
       <h1>Search and shortcuts</h1>
       <h2>Search box</h2>
       <p>
-        Results update as you type and come in two groups: labs, then commands. Command search covers the command,
+        Results update as you type and are grouped into labs, guides and commands. Command search covers the command,
         its description, its notes and its tags. Words can be in any order, so “port scan nmap” finds the nmap commands. Exact matches come
         first, and small typos in longer words are forgiven.
       </p>
       <h2>Command palette</h2>
       <p>
-        Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere (<kbd>Cmd</kbd> <kbd>K</kbd> on a Mac keyboard). Type to find a command or
-        lab, move with the arrow keys and press <kbd>Enter</kbd>. It can also switch views, open Ask CyberRef, clear your saved placeholder
+        Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere (<kbd>Cmd</kbd> <kbd>K</kbd> on a Mac keyboard). Type to find a command, lab
+        or guide item, move with the arrow keys and press <kbd>Enter</kbd>. It can also switch views, open Ask CyberRef, clear your saved placeholder
         values and clear your favorites.
       </p>
       <h2>Keyboard shortcuts</h2>
@@ -223,7 +361,8 @@ export function Placeholders() {
 
 export function Labs() {
   const withNotes = scenarios.filter((s) => s.purpleNotes).length
-  const defense = scenarios.filter((s) => s.siemQueries)
+  const defense = scenarios.filter((s) => s.defensive)
+  const withQueries = defense.filter((s) => s.siemQueries).length
   const withSigma = scenarios.filter((s) => s.sigmaRules.length).length
   return (
     <>
@@ -233,13 +372,19 @@ export function Labs() {
       <ul>
         <li><strong>Impact and mapping.</strong> The kill chain phase, the MITRE ATT&amp;CK technique, and how badly it affects confidentiality, integrity and availability.</li>
         <li><strong>Overview and prerequisites.</strong> What the technique is and what your lab needs.</li>
-        <li><strong>Steps.</strong> Commands in order, each with the reason for it and the output to expect.</li>
+        <li><strong>Steps.</strong> Commands in order, each with the reason for it and the output to expect. Tick <strong>Done</strong> to <Link to="/docs/study">track your progress</Link>.</li>
         <li><strong>Defense.</strong> How to harden, detect and respond.</li>
         <li><strong>Purple team notes</strong>, in {withNotes} of the {scenarios.length} labs. How the attack looks to a defender.</li>
       </ul>
       <h2>Defense labs</h2>
-      <p>These {defense.length} labs are about investigating and detecting, not attacking. They also have log sources and SIEM queries for Splunk, Elastic and Wazuh.</p>
+      <p>These {defense.length} labs are about investigating and detecting, not attacking. {withQueries} of them have log sources and queries for a SIEM such as Splunk, Elastic or Microsoft Sentinel.</p>
       <ul>{defense.map((s) => <li key={s.id}><Link to={`/docs/scenarios/${s.id}`}>{s.title}</Link></li>)}</ul>
+      <p>
+        The AWS and Entra ID labs talk to the real cloud service, so they need internet and an account you are allowed to
+        review. Most of their steps only read. The last step of each changes something, so read it before you run it.
+      </p>
+      <h2>Add your own detections</h2>
+      <p>With a <Link to="/docs/packs">content pack</Link> you can add your own log sources and SIEM queries to any lab. The lab’s ID is at the bottom of its page in the app.</p>
       <h2 id="sigma">Sigma rules</h2>
       <p>
         {withSigma} attack labs link to related detection rules from the public{' '}
@@ -272,13 +417,14 @@ export function Favorites() {
       <p>The sidebar also lists your last 20 copied commands and your last 20 opened labs.</p>
       <h2>Where they are kept</h2>
       <p>
-        Favorites, recents and placeholder values are stored by your browser on this computer. They survive restarts and
+        Favorites, recents, placeholder values, study progress and cases are stored by your browser on this computer. They survive restarts and
         updates, but they don’t follow you to another browser, a private window or another machine.
       </p>
       <p>
         They also belong to one port. If CyberRef starts on 8788 instead of 8787, the sidebar looks empty until you are
         back on the usual port. See <Link to="/docs/troubleshooting#missing">missing favorites</Link>.
       </p>
+      <p>To move favorites, progress and cases to another computer, <Link to="/docs/study#backup">save a backup</Link>.</p>
     </>
   )
 }
@@ -294,10 +440,12 @@ export function Options() {
           <tr><td><code>--port 9000</code></td><td>Start at port 9000 instead of 8787</td></tr>
           <tr><td><code>--no-open</code></td><td>Don’t open a browser</td></tr>
           <tr><td><code>--ollama http://127.0.0.1:11434</code></td><td>Where to find Ollama, for <Link to="/docs/ask">Ask CyberRef</Link></td></tr>
+          <tr><td><code>--packs .\packs</code></td><td>Folder for <Link to="/docs/packs">content packs</Link>, instead of your user profile</td></tr>
         </tbody>
       </table>
       <Code>.\cyberref.exe --port 9000 --no-open</Code>
       <p>On macOS and Linux, use the name of your file, for example <code>./cyberref_linux_amd64</code>.</p>
+      <p><code>cyberref pack</code> makes and checks content packs. See <Link to="/docs/packs#make">how to make your own</Link>.</p>
       <h2>If the port is taken</h2>
       <p>CyberRef tries the next port, up to 49 above the one you asked for. The console window prints the address it settled on.</p>
       <h2>Reaching it from another computer</h2>
@@ -318,11 +466,14 @@ export function Troubleshooting() {
       <p>Open the address printed in the console window yourself. It is normally <code>http://localhost:8787</code>.</p>
       <h2>The page stopped responding</h2>
       <p>The console window was probably closed. Start CyberRef again and reload the page.</p>
-      <h2 id="missing">Favorites or saved values are missing</h2>
+      <h2 id="missing">Favorites, progress, cases or saved values are missing</h2>
       <p>
-        Check the port in the address bar. A second copy of CyberRef runs on a different port, with its own favorites. Close
-        both copies and start one. Private windows and other browsers also keep their own.
+        Check the port in the address bar. A second copy of CyberRef runs on a different port, with its own data. Close
+        both copies and start one. Private windows and other browsers also keep their own. If you cleared the browser’s data, they are gone
+        unless you <Link to="/docs/study#backup">saved a backup</Link>.
       </p>
+      <h2>A content pack won’t install</h2>
+      <p>If its publisher is new to you, tick the box to trust them first. CyberRef also refuses a pack that is older than the one installed, or that is signed with a different key than before.</p>
       <h2>Ask CyberRef can’t reach Ollama</h2>
       <p>See <Link to="/docs/ask">Ask CyberRef</Link>.</p>
       <h2>A slash won’t type, or the impact filter misses labs</h2>
@@ -337,13 +488,24 @@ export function Releases() {
   return (
     <>
       <h1>Release notes</h1>
+      <h2>0.7.0, 29 December 2026</h2>
+      <ul>
+        <li>AI security: <Link to="/docs/guides">guides</Link> to the OWASP Top 10 for LLM Applications 2026 and to AI agents, a <Link to="/docs/scenarios/prompt-injection-defence">prompt injection lab</Link>, and 22 commands.</li>
+        <li><Link to="/docs/study">Study mode</Link> with lab progress, flashcards and quizzes.</li>
+        <li><Link to="/docs/notebook">Case notebook</Link> with timed entries and reports.</li>
+        <li>Cloud and identity: 74 commands, a guide to machine identities, and labs for <Link to="/docs/scenarios/aws-identity-review">AWS</Link> and <Link to="/docs/scenarios/entra-app-review">Entra ID</Link>.</li>
+        <li>Post-quantum readiness: a guide, 18 commands and an <Link to="/docs/scenarios/post-quantum-crypto-inventory">inventory lab</Link>.</li>
+        <li><Link to="/docs/packs">Content packs</Link> that add content from a signed file.</li>
+        <li>Ask CyberRef can <Link to="/docs/ask#tutor">explain commands and quiz you</Link>.</li>
+        <li>Windows only so far. macOS and Linux stay on 0.5.0.</li>
+      </ul>
       <h2>0.6.0, 28 December 2026</h2>
       <ul>
         <li>Three defense labs: <Link to="/docs/scenarios/linux-host-triage">Linux Host Triage</Link>, <Link to="/docs/scenarios/windows-host-triage">Windows Compromise Triage</Link>, and <Link to="/docs/scenarios/endpoint-logging-setup">Endpoint Logging with Sysmon and auditd</Link>.</li>
         <li>63 Linux auditing and incident response commands in a new category.</li>
         <li>Links to public Sigma detection rules on 14 attack labs. These need internet.</li>
         <li>Fixed: the Elastic and Wazuh queries, the Splunk log source step and the MITRE link in the log analysis lab, and lab commands that span several lines.</li>
-        <li>Windows only so far. macOS and Linux stay on 0.5.0.</li>
+        <li>Windows only.</li>
       </ul>
       <h2>0.5.0, 28 December 2026</h2>
       <ul>
