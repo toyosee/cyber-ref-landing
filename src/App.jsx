@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Download, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { docs, pageFor } from './pages.jsx'
+import { Floating } from './Floating.jsx'
 import { DocIcon } from './icons.jsx'
 import { release } from './release.js'
 
@@ -36,6 +37,7 @@ export default function App() {
           <a href={release.issues}>Report a problem</a>
         </p>
       </footer>
+      <Floating />
     </>
   )
 }

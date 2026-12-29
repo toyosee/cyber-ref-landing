@@ -1,5 +1,6 @@
-import { Bug, CodeXml, Globe } from 'lucide-react'
+import { Bug, CodeXml, Globe, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router'
+import { whatsapp } from '../contact.js'
 import { release } from '../release.js'
 
 export default function About() {
@@ -20,6 +21,7 @@ export default function About() {
         </p>
         <h2>Get in touch</h2>
         <ul className="contacts">
+          <li><MessageCircle className="icon" />WhatsApp: <a href={whatsapp} target="_blank" rel="noopener">chat with the developer</a></li>
           <li><Globe className="icon" />Website: <a href="https://toyotechict.com.ng">toyotechict.com.ng</a></li>
           <li><CodeXml className="icon" />GitHub: <a href="https://github.com/toyosee">github.com/toyosee</a></li>
           <li><Bug className="icon" />Problems and ideas for CyberRef: <a href={release.issues}>open an issue</a></li>
