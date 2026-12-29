@@ -34,7 +34,11 @@ export default function App() {
           <Link to="/docs">Docs</Link>
           <Link to="/docs/releases">Release notes</Link>
           <Link to="/about">About the developer</Link>
+          <Link to="/faq">FAQ</Link>
+          <Link to="/feedback">Give feedback</Link>
           <a href={release.issues}>Report a problem</a>
+          <Link to="/privacy">Privacy policy</Link>
+          <Link to="/terms">Terms of service</Link>
         </p>
       </footer>
       <Floating />
@@ -83,6 +87,7 @@ function Header() {
         <NavLink to="/docs/scenarios">Labs</NavLink>
         <NavLink to="/docs" end>Docs</NavLink>
         <NavLink to="/about">About</NavLink>
+        <NavLink to="/feedback">Feedback</NavLink>
         <a className="button small" href={release.windows.url}><Download className="icon" />Download</a>
       </nav>
     </header>

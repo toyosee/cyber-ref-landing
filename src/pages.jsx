@@ -1,5 +1,7 @@
 import catalog from './data/catalog.json'
 import About from './pages/About.jsx'
+import Feedback from './pages/Feedback.jsx'
+import { Faq, Privacy, Terms } from './pages/Info.jsx'
 import Landing from './pages/Landing.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { Library, Scenario, Scenarios } from './pages/Catalog.jsx'
@@ -46,9 +48,16 @@ const about = {
   Page: About,
 }
 
+const info = [
+  { path: '/feedback', title: 'Give feedback', description: 'Five short questions about CyberRef. Your answers decide what gets fixed and added next.', Page: Feedback },
+  { path: '/faq', title: 'Frequently asked questions', description: 'Is CyberRef free, safe and legal? Does it work offline? Do you need the AI? Short answers to common questions.', Page: Faq },
+  { path: '/privacy', title: 'Privacy policy', description: 'What the CyberRef website and app do with your data. There are no cookies, analytics or tracking.', Page: Privacy },
+  { path: '/terms', title: 'Terms of service', description: 'The terms for using CyberRef: authorized use only, no warranty, and you are responsible for what you run.', Page: Terms },
+]
+
 const notFound = { title: 'Page not found', description: 'This page does not exist.', Page: NotFound }
 
-export const pages = [landing, about, ...docs, ...scenarioPages]
+export const pages = [landing, about, ...info, ...docs, ...scenarioPages]
 
 export function pageFor(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'

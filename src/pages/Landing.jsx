@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Atom, BookOpen, Bot, Boxes, CloudCog, Crosshair, Download, Globe, GraduationCap, MessageCircle, MousePointerClick, NotebookPen, Search, ShieldCheck, WifiOff } from 'lucide-react'
+import { ArrowRight, MessageSquareText, Atom, BookOpen, Bot, Boxes, CloudCog, Crosshair, Download, Globe, GraduationCap, MessageCircle, MousePointerClick, NotebookPen, Search, ShieldCheck, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { Copy } from '../Copy.jsx'
@@ -293,6 +293,16 @@ export default function Landing() {
           <Link className="button ghost" to="/docs#checksum"><ShieldCheck className="icon" />Check the download</Link>
         </div>
         <OtherDownloads />
+      </section>
+
+      <section className="band">
+        <MessageSquareText className="icon big" />
+        <h2>Tried it? Say what to fix</h2>
+        <p className="lead">Five short questions about what helped, what was missing and which commands went wrong. Your answers decide what comes next.</p>
+        <div className="actions">
+          <Link className="button" to="/feedback">Give feedback</Link>
+          <Link className="button ghost" to="/faq">Read the FAQ</Link>
+        </div>
       </section>
     </>
   )

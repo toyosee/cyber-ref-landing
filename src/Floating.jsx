@@ -23,9 +23,9 @@ export function Floating() {
       <button type="button" className={scrolled ? 'float to-top shown' : 'float to-top'} aria-label="Scroll to top" title="Scroll to top" onClick={toTop}>
         <ArrowUp />
       </button>
-      <a className="float chat" href={whatsapp} target="_blank" rel="noopener" aria-label="Chat with developer on WhatsApp" title="Chat on WhatsApp">
+      <a className="float chat" href={whatsapp} target="_blank" rel="noopener" aria-label="Chat with the developer on WhatsApp" title="Chat on WhatsApp">
         <MessageCircle />
-        <span>Chat with developer</span>
+        <span>Chat</span>
       </a>
     </>
   )
