@@ -37,7 +37,7 @@ const scenarioPages = catalog.scenarios.map((scenario) => ({
 const landing = {
   path: '/',
   title: 'CyberRef: offline command reference and security labs',
-  description: `A ${catalog.commandCount}-command Linux, Windows, cloud and security reference with ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
+  description: `${catalog.commandCount} Linux, Windows, cloud and security commands and ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
   Page: Landing,
 }
 
