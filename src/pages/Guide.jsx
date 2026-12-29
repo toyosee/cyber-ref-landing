@@ -262,14 +262,15 @@ export function Ask() {
       <p>The AI model runs in Ollama, a free program you install separately. CyberRef doesn’t include or download a model.</p>
       <ol>
         <li>Install Ollama from <a href="https://ollama.com" target='_blank'>ollama.com</a>.</li>
-        <li>Download a model in a terminal. This small one is about 520 MB:</li>
+        <li>Download a model in a terminal. This one is 2.5 GB, and gave the best results of those we tried:</li>
       </ol>
-      <Code>ollama pull qwen3:0.6b</Code>
+      <Code>ollama pull qwen3:4b</Code>
       <ol start="3">
         <li>In CyberRef, open <strong>Ask CyberRef</strong> in the sidebar and choose <strong>Turn on Ask CyberRef</strong>.</li>
       </ol>
       <p>
-        Larger models give better answers but need more memory. If you have several, pick one under the question box.
+        If your computer is short on memory or space, use <code>qwen3:0.6b</code> instead. It is about 520 MB, but it often misjudges quiz answers.
+        If you have several models, pick one under the question box.
         For an offline machine, install Ollama and the model before you disconnect it.
       </p>
       <h2>Ask a question</h2>
@@ -281,8 +282,9 @@ export function Ask() {
       <h2 id="tutor">Use it as a tutor</h2>
       <ul>
         <li><strong>Explain a command.</strong> Press <strong>Explain</strong> on any command, or paste one, to see what each part does.</li>
-        <li><strong>Quiz me.</strong> Answer a question in your own words and get feedback. The question and the correct answer come from CyberRef, not from the model.</li>
+        <li><strong>Quiz me.</strong> Answer a question in your own words and get feedback. The question and the correct answer come from CyberRef, not from the model. If you type exactly the right command, it is accepted without asking the model.</li>
       </ul>
+      <p className="note">A model can misjudge your answer or get a detail of an explanation wrong. Trust CyberRef’s own answer, which is shown with the feedback. Use version 0.7.1 or newer, because in 0.7.0 small models often called wrong answers correct.</p>
       <h2>Privacy</h2>
       <p>Your questions and quiz answers go only to Ollama on your own computer, unless you point CyberRef at another address. Nothing contacts Ollama until you turn the helper on.</p>
       <h2>If it can’t reach Ollama</h2>
@@ -476,6 +478,8 @@ export function Troubleshooting() {
       <p>If its publisher is new to you, tick the box to trust them first. CyberRef also refuses a pack that is older than the one installed, or that is signed with a different key than before.</p>
       <h2>Ask CyberRef can’t reach Ollama</h2>
       <p>See <Link to="/docs/ask">Ask CyberRef</Link>.</p>
+      <h2>The tutor says every answer is correct</h2>
+      <p>Small models did this in version 0.7.0. <Link to="/docs#downloads">Download a newer version</Link>, and use a <Link to="/docs/ask">larger model</Link> if you can.</p>
       <h2>A slash won’t type, or the impact filter misses labs</h2>
       <p>Those are bugs in version 0.4.0. <Link to="/docs#downloads">Download a newer version</Link>, which fixes both. The version is at the bottom of the app.</p>
       <h2>Something else</h2>
@@ -488,6 +492,15 @@ export function Releases() {
   return (
     <>
       <h1>Release notes</h1>
+      <h2>0.7.1, 29 December 2026</h2>
+      <p>Fixes for the optional Ask CyberRef add-on. If you don’t use it, you don’t need this update.</p>
+      <ul>
+        <li>Small models no longer call wrong quiz answers correct. They can still misjudge an answer, so CyberRef’s own answer is always shown first.</li>
+        <li>Explanations go through a command part by part, without repeating themselves.</li>
+        <li>Models such as <code>qwen3:4b</code> answer instead of writing out their reasoning.</li>
+        <li>Exactly the right command is accepted without asking the model.</li>
+        <li>Windows only so far. macOS and Linux stay on 0.5.0.</li>
+      </ul>
       <h2>0.7.0, 29 December 2026</h2>
       <ul>
         <li>AI security: <Link to="/docs/guides">guides</Link> to the OWASP Top 10 for LLM Applications 2026 and to AI agents, a <Link to="/docs/scenarios/prompt-injection-defence">prompt injection lab</Link>, and 22 commands.</li>
@@ -497,7 +510,7 @@ export function Releases() {
         <li>Post-quantum readiness: a guide, 18 commands and an <Link to="/docs/scenarios/post-quantum-crypto-inventory">inventory lab</Link>.</li>
         <li><Link to="/docs/packs">Content packs</Link> that add content from a signed file.</li>
         <li>Ask CyberRef can <Link to="/docs/ask#tutor">explain commands and quiz you</Link>.</li>
-        <li>Windows only so far. macOS and Linux stay on 0.5.0.</li>
+        <li>Windows only.</li>
       </ul>
       <h2>0.6.0, 28 December 2026</h2>
       <ul>

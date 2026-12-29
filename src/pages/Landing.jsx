@@ -123,7 +123,8 @@ export default function Landing() {
       </section>
 
       <section className="band">
-        <h2>New in version {release.version}</h2>
+        <h2>New in version 0.7</h2>
+        <p className="lead">Version 0.7.1 also makes the optional <Link to="/docs/ask#tutor">AI tutor</Link> more reliable with small models.</p>
         <ul className="news">
           <li>
             <Bot className="icon big" />
