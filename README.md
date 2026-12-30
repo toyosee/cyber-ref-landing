@@ -22,7 +22,7 @@ Netlify gives the build the site's address in `URL`. The sitemap and the preview
 ## Contact and legal pages
 
 - The WhatsApp number is in `src/contact.js`.
-- The privacy policy, terms and FAQ are in `src/pages/Info.jsx`. If you add analytics, a form service or anything that sets cookies, update the privacy policy first.
+- The privacy policy, terms and FAQ are in `src/pages/Info.jsx`. The home page asks GitHub for the download count (`src/DownloadCount.jsx`), and the policy says so. If you add analytics, a form service or anything that sets cookies, update the privacy policy first.
 
 ## When a new version of CyberRef ships
 

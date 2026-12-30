@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, BookOpen, Bug, CloudCog, Crosshair, Download, Globe, GraduationCap, House, MessageCircle, MessageSquareText, MousePointerClick, NotebookPen, Router, Search, ShieldCheck, Terminal, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
+import { DownloadCount } from '../DownloadCount.jsx'
 import { Copy } from '../Copy.jsx'
 import { CategoryIcon } from '../icons.jsx'
 import { release } from '../release.js'
@@ -118,7 +119,7 @@ export default function Landing() {
             <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
             <Link className="button ghost" to="/docs"><BookOpen className="icon" />Read the docs</Link>
           </div>
-          <p className="fine">{release.windows.size}, nothing to install.</p>
+          <p className="fine">{release.windows.size}, nothing to install.<DownloadCount /></p>
           <OtherDownloads />
         </div>
         <div className="hero-demo">

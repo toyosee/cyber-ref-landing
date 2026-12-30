@@ -3,7 +3,8 @@ import { Out } from '../Out.jsx'
 import { whatsapp } from '../contact.js'
 import { release } from '../release.js'
 
-const updated = '29 December 2026'
+const termsUpdated = '29 December 2026'
+const privacyUpdated = '30 December 2026'
 
 const Contact = () => <Out href={whatsapp}>message the developer on WhatsApp</Out>
 
@@ -44,7 +45,7 @@ export function Privacy() {
   return (
     <div className="band prose">
       <h1>Privacy policy</h1>
-      <p>Last updated {updated}.</p>
+      <p>Last updated {privacyUpdated}.</p>
       <p>
         This policy covers this website and the CyberRef app. Both are made by Elijah Abolaji of ToyotechICT Solutions, called
         “we” below. In short, we don’t track you, and what you do in the app stays on your computer.
@@ -52,13 +53,17 @@ export function Privacy() {
       <h2>This website</h2>
       <p>The site sets no cookies and has no analytics, advertising or accounts. Its fonts and images come from the site itself.</p>
       <p>
+        The home page shows how often CyberRef has been downloaded. To get that number, your browser asks GitHub for it, so GitHub receives your
+        IP address and browser details when you open the home page.
+      </p>
+      <p>
         Netlify hosts the site. Like most web hosts, it processes technical details of each visit, such as your IP address,
         your browser and the page you asked for, to deliver the site and keep it secure. See{' '}
         <Out href="https://www.netlify.com/privacy/">Netlify’s privacy statement</Out>.
       </p>
       <h2>Downloads</h2>
       <p>
-        Downloads come from GitHub, which receives the same kind of details when you download a file.
+        Downloads come from GitHub, which receives the same kind of details when you download a file. It gives us only the number of downloads, not who made them.
         See <Out href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</Out>.
       </p>
       <h2>Feedback and messages</h2>
@@ -90,7 +95,7 @@ export function Terms() {
   return (
     <div className="band prose">
       <h1>Terms of service</h1>
-      <p>Last updated {updated}.</p>
+      <p>Last updated {termsUpdated}.</p>
       <p>
         These terms cover this website and the CyberRef app, made by Elijah Abolaji of ToyotechICT Solutions, called “we” below.
         By using them you agree to these terms. If you don’t agree, please don’t use them.
