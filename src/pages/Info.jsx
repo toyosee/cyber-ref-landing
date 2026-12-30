@@ -53,7 +53,7 @@ export function Privacy() {
       <h2>This website</h2>
       <p>The site sets no cookies and has no analytics, advertising or accounts. Its fonts and images come from the site itself.</p>
       <p>
-        The home page shows how often CyberRef has been downloaded. To get that number, your browser asks GitHub for it, so GitHub receives your
+        The home page can show how often CyberRef has been downloaded. To get that number, your browser asks GitHub for it, so GitHub receives your
         IP address and browser details when you open the home page.
       </p>
       <p>

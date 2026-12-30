@@ -12,7 +12,10 @@ const total = (list) =>
 
 let loading // shared, so moving between pages asks GitHub only once
 
-// Shows nothing until GitHub answers, or if it can't be reached.
+// The count stays hidden until it reaches this number.
+const showFrom = 200
+
+// Also shows nothing until GitHub answers, or if it can't be reached.
 export function DownloadCount() {
   const [count, setCount] = useState(0)
 
@@ -26,10 +29,10 @@ export function DownloadCount() {
     return () => { shown = false }
   }, [])
 
-  return count > 0 && (
+  return count >= showFrom && (
     <p className="downloaded">
       <TrendingUp className="icon" />
-      <strong>{count.toLocaleString('en')}</strong> {count === 1 ? 'download' : 'downloads'}
+      <strong>{count.toLocaleString('en')}</strong> downloads
     </p>
   )
 }
