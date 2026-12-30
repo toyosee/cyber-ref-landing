@@ -119,7 +119,8 @@ export default function Landing() {
             <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
             <Link className="button ghost" to="/docs"><BookOpen className="icon" />Read the docs</Link>
           </div>
-          <p className="fine">{release.windows.size}, nothing to install.<DownloadCount /></p>
+          <DownloadCount />
+          <p className="fine">{release.windows.size}, nothing to install.</p>
           <OtherDownloads />
         </div>
         <div className="hero-demo">

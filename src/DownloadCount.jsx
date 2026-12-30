@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { TrendingUp } from 'lucide-react'
 
 const releases = 'https://api.github.com/repos/toyosee/cyberref-releases/releases?per_page=100'
 
@@ -25,5 +26,10 @@ export function DownloadCount() {
     return () => { shown = false }
   }, [])
 
-  return count > 0 && <> Downloaded {count.toLocaleString('en')} {count === 1 ? 'time' : 'times'}.</>
+  return count > 0 && (
+    <p className="downloaded">
+      <TrendingUp className="icon" />
+      <strong>{count.toLocaleString('en')}</strong> {count === 1 ? 'download' : 'downloads'}
+    </p>
+  )
 }
