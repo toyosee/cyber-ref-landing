@@ -13,8 +13,9 @@ export const docs = [
   { path: '/docs/unsigned', label: '“App not signed” warnings', title: '“App not signed” warnings', description: 'Why Windows and macOS warn about CyberRef, how to check your copy, and how to run it.', Page: guide.Unsigned },
   { path: '/docs/search', label: 'Search and shortcuts', title: 'Search and shortcuts', description: 'Find commands and labs with search, the command palette and the keyboard.', Page: guide.Search },
   { path: '/docs/placeholders', label: 'Placeholders', title: 'Placeholders', description: 'Type a target address once and have every command use it.', Page: guide.Placeholders },
+  { path: '/docs/home-lab', label: 'Build a home lab', title: 'Build a home lab', description: 'Practice safely on your own computer with VirtualBox, DVWA, Metasploitable 2 and a network simulator.', Page: guide.HomeLab },
   { path: '/docs/labs', label: 'Working through a lab', title: 'Working through a lab', description: 'What a scenario contains, how to filter the list, and how to export one.', Page: guide.Labs },
-  { path: '/docs/guides', label: 'Guides', title: 'Guides', description: 'Checklists for AI security, AI agents, machine identities and post-quantum readiness.', Page: guide.Guides },
+  { path: '/docs/guides', label: 'Guides', title: 'Guides', description: 'Checklists for home labs, AI security, AI agents, machine identities and post-quantum readiness.', Page: guide.Guides },
   { path: '/docs/study', label: 'Study mode', title: 'Study mode', description: 'Track your labs, review flashcards and take quizzes made from CyberRef’s entries.', Page: guide.Study },
   { path: '/docs/notebook', label: 'Case notebook', title: 'Case notebook', description: 'Record notes and commands with their time, then export a report.', Page: guide.Notebook },
   { path: '/docs/favorites', label: 'Favorites and recents', title: 'Favorites and recents', description: 'Star what you use often, and know where CyberRef keeps it.', Page: guide.Favorites },
@@ -37,7 +38,7 @@ const scenarioPages = catalog.scenarios.map((scenario) => ({
 const landing = {
   path: '/',
   title: 'CyberRef: offline command reference and security labs',
-  description: `${catalog.commandCount} Linux, Windows, cloud and security commands and ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
+  description: `${catalog.commandCount} Linux, Windows, networking, cloud and security commands and ${catalog.scenarios.length} guided security labs, in one file that works offline.`,
   Page: Landing,
 }
 

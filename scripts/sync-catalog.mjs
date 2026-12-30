@@ -34,7 +34,7 @@ const scenarios = load('scenarios').map((s) => ({
   title: s.title,
   subtitle: s.subtitle,
   phase: s.kill_chain_phase,
-  defensive: s.kill_chain_phase === 'Detection',
+  defensive: ['Detection', 'Hardening'].includes(s.kill_chain_phase),
   tactic: s.mitre_tactic,
   technique: s.mitre_technique,
   mitreUrl: s.mitre_url,

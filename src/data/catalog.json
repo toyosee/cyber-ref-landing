@@ -1,5 +1,5 @@
 {
- "commandCount": 812,
+ "commandCount": 899,
  "categories": [
   {
    "id": "file-directory-navigation",
@@ -792,6 +792,121 @@
     {
      "cmd": "ssh -Q kex | grep -E 'mlkem|sntrup'",
      "desc": "Check whether your SSH client has post-quantum key exchange"
+    }
+   ]
+  },
+  {
+   "id": "metasploit-framework",
+   "title": "Metasploit & msfvenom",
+   "count": 25,
+   "samples": [
+    {
+     "cmd": "msfconsole -q",
+     "desc": "Start Metasploit without the banner"
+    },
+    {
+     "cmd": "msfdb init",
+     "desc": "Set up the database so searches and results are saved"
+    },
+    {
+     "cmd": "search {TERM}",
+     "desc": "Find modules by name, CVE or platform"
+    },
+    {
+     "cmd": "info {MODULE}",
+     "desc": "Read what a module does and its options"
+    }
+   ]
+  },
+  {
+   "id": "password-attacks",
+   "title": "Password Attacks (Hydra, John, Hashcat)",
+   "count": 16,
+   "samples": [
+    {
+     "cmd": "ls -l /usr/share/wordlists/",
+     "desc": "The wordlists already on Kali"
+    },
+    {
+     "cmd": "john --list=formats | tr ',' '\\n' | grep -i {TERM}",
+     "desc": "Find the format name for a kind of hash"
+    },
+    {
+     "cmd": "john {HASHFILE}",
+     "desc": "Crack with John's own rules and default wordlist"
+    },
+    {
+     "cmd": "john --wordlist={WORDLIST} {HASHFILE}",
+     "desc": "Crack using a wordlist"
+    }
+   ]
+  },
+  {
+   "id": "web-app-testing",
+   "title": "Web App Testing (Burp, DVWA)",
+   "count": 12,
+   "samples": [
+    {
+     "cmd": "sudo docker run --rm -it -p 127.0.0.1:8080:80 vulnerables/web-dvwa",
+     "desc": "Run DVWA locally with Docker, reachable only from this machine"
+    },
+    {
+     "cmd": "curl -s http://{TARGET}/ -I",
+     "desc": "Check a lab web server is up and see its headers"
+    },
+    {
+     "cmd": "burpsuite &",
+     "desc": "Start Burp Suite (Community edition is free)"
+    },
+    {
+     "cmd": "curl -x http://127.0.0.1:8080 -k http://{TARGET}/",
+     "desc": "Send a request through Burp from the command line"
+    }
+   ]
+  },
+  {
+   "id": "network-device-cli",
+   "title": "Network Device CLI (Cisco IOS)",
+   "count": 24,
+   "samples": [
+    {
+     "cmd": "enable",
+     "desc": "Enter privileged mode (the # prompt)"
+    },
+    {
+     "cmd": "configure terminal",
+     "desc": "Enter global configuration mode"
+    },
+    {
+     "cmd": "show running-config",
+     "desc": "The configuration the device is using now"
+    },
+    {
+     "cmd": "copy running-config startup-config",
+     "desc": "Save the configuration so it survives a reboot"
+    }
+   ]
+  },
+  {
+   "id": "ip-addressing-subnetting",
+   "title": "IP Addressing & Subnetting",
+   "count": 10,
+   "samples": [
+    {
+     "cmd": "ipcalc {CIDR}",
+     "desc": "Network, broadcast, host range and host count for a subnet"
+    },
+    {
+     "cmd": "ipcalc {CIDR} -s {HOSTS}",
+     "desc": "Split a network into subnets with at least this many hosts each"
+    },
+    {
+     "cmd": "ipcalc {IP} {MASK}",
+     "desc": "Subnet details from an address and a dotted mask"
+    },
+    {
+     "cmd": "sipcalc {CIDR}",
+     "desc": "A fuller calculator, also for IPv6"
     }
    ]
   }
@@ -3227,6 +3342,500 @@
    "logSources": 0,
    "siemQueries": 0,
    "purpleNotes": false
+  },
+  {
+   "id": "build-home-lab",
+   "title": "Build a Closed Home Lab",
+   "subtitle": "An isolated VirtualBox network for safe practice",
+   "phase": "Preparation",
+   "defensive": false,
+   "tactic": "N/A — lab setup",
+   "technique": "N/A",
+   "mitreUrl": "",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "beginner",
+   "time": "60-90 minutes",
+   "overview": [
+    "You want to practise attack and defence, but you must never do it on real systems or networks. The fix is a closed lab: an attacker VM and one or more deliberately weak target VMs, on a virtual network that cannot reach your real network or the internet.",
+    "Objective: create an isolated VirtualBox internal network, confirm it has no way out, and snapshot every machine so you can undo any damage.",
+    "These are VBoxManage commands, run on your own computer (the host). You can do the same from the VirtualBox window if you prefer clicking. Download the VMs from their official pages first: Kali Linux (attacker), DVWA and Metasploitable 2 (targets)."
+   ],
+   "prerequisites": [
+    "VirtualBox installed on Windows, macOS or Linux, with CPU virtualization on in the BIOS",
+    "About 16 GB RAM and 60 GB free disk is comfortable; 8 GB still runs one attacker and one target",
+    "Kali, DVWA and Metasploitable images downloaded from their official sites"
+   ],
+   "steps": [
+    {
+     "title": "See what you already have",
+     "rationale": "Know the names VirtualBox uses before you change anything."
+    },
+    {
+     "title": "Update the attacker once, over NAT",
+     "rationale": "A fresh Kali needs updates, which need the internet — so do this before you close the lab off."
+    },
+    {
+     "title": "Move the attacker onto a closed internal network",
+     "rationale": "An internal network (intnet) joins VMs to each other and to nothing else — not the host, not the internet."
+    },
+    {
+     "title": "Put each target on the same closed network",
+     "rationale": "Targets must reach the attacker, and nothing beyond it."
+    },
+    {
+     "title": "Turn off the ways data could leak",
+     "rationale": "Shared clipboard and drag-and-drop are small bridges between the lab and your real desktop."
+    },
+    {
+     "title": "Give the attacker a fixed address",
+     "rationale": "A closed internal network has no router to hand out addresses, so set them by hand."
+    },
+    {
+     "title": "Give each target a fixed address too",
+     "rationale": "The attacker needs to know where the targets are."
+    },
+    {
+     "title": "Prove the lab can reach itself",
+     "rationale": "The attacker must see the targets, or no exercise will work."
+    },
+    {
+     "title": "Prove the lab cannot reach the internet",
+     "rationale": "This is the whole point of a closed lab. A vulnerable machine must not be able to call out."
+    },
+    {
+     "title": "Snapshot every VM while it is clean",
+     "rationale": "A snapshot is your undo button. After an attack wrecks a target, you restore in seconds."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Keep every target on an internal or host-only network, never bridged or NAT",
+     "Snapshot each VM clean, and restore rather than rebuild",
+     "Disable shared clipboard and drag-and-drop on target VMs",
+     "Power the lab off when you are not using it"
+    ],
+    "detection": [
+     "From a target, a successful ping to 8.8.8.8 means the lab is not closed — stop and fix it",
+     "Check each VM's NIC mode with: VBoxManage showvminfo NAME | grep NIC"
+    ],
+    "response": [
+     "If a target reached the internet, treat it as untrusted: restore its clean snapshot",
+     "Rebuild a target from the official image if you cannot account for its state"
+    ]
+   },
+   "references": [
+    {
+     "title": "VirtualBox — Internal Networking",
+     "url": "https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/network_internal.html"
+    },
+    {
+     "title": "VirtualBox — Introduction to Networking Modes",
+     "url": "https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingmodes.html"
+    },
+    {
+     "title": "Kali Linux — prebuilt virtual machines",
+     "url": "https://www.kali.org/get-kali/#kali-virtual-machines"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": false
+  },
+  {
+   "id": "dvwa-web-attacks",
+   "title": "Web Attacks and Defences with DVWA",
+   "subtitle": "Learn web vulnerabilities on a target built to be broken",
+   "phase": "Exploitation",
+   "defensive": false,
+   "tactic": "Initial Access",
+   "technique": "Exploit Public-Facing Application (T1190)",
+   "mitreUrl": "https://attack.mitre.org/techniques/T1190/",
+   "impact": {
+    "confidentiality": "high",
+    "integrity": "high",
+    "availability": "low"
+   },
+   "difficulty": "beginner",
+   "time": "90 minutes",
+   "overview": [
+    "DVWA (Damn Vulnerable Web Application) is a practice website with a security slider: Low, Medium, High and Impossible. At Low it teaches how an attack works; at each higher level you see the defence that stops it, ending in code that is actually safe. That arc, attack then fix, is the real lesson.",
+    "Objective: in your closed lab, exploit three classic web flaws on Low, then read the Impossible source to see what fixes each one.",
+    "Run DVWA only in your closed lab (see \"Build a Closed Home Lab\"), or bound to 127.0.0.1 with Docker. Never point these tools at a site you do not own."
+   ],
+   "prerequisites": [
+    "DVWA running in your closed lab, or locally on 127.0.0.1:8080 via Docker",
+    "An attacker machine with a browser, Burp Suite and sqlmap (Kali has them)",
+    "DVWA security set to Low to begin, logged in as admin / password"
+   ],
+   "steps": [
+    {
+     "title": "Confirm the target and set it to Low",
+     "rationale": "Every DVWA exercise depends on the security level, so set it on purpose."
+    },
+    {
+     "title": "Capture your session with Burp",
+     "rationale": "The tools need your logged-in cookie, and Burp shows every request the browser makes."
+    },
+    {
+     "title": "SQL injection by hand",
+     "rationale": "Seeing the raw input that breaks a query teaches more than any tool."
+    },
+    {
+     "title": "SQL injection with sqlmap",
+     "rationale": "Once you understand it, a tool does the tedious part."
+    },
+    {
+     "title": "Reflected cross-site scripting (XSS)",
+     "rationale": "XSS runs your script in another user's browser — the root of session theft."
+    },
+    {
+     "title": "Command injection",
+     "rationale": "When a web app passes input to the shell, an attacker can run commands on the server."
+    },
+    {
+     "title": "Raise the level and watch the attack fail",
+     "rationale": "Medium and High add partial defences; the point is to see what they block and what they miss."
+    },
+    {
+     "title": "Read the Impossible source — the real fix",
+     "rationale": "Impossible level shows code that is actually secure. This is what you are learning to write and to ask for."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Use parameterised queries or an ORM, never string-built SQL",
+     "Encode output for its context (HTML, attribute, JavaScript) to stop XSS",
+     "Never pass user input to a shell; if you must, use a strict allow-list",
+     "Add a Content-Security-Policy header to limit what scripts can run"
+    ],
+    "detection": [
+     "A web application firewall or app logs showing quotes, UNION, <script> or shell characters in parameters",
+     "Sudden errors or unusually large result sets from one endpoint"
+    ],
+    "response": [
+     "Fix the code, then rotate any credentials the flaw could have exposed",
+     "Check logs for earlier use of the same payload against the real app"
+    ]
+   },
+   "references": [
+    {
+     "title": "DVWA — Damn Vulnerable Web Application",
+     "url": "https://github.com/digininja/DVWA"
+    },
+    {
+     "title": "OWASP Top 10",
+     "url": "https://owasp.org/www-project-top-ten/"
+    },
+    {
+     "title": "MITRE ATT&CK — Exploit Public-Facing Application",
+     "url": "https://attack.mitre.org/techniques/T1190/"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": false
+  },
+  {
+   "id": "metasploitable-exploitation",
+   "title": "Scan and Exploit Metasploitable 2",
+   "subtitle": "A full attack path on a target you own",
+   "phase": "Exploitation",
+   "defensive": false,
+   "tactic": "Initial Access",
+   "technique": "Exploitation of Remote Services (T1210)",
+   "mitreUrl": "https://attack.mitre.org/techniques/T1210/",
+   "impact": {
+    "confidentiality": "high",
+    "integrity": "high",
+    "availability": "medium"
+   },
+   "difficulty": "intermediate",
+   "time": "90-120 minutes",
+   "overview": [
+    "Metasploitable 2 is a Linux machine built to be insecure, from Rapid7. It is the standard first target: you scan it, find weak services, exploit one, and land a shell — the whole path in miniature.",
+    "Objective: enumerate the target, exploit at least one service two ways (by hand and with Metasploit), and understand why each hole exists and how it would be closed in the real world.",
+    "Metasploitable must stay in your closed lab. It is riddled with holes and has no place on any real network. Work from \"Build a Closed Home Lab\" first."
+   ],
+   "prerequisites": [
+    "Metasploitable 2 and a Kali attacker on the same closed internal network",
+    "Both reachable: the attacker can ping the target (see the home lab scenario)",
+    "Metasploitable's address, found on its console with: ip addr"
+   ],
+   "steps": [
+    {
+     "title": "Map the open ports and versions",
+     "rationale": "You cannot attack what you have not found. Versions point to known flaws."
+    },
+    {
+     "title": "Look closer with scripts",
+     "rationale": "Nmap's scripts flag known issues and anonymous access."
+    },
+    {
+     "title": "Exploit vsftpd by hand",
+     "rationale": "Doing it manually first shows what the tool automates."
+    },
+    {
+     "title": "Start Metasploit",
+     "rationale": "Now use the framework to do the same kind of work repeatably."
+    },
+    {
+     "title": "Find and read the vsftpd module",
+     "rationale": "Always read a module before you run it."
+    },
+    {
+     "title": "Run the exploit",
+     "rationale": "Set the target, launch, and get a shell — the core Metasploit loop."
+    },
+    {
+     "title": "Exploit a second service",
+     "rationale": "One success can be luck; a second path builds real understanding."
+    },
+    {
+     "title": "Collect proof and loot",
+     "rationale": "Enumeration after access is where the real impact is shown."
+    },
+    {
+     "title": "Write down how each hole would be closed",
+     "rationale": "The defender's view is the point of the exercise."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Patch or remove outdated services; most Metasploitable holes are fixed-long-ago versions",
+     "Turn off services you do not need (telnet, rsh, anonymous FTP)",
+     "Require authentication and restrict access with a host firewall",
+     "Download software only from trusted sources, to avoid backdoored builds"
+    ],
+    "detection": [
+     "An IDS such as Suricata or Snort would flag these public exploits",
+     "Unexpected listeners (like a shell on 6200) and new connections to odd ports",
+     "Auth and service logs showing access to services that should be off"
+    ],
+    "response": [
+     "Isolate the host, confirm the entry point, and rebuild from a known-good image",
+     "Rotate every credential the host held, since hashes may be cracked"
+    ]
+   },
+   "references": [
+    {
+     "title": "Metasploitable 2 (Rapid7 docs)",
+     "url": "https://docs.rapid7.com/metasploit/metasploitable-2/"
+    },
+    {
+     "title": "Metasploit Framework",
+     "url": "https://github.com/rapid7/metasploit-framework"
+    },
+    {
+     "title": "MITRE ATT&CK — Exploitation of Remote Services",
+     "url": "https://attack.mitre.org/techniques/T1210/"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": false
+  },
+  {
+   "id": "network-segmentation-vlans",
+   "title": "Segment and Secure a Switched Network",
+   "subtitle": "VLANs, port security and anti-spoofing in Packet Tracer or GNS3",
+   "phase": "Hardening",
+   "defensive": true,
+   "tactic": "Detection and Response",
+   "technique": "Network Segmentation (M1030)",
+   "mitreUrl": "https://attack.mitre.org/mitigations/M1030/",
+   "impact": {
+    "confidentiality": "none",
+    "integrity": "none",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "60-90 minutes",
+   "overview": [
+    "Flat networks let one compromised machine reach everything. Segmentation splits a network into zones and controls what crosses between them — one of the highest-value things a defender can do.",
+    "Objective: build a small network with two VLANs, route between them, then add the switch defences that stop common layer-2 attacks: port security, DHCP snooping and Dynamic ARP Inspection.",
+    "Do this in a simulator, so no hardware is needed. Cisco Packet Tracer is free with a Cisco Networking Academy account and is the easiest start. GNS3 runs more realistic images but you supply your own. The commands are the same Cisco IOS either way."
+   ],
+   "prerequisites": [
+    "Cisco Packet Tracer (free with a Networking Academy account) or GNS3 installed",
+    "A topology: one switch, one router, and two or more PCs",
+    "Comfort entering IOS commands (see the Network Device CLI category)"
+   ],
+   "steps": [
+    {
+     "title": "Plan two subnets",
+     "rationale": "Each VLAN is its own subnet; decide the addresses before you build."
+    },
+    {
+     "title": "Create the VLANs on the switch",
+     "rationale": "A VLAN is a separate broadcast domain; traffic cannot cross without a router."
+    },
+    {
+     "title": "Put each PC's port in a VLAN",
+     "rationale": "An access port carries exactly one VLAN, for one end device."
+    },
+    {
+     "title": "Trunk the switch-to-router link and route between VLANs",
+     "rationale": "Routing is the controlled doorway between segments."
+    },
+    {
+     "title": "Lock each access port to one device",
+     "rationale": "Port security stops a rogue device or a MAC-flooding attack that turns a switch into a hub."
+    },
+    {
+     "title": "Block rogue DHCP with DHCP snooping",
+     "rationale": "A fake DHCP server can hand out a gateway it controls, reading everyone's traffic."
+    },
+    {
+     "title": "Stop ARP spoofing with Dynamic ARP Inspection",
+     "rationale": "ARP spoofing is the classic man-in-the-middle; DAI checks ARP against the snooping table."
+    },
+    {
+     "title": "Disable the unused ports",
+     "rationale": "An open port is an invitation; a defender turns off what is not in use."
+    },
+    {
+     "title": "Test the segmentation holds",
+     "rationale": "A control you did not test is only a hope."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Separate user, server and management traffic into their own VLANs",
+     "Filter between VLANs with access lists on the router, allowing only what is needed",
+     "Put switch and router management on a dedicated VLAN, not the user network",
+     "Turn on port security, DHCP snooping and DAI on access switches"
+    ],
+    "detection": [
+     "Port-security violations and DAI drops appear in the switch log",
+     "Unexpected trunk negotiation or new MAC addresses on access ports"
+    ],
+    "response": [
+     "A violated port shuts itself down; investigate before re-enabling with 'no shutdown'",
+     "Trace a rogue DHCP or ARP source to its port and disable it"
+    ]
+   },
+   "references": [
+    {
+     "title": "Cisco Packet Tracer (free with Networking Academy)",
+     "url": "https://www.netacad.com/learning-collections/cisco-packet-tracer"
+    },
+    {
+     "title": "GNS3 documentation",
+     "url": "https://docs.gns3.com/docs/"
+    },
+    {
+     "title": "MITRE ATT&CK — Network Segmentation mitigation",
+     "url": "https://attack.mitre.org/mitigations/M1030/"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": false
+  },
+  {
+   "id": "cloud-storage-exposure",
+   "title": "Find and Fix a Public Cloud Bucket",
+   "subtitle": "Practise cloud security free, on real AWS or fully offline",
+   "phase": "Hardening",
+   "defensive": true,
+   "tactic": "Detection and Response",
+   "technique": "Data from Cloud Storage (T1530)",
+   "mitreUrl": "https://attack.mitre.org/techniques/T1530/",
+   "impact": {
+    "confidentiality": "high",
+    "integrity": "low",
+    "availability": "none"
+   },
+   "difficulty": "intermediate",
+   "time": "60-90 minutes",
+   "overview": [
+    "A public storage bucket is one of the most common cloud leaks: a bucket set to public, holding data that should not be. This lab makes one on purpose, finds it the way an outsider would, and locks it down.",
+    "Objective: create a bucket, expose it, detect the exposure, and fix it with the right account-wide control — then confirm the fix.",
+    "You have two ways to run this, and the commands are nearly identical: - Real AWS: new accounts get a free plan with credits (6 months or until used). S3 at this scale costs almost nothing, but set a budget alert. - Offline and free: run a local S3 clone and point the AWS CLI at it. No account, no internet, no cost. See step 1.",
+    "Never point enumeration tools at buckets you do not own."
+   ],
+   "prerequisites": [
+    "AWS CLI version 2 installed",
+    "Either an AWS account (free plan is fine) OR a local S3 clone (step 1)",
+    "For the offline route: Docker or Python, to run the clone"
+   ],
+   "steps": [
+    {
+     "title": "Pick your target: real AWS or an offline clone",
+     "rationale": "A local clone lets you practise the exact commands with no account and no cost."
+    },
+    {
+     "title": "Create a bucket",
+     "rationale": "You need something to expose before you can learn to protect it."
+    },
+    {
+     "title": "Put a 'sensitive' test file in it",
+     "rationale": "Use obviously fake data; never real secrets, even in a lab."
+    },
+    {
+     "title": "Expose it (so you can detect it)",
+     "rationale": "Seeing the misconfiguration you will hunt makes the detection real."
+    },
+    {
+     "title": "Detect it as a defender would",
+     "rationale": "You find your own exposure before an outsider does."
+    },
+    {
+     "title": "See what an anonymous user would see",
+     "rationale": "Confirm the real impact rather than assume it."
+    },
+    {
+     "title": "Fix it with Block Public Access",
+     "rationale": "The account-wide control is the durable fix, not editing each bucket by hand."
+    },
+    {
+     "title": "Confirm the fix",
+     "rationale": "A control you did not verify is only a hope."
+    }
+   ],
+   "defense": {
+    "hardening": [
+     "Turn on Block Public Access at the account level, so no single bucket can go public",
+     "Encrypt buckets and require TLS for access",
+     "Prefer short-lived roles over long-lived access keys (see AWS Identity Review)",
+     "On a real account, set a billing budget alert on day one"
+    ],
+    "detection": [
+     "AWS Config rule s3-bucket-public-read-prohibited flags public buckets automatically",
+     "GuardDuty alerts on anonymous and unusual access to buckets",
+     "CloudTrail records PutBucketAcl and PutBucketPolicy — watch for them"
+    ],
+    "response": [
+     "Make the bucket private, then review access logs for what was read while it was open",
+     "Rotate anything the exposed data could have revealed, such as keys in a leaked file"
+    ]
+   },
+   "references": [
+    {
+     "title": "AWS — Blocking public access to S3 storage",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    },
+    {
+     "title": "moto — a local AWS mock for testing",
+     "url": "https://github.com/getmoto/moto"
+    },
+    {
+     "title": "MITRE ATT&CK — Data from Cloud Storage",
+     "url": "https://attack.mitre.org/techniques/T1530/"
+    }
+   ],
+   "sigmaRules": [],
+   "logSources": 0,
+   "siemQueries": 0,
+   "purpleNotes": false
   }
  ],
  "guides": [
@@ -3408,6 +4017,46 @@
      "title": "Make the next change easier"
     }
    ]
+  },
+  {
+   "id": "home-lab",
+   "title": "Building a Safe Home Lab",
+   "subtitle": "A closed, isolated lab for hands-on practice",
+   "checked": "December 2026",
+   "items": [
+    {
+     "code": "LAB1",
+     "title": "Why a lab, and the one rule"
+    },
+    {
+     "code": "LAB2",
+     "title": "Type 2 virtualization (VirtualBox)"
+    },
+    {
+     "code": "LAB3",
+     "title": "What your computer needs"
+    },
+    {
+     "code": "LAB4",
+     "title": "Closed networking: internal and host-only"
+    },
+    {
+     "code": "LAB5",
+     "title": "Why bridged and NAT are dangerous here"
+    },
+    {
+     "code": "LAB6",
+     "title": "The targets: DVWA and Metasploitable"
+    },
+    {
+     "code": "LAB7",
+     "title": "The attacker and your toolkit"
+    },
+    {
+     "code": "LAB8",
+     "title": "Snapshots: your undo button"
+    }
+   ]
   }
  ],
  "quizTopics": [
@@ -3415,6 +4064,8 @@
   "Cloud and identity",
   "Post-quantum",
   "Detection and response",
-  "Attacks and defences"
+  "Attacks and defences",
+  "Home lab",
+  "Networking"
  ]
 }

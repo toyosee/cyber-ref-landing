@@ -20,7 +20,7 @@ export function Install() {
       <h2 id="downloads">Download</h2>
       <p>
         The newest version is {release.version}.
-        {release.otherVersion !== release.version && ` The macOS and Linux files are still version ${release.otherVersion}, so they don’t have the newest features yet.`}
+        {release.otherVersion !== release.version && ` The macOS and Linux files are still version ${release.otherVersion}, so they don’t have the newest labs and commands yet. They will follow once we have gathered feedback on this version.`}
       </p>
       <table className="downloads">
         <thead><tr><th>System</th><th>File</th><th>Version</th><th>Size</th></tr></thead>
@@ -365,6 +365,69 @@ export function Placeholders() {
   )
 }
 
+export function HomeLab() {
+  return (
+    <>
+      <h1>Build a home lab</h1>
+      <p>
+        A home lab is a few virtual machines on your own computer, cut off from your real network. It gives you a safe and legal place
+        to practice what your course or study guide explains. You need CyberRef 0.8.0 or newer for the labs on this page{release.otherVersion === '0.7.1' && ', which is only for Windows so far'}.
+      </p>
+      <img className="shot" src="/shots/homelab.webp" width="1600" height="1000" loading="lazy" alt="The guide “Building a Safe Home Lab” in CyberRef" />
+      <h2>What you need</h2>
+      <ul>
+        <li><strong>Memory:</strong> 8 GB runs one attacker and one small target. 16 GB is comfortable.</li>
+        <li><strong>Disk:</strong> about 60 GB free, on an SSD if you can.</li>
+        <li><strong>Processor:</strong> Intel or AMD, with virtualization (VT-x or AMD-V) turned on in the BIOS. On Arm computers, such as Macs with Apple silicon, VirtualBox runs only Arm machines, so the Metasploitable 2 image won’t work there.</li>
+      </ul>
+      <p>Download everything from its official page, before you close the lab off:</p>
+      <ul>
+        <li><Out href="https://www.virtualbox.org">VirtualBox</Out>, which runs the virtual machines</li>
+        <li><Out href="https://www.kali.org/get-kali/#kali-virtual-machines">Kali Linux</Out>, the attacker, with the tools already installed</li>
+        <li><Out href="https://github.com/digininja/DVWA">DVWA</Out>, a practice website with adjustable difficulty</li>
+        <li><Out href="https://docs.rapid7.com/metasploit/metasploitable-2/">Metasploitable 2</Out>, a Linux machine full of weak services</li>
+      </ul>
+      <h2>Keep it closed</h2>
+      <p>DVWA and Metasploitable 2 are made to be broken into. The VirtualBox network mode decides who else can reach them:</p>
+      <table>
+        <thead><tr><th>Mode</th><th>Use it for vulnerable machines?</th></tr></thead>
+        <tbody>
+          <tr><td>Internal network</td><td><strong>Yes.</strong> The machines reach only each other.</td></tr>
+          <tr><td>Host-only</td><td><strong>Yes, if needed.</strong> Your computer can reach them too, for example to open DVWA in your browser.</td></tr>
+          <tr><td>NAT</td><td><strong>No.</strong> The machine can reach the internet. Use it only briefly, to update a clean Kali.</td></tr>
+          <tr><td>Bridged</td><td><strong>No.</strong> The machine joins your real network, where other devices can reach it.</td></tr>
+        </tbody>
+      </table>
+      <h2>Where to start</h2>
+      <ol>
+        <li><Link to="/docs/scenarios/build-home-lab">Build a Closed Home Lab</Link>. Set up the network, prove that it can’t reach the internet, and take a snapshot of each machine.</li>
+        <li><Link to="/docs/scenarios/dvwa-web-attacks">Web Attacks and Defences with DVWA</Link>.</li>
+        <li><Link to="/docs/scenarios/metasploitable-exploitation">Scan and Exploit Metasploitable 2</Link>.</li>
+      </ol>
+      <p>If you break a machine, restore its snapshot.</p>
+      <h2>Labs that don’t need virtual machines</h2>
+      <ul>
+        <li><Link to="/docs/scenarios/network-segmentation-vlans">Segment and Secure a Switched Network</Link> uses a simulator: Cisco Packet Tracer, free with a Networking Academy account, or GNS3, where you supply the device images.</li>
+        <li><Link to="/docs/scenarios/cloud-storage-exposure">Find and Fix a Public Cloud Bucket</Link> uses an AWS account, or a local copy of the storage service that needs no account.</li>
+      </ul>
+      <h2>Use it with a course</h2>
+      <p>
+        When your course covers a topic, search for it in CyberRef and try the matching lab. Keep your commands and findings in
+        the <Link to="/docs/notebook">case notebook</Link>, then check what you remember in <Link to="/docs/study">study mode</Link>.
+      </p>
+      <h2 id="burp">If Burp Suite can’t start its proxy</h2>
+      <p>
+        When you run DVWA with Docker on <code>127.0.0.1:8080</code>, it uses the same port as Burp. In Burp’s proxy settings, change the
+        listener to port 8081, and use 8081 in your browser’s proxy settings too.
+      </p>
+      <p className="note">
+        These labs are new. They are written from official documentation and haven’t been run from start to finish on real machines yet, so check each command before
+        you run it. If a step fails, <Link to="/feedback">tell us which one and on which system</Link>.
+      </p>
+    </>
+  )
+}
+
 export function Labs() {
   const withNotes = scenarios.filter((s) => s.purpleNotes).length
   const defense = scenarios.filter((s) => s.defensive)
@@ -383,10 +446,10 @@ export function Labs() {
         <li><strong>Purple team notes</strong>, in {withNotes} of the {scenarios.length} labs. How the attack looks to a defender.</li>
       </ul>
       <h2>Defense labs</h2>
-      <p>These {defense.length} labs are about investigating and detecting, not attacking. {withQueries} of them have log sources and queries for a SIEM such as Splunk, Elastic or Microsoft Sentinel.</p>
+      <p>These {defense.length} labs are about investigating, detecting and hardening. {withQueries} of them have log sources and queries for a SIEM such as Splunk, Elastic or Microsoft Sentinel.</p>
       <ul>{defense.map((s) => <li key={s.id}><Link to={`/docs/scenarios/${s.id}`}>{s.title}</Link></li>)}</ul>
       <p>
-        The AWS and Entra ID labs talk to the real cloud service, so they need internet and an account you are allowed to
+        The AWS Identity Review and Entra ID labs talk to the real cloud service, so they need internet and an account you are allowed to
         review. Most of their steps only read. The last step of each changes something, so read it before you run it.
       </p>
       <h2>Add your own detections</h2>
@@ -486,6 +549,8 @@ export function Troubleshooting() {
       <p>Small models did this in version 0.7.0. <Link to="/docs#downloads">Download a newer version</Link>, and use a <Link to="/docs/ask">larger model</Link> if you can.</p>
       <h2>A slash won’t type, or the impact filter misses labs</h2>
       <p>Those are bugs in version 0.4.0. <Link to="/docs#downloads">Download a newer version</Link>, which fixes both. The version is at the bottom of the app.</p>
+      <h2>Burp Suite can’t start its proxy in the DVWA lab</h2>
+      <p>Both use port 8080. <Link to="/docs/home-lab#burp">Move Burp to another port</Link>.</p>
       <h2>Something else</h2>
       <p><Out href={release.issues}>Open an issue on GitHub</Out> with your version and what you saw.</p>
     </>
@@ -496,6 +561,18 @@ export function Releases() {
   return (
     <>
       <h1>Release notes</h1>
+      <h2>0.8.0, 30 December 2026</h2>
+      <p>Hands-on labs to use beside any course or study guide.</p>
+      <ul>
+        <li>A guide and a lab for building a <Link to="/docs/home-lab">closed home lab</Link> with VirtualBox.</li>
+        <li>Labs for two practice targets: <Link to="/docs/scenarios/dvwa-web-attacks">DVWA</Link> and <Link to="/docs/scenarios/metasploitable-exploitation">Metasploitable 2</Link>.</li>
+        <li>A <Link to="/docs/scenarios/network-segmentation-vlans">network segmentation lab</Link> for Packet Tracer or GNS3, with new categories for Cisco IOS and subnetting.</li>
+        <li>A <Link to="/docs/scenarios/cloud-storage-exposure">cloud storage lab</Link> that also works without a cloud account.</li>
+        <li>New categories for Metasploit and msfvenom, password attacks, and web app testing. With networking, that is 87 new commands.</li>
+        <li>Quizzes on home labs and networking.</li>
+        <li>The new labs haven’t been run from start to finish on real machines yet. If a step fails, <Link to="/feedback">tell us</Link>.</li>
+        <li>Windows only for now. macOS and Linux stay on 0.7.1.</li>
+      </ul>
       <h2>0.7.1, 29 December 2026</h2>
       <p>Fixes for the optional Ask CyberRef add-on. If you don’t use it, you don’t need this update.</p>
       <ul>

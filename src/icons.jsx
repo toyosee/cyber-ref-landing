@@ -1,6 +1,6 @@
 import {
-  Activity, Archive, Atom, BookOpen, Bot, Box, Boxes, Braces, BrickWall, Building2, Cable, CloudCog, Cpu, EthernetPort, FilePen, Files, FlaskConical, FolderTree,
-  GraduationCap, HardDrive, History, IdCard, Info, Keyboard, KeyRound, Library, LifeBuoy, ListChecks, ListFilter, Lock, Network, NotebookPen, Package, Repeat, Search,
+  Activity, Archive, Atom, BookOpen, Bot, Box, Boxes, Braces, BrickWall, Bug, Building2, Cable, Calculator, CloudCog, Cpu, Crosshair, EthernetPort, FilePen, Files, FlaskConical, FolderTree,
+  GraduationCap, HardDrive, Hash, History, House, IdCard, Info, Keyboard, KeyRound, Library, LifeBuoy, ListChecks, ListFilter, Lock, Network, NotebookPen, Package, Repeat, Router, Search,
   MessageCircle, MonitorCog, ScrollText, Settings, Shield, ShieldAlert, ShieldCheck, SlidersHorizontal, Siren, SquareTerminal, Star, Target, Terminal, TriangleAlert, Users, Waypoints,
   Workflow,
 } from 'lucide-react'
@@ -42,6 +42,11 @@ const categoryIcons = {
   'azure-entra-security': IdCard,
   'api-keys-service-accounts': KeyRound,
   'post-quantum-readiness': Atom,
+  'metasploit-framework': Crosshair,
+  'password-attacks': Hash,
+  'web-app-testing': Bug,
+  'network-device-cli': Router,
+  'ip-addressing-subnetting': Calculator,
 }
 
 const docIcons = {
@@ -49,6 +54,7 @@ const docIcons = {
   '/docs/unsigned': ShieldAlert,
   '/docs/search': Search,
   '/docs/placeholders': Braces,
+  '/docs/home-lab': House,
   '/docs/labs': FlaskConical,
   '/docs/guides': ListChecks,
   '/docs/study': GraduationCap,

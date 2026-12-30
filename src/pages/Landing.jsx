@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, MessageSquareText, Atom, BookOpen, Bot, Boxes, CloudCog, Crosshair, Download, Globe, GraduationCap, MessageCircle, MousePointerClick, NotebookPen, Search, ShieldCheck, WifiOff } from 'lucide-react'
+import { ArrowRight, BookOpen, Bug, CloudCog, Crosshair, Download, Globe, GraduationCap, House, MessageCircle, MessageSquareText, MousePointerClick, NotebookPen, Router, Search, ShieldCheck, Terminal, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import catalog from '../data/catalog.json'
 import { Copy } from '../Copy.jsx'
@@ -93,9 +93,6 @@ function LabPreview() {
 }
 
 const defense = scenarios.filter((s) => s.defensive)
-const cloudCount = categories
-  .filter((c) => ['aws-security', 'azure-entra-security', 'api-keys-service-accounts'].includes(c.id))
-  .reduce((sum, c) => sum + c.count, 0)
 const largest = Math.max(...categories.map((c) => c.count))
 
 const OtherDownloads = () => (
@@ -114,8 +111,8 @@ export default function Landing() {
           <p className="new"><Link to="/docs/releases">Version {release.version} is out<ArrowRight className="icon after" /></Link></p>
           <h1>Your lab commands, ready to paste, with no internet</h1>
           <p>
-            CyberRef is a single file with {commandCount} Linux, Windows, cloud and security commands,{' '}
-            {scenarios.length} guided labs, quizzes and a case notebook. Run it and it opens in your browser.
+            CyberRef is a single file with {commandCount} Linux, Windows, networking, cloud and security commands
+            and {scenarios.length} guided labs. Use it for the hands-on side of any course or study guide. It opens in your browser.
           </p>
           <div className="actions">
             <a className="button" href={release.windows.url}><Download className="icon" />Download for Windows</a>
@@ -131,50 +128,44 @@ export default function Landing() {
       </section>
 
       <section className="band">
-        <h2>New in version 0.7</h2>
-        <p className="lead">Version 0.7.1 also makes the optional <Link to="/docs/ask#tutor">AI tutor</Link> more reliable with small models.</p>
+        <h2>New in version 0.8: hands-on labs</h2>
+        <p className="lead">Courses often explain a topic without giving you anywhere to try it. These labs fill that gap, on your own computer.</p>
         <ul className="news">
           <li>
-            <Bot className="icon big" />
-            <h3>AI security</h3>
-            <p>
-              Guides to the OWASP Top 10 for LLM Applications 2026 and to AI agents, and a lab where you
-              see <Link to="/docs/scenarios/prompt-injection-defence">prompt injection</Link> fool an assistant, then make that harmless.
-            </p>
-            <Link to="/docs/guides">See the guides</Link>
+            <House className="icon big" />
+            <h3>A closed home lab</h3>
+            <p>Build an isolated network of virtual machines in VirtualBox, prove it can’t reach the internet, and take snapshots to undo any damage.</p>
+            <Link to="/docs/home-lab">Plan your lab</Link>
           </li>
           <li>
-            <GraduationCap className="icon big" />
-            <h3>Study mode</h3>
-            <p>Tick off lab steps, review flashcards that come back just before you forget them, and take quizzes.</p>
-            <Link to="/docs/study">How to study</Link>
+            <Bug className="icon big" />
+            <h3>Web attacks with DVWA</h3>
+            <p>Try SQL injection, cross-site scripting and command injection on a practice site, then read the code that stops them.</p>
+            <Link to="/docs/scenarios/dvwa-web-attacks">See the lab</Link>
           </li>
           <li>
-            <NotebookPen className="icon big" />
-            <h3>Case notebook</h3>
-            <p>Record what you did and when during a lab or an incident, then export it as a report.</p>
-            <Link to="/docs/notebook">Keep a case</Link>
+            <Crosshair className="icon big" />
+            <h3>Metasploitable 2</h3>
+            <p>Scan a machine built to be broken into, exploit it by hand and with Metasploit, and write down how to close each hole.</p>
+            <Link to="/docs/scenarios/metasploitable-exploitation">See the lab</Link>
+          </li>
+          <li>
+            <Router className="icon big" />
+            <h3>Networking</h3>
+            <p>Set up VLANs and switch defenses in Cisco Packet Tracer or GNS3, with new Cisco IOS and subnetting commands.</p>
+            <Link to="/docs/scenarios/network-segmentation-vlans">See the lab</Link>
           </li>
           <li>
             <CloudCog className="icon big" />
-            <h3>Cloud and identity</h3>
-            <p>
-              {cloudCount} commands for AWS, Azure, Entra ID, API keys and service accounts, with labs to
-              review <Link to="/docs/scenarios/aws-identity-review">AWS</Link> and{' '}
-              <Link to="/docs/scenarios/entra-app-review">Entra ID</Link>. Those labs need internet.
-            </p>
+            <h3>Cloud security</h3>
+            <p>Expose a storage bucket on purpose, find it, and lock it down. Use AWS, or a free local copy with no account.</p>
+            <Link to="/docs/scenarios/cloud-storage-exposure">See the lab</Link>
           </li>
           <li>
-            <Atom className="icon big" />
-            <h3>Post-quantum readiness</h3>
-            <p>A guide with NIST’s dates, and a lab to find where you use cryptography that has to change.</p>
-            <Link to="/docs/scenarios/post-quantum-crypto-inventory">See the lab</Link>
-          </li>
-          <li>
-            <Boxes className="icon big" />
-            <h3>Content packs</h3>
-            <p>Add commands, labs or your own SIEM queries from one signed file, without waiting for a new version.</p>
-            <Link to="/docs/packs">Use or make a pack</Link>
+            <Terminal className="icon big" />
+            <h3>Tools of the trade</h3>
+            <p>New command categories for Metasploit and msfvenom, Hydra, John the Ripper, Hashcat and Burp Suite.</p>
+            <Link to="/docs/library#metasploit-framework">See the categories</Link>
           </li>
         </ul>
       </section>
@@ -191,7 +182,7 @@ export default function Landing() {
 
       <section className="band">
         <h2>{commandCount} commands in {categories.length} categories</h2>
-        <p className="lead">From everyday file work to Windows event logs, cloud accounts and AI security. Bars show how many commands each category holds.</p>
+        <p className="lead">From everyday file work to Windows event logs, Cisco switches, cloud accounts and AI security. Bars show how many commands each category holds.</p>
         <ul className="bars">
           {categories.map((c) => (
             <li key={c.id}>
@@ -208,8 +199,8 @@ export default function Landing() {
           <ShieldCheck className="icon big" />
           <h2>Practice the defender’s side</h2>
           <p>
-            In {defense.length} of the labs you only defend: triage a suspect machine, set up logging, build detections, review a
-            cloud account or protect an AI assistant. Most come with queries for your SIEM.
+            In {defense.length} of the labs you work as the defender: triage a suspect machine, set up logging, build detections, harden
+            a network, review a cloud account or protect an AI assistant. Most come with queries for your SIEM.
           </p>
           <p><Link to="/docs/labs">Working through a lab<ArrowRight className="icon after" /></Link></p>
         </div>
@@ -226,7 +217,7 @@ export default function Landing() {
           </p>
           <p><Link to="/docs/search">Search and shortcuts<ArrowRight className="icon after" /></Link></p>
         </div>
-        <img src="/shots/palette.webp" width="1600" height="1000" loading="lazy" alt="The CyberRef command palette showing labs, a guide and commands for “identity”" />
+        <img src="/shots/palette.webp" width="1600" height="1000" loading="lazy" alt="The CyberRef command palette showing labs, a guide and commands for “network”" />
       </section>
 
       <section className="band split">
